@@ -164,6 +164,8 @@
   });
 
   function showSuccess(form) {
+    // Report the lead (GA4 + Google Ads conversion via /assets/js/ads-conversions.js)
+    try { if (window.gtag) gtag('event', 'generate_lead', { form_name: form.getAttribute('name') || '' }); } catch (e) {}
     const wrapper = form.closest('.form-wrapper') || form.parentElement;
     const success = wrapper.querySelector('.form-success');
     if (success) {
