@@ -4,14 +4,16 @@
  *   seller / home valuation  -> Lead - Seller / Home Valuation ($100)
  *   relocation guide/playbook -> Lead - Relocation Guide ($25)
  *   everything else           -> Lead - Buyer / Contact ($75)
- * Newsletter sign-ups are not counted as leads.
+ *   newsletter / Friday List  -> Lead - Newsletter / Friday List ($10)
+ * Taps on a phone number (tel: links) -> Lead - Phone Tap (website) ($75).
  * Forms that post to /thank-you/ remember their name in sessionStorage so the thank-you
  * page can tell which form was sent. */
 (function (w, d) {
   if (w.__nllAds) return; w.__nllAds = 1;
   var ID = 'AW-18543435200';
-  var LABEL = { seller: 'lYskCIOLpcUdEMC7mYpF', buyer: 'c4bkCIyOpcUdEMC7mYpF', relocation: 'tCZeCMX_78QdEMC7mYpF' };
-  var VALUE = { seller: 100, buyer: 75, relocation: 25 };
+  var LABEL = { seller: 'lYskCIOLpcUdEMC7mYpF', buyer: 'c4bkCIyOpcUdEMC7mYpF', relocation: 'tCZeCMX_78QdEMC7mYpF',
+                newsletter: 'veyICMCvqsUdEMC7mYpF', phone: '9z_ECMOvqsUdEMC7mYpF' };
+  var VALUE = { seller: 100, buyer: 75, relocation: 25, newsletter: 10, phone: 75 };
   var fired = {};
 
   function lastForm() { try { return sessionStorage.getItem('nll_last_form') || ''; } catch (e) { return ''; } }
@@ -19,7 +21,7 @@
     var s = JSON.stringify(p || {});
     if (/\/thank-you\/?$/.test(location.pathname) && lastForm()) s = lastForm();
     s = s.toLowerCase();
-    if (/newsletter|friday list|subscribe/.test(s)) return null;
+    if (/newsletter|friday list|subscribe/.test(s)) return 'newsletter';
     if (/seller|valuation|estimate|home-value|sell|cma/.test(s)) return 'seller';
     if (/relocat|city-guide|playbook|moving/.test(s)) return 'relocation';
     return 'buyer';
@@ -43,6 +45,12 @@
       return r;
     };
   }
+
+  // Taps or clicks on a phone number.
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (a) fire('phone');
+  }, true);
 
   // Remember which form was submitted, for forms that redirect to /thank-you/.
   d.addEventListener('submit', function (e) {
