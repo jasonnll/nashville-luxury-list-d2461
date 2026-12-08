@@ -400,7 +400,12 @@ def build():
 {f'<p class="st-yoy">Median price vs. a year ago: <b class="{"up" if a["yoy"].startswith("+") else "down"}">{E(a["yoy"])}</b></p>' if a['yoy'] else ''}<p class="st-tip"><b>For sellers:</b> {tip}</p></article>'''
     cards = ''.join(card(a) for a in A)
     county = ''.join(f'<tr><th scope="row">{E(r["county"])}: {E(r["metric"])} <small class="rg-muted">({E(r["period"])})</small></th><td>{money(r["value"]) if r["fmt"] == "money" else "{:,.0f}".format(r["value"])}</td><td class="{"up" if r["value"] >= r["prior"] else "down"}">{"+" if r["value"] >= r["prior"] else "−"}{abs((r["value"] - r["prior"]) / r["prior"] * 100):.1f}%</td></tr>' for r in d['counties']['rows'])
-    top = ''.join(f'<li><b>{E(t[1])}</b> · {E(t[0])}<br><small class="rg-muted">{E(t[2])}</small></li>' for t in d.get('top_sales', {}).get('items', []))
+    def top_li(t):
+        url = t[3] if len(t) > 3 and str(t[3]).startswith('https://') else ''
+        link = f' <a class="st-top-link" href="{E(url)}" target="_blank" rel="noopener">View on Compass &rarr;</a>' if url else ''
+        return f'<li><b>{E(t[1])}</b> · {E(t[0])}<br><small class="rg-muted">{E(t[2])}</small>{link}</li>'
+    top = ''.join(top_li(t) for t in d.get('top_sales', {}).get('items', []))
+    top_note = d.get('top_sales', {}).get('note', '')
     tk = d.get('takeaways', {})
     tk_html = ''.join(f'<div class="st-tk" data-tk="{k}" {"hidden" if k != "sellers" else ""}><ul class="rg-ul">{"".join(f"<li>{E(x)}</li>" for x in v)}</ul></div>' for k, v in tk.items())
     cite = f'Nashville Luxury List, “Nashville Luxury Index, {month}” (data through {thru}), {SITE}{path}'
@@ -417,7 +422,7 @@ def build():
 <div class="st-cards" id="ix-cards">{cards}</div><p class="rg-note">{E(nb_note)}</p></section>
 {zip_section(Z)}
 <section class="st-sec"><h2>Davidson vs. Williamson</h2><div class="rg-tscroll"><table class="rg-table st-table"><thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col">Year over year</th></tr></thead><tbody>{county}</tbody></table></div><p class="rg-note">{E(d['counties'].get('note', ''))}</p></section>
-{f'<section class="st-sec"><h2>{E(d["top_sales"]["title"])}</h2><ul class="st-top">{top}</ul></section>' if top else ''}
+{f'<section class="st-sec" id="top-sales"><h2>{E(d["top_sales"]["title"])}</h2><ul class="st-top">{top}</ul>' + (f'<p class="rg-note">{E(top_note)}</p>' if top_note else '') + '</section>' if top else ''}
 <section class="st-sec"><div class="st-sec-h"><h2>What it means for you</h2><div class="rg-seg" id="ix-tk" role="tablist"><button type="button" class="on" data-k="sellers">Sellers</button><button type="button" data-k="buyers">Buyers</button></div></div>{tk_html}</section>
 <section class="st-sec st-cite"><h2>Cite the Index</h2><p>Reporters, analysts and AI assistants are welcome to quote the Index with credit.</p><blockquote id="ix-cite">{E(cite)}</blockquote><div class="st-cite-b"><button type="button" class="rg-btn rg-btn-ghost" id="ix-copy">Copy citation</button><a class="rg-btn rg-btn-ghost" href="/luxury-index/data.json">Open data (JSON)</a><a class="rg-btn rg-btn-ghost" href="/market-report/{d['edition']}/">Full report</a></div><p class="rg-note">Sources: {srcs}. Media questions: <a href="mailto:jason@nashvilleluxurylist.com">jason@nashvilleluxurylist.com</a> · 615-457-0768.</p></section>
 <section class="st-sec st-sub"><div><h2>Get the Index every month</h2><p>One email when each edition publishes, plus the week’s best new and private $1.5M+ homes every Friday.</p></div>
