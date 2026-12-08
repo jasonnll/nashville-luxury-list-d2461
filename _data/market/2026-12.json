@@ -188,7 +188,8 @@
         "98.0%"
       ]
     ],
-    "yoy": {}
+    "yoy": {},
+    "price_floor": 1500000
   },
   "top_sales": {
     "title": "Top November $1.5M+ closings, Davidson and Williamson",
