@@ -94,7 +94,7 @@ ${body}
 </main>
 
 <div id="site-footer"></div>
-<script src="/assets/js/partials.js?v=20261118rg"></script>
+<script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 ${idx ? '<script src="/assets/js/idx-config.js?v=20261030b"></script>\n<script src="/assets/js/idx.js?v=20261030b"></script>\n' : ''}<script src="/assets/js/relocation-guide.js?v=${VER}" defer></script>
 </body>

@@ -20,6 +20,8 @@ PROFILES = [
     ("Instagram (Nashville Luxury List)", "https://www.instagram.com/nashvilleluxurylist/"),
     ("Facebook", "https://www.facebook.com/nashvilleluxurylist"),
     ("LinkedIn", "https://www.linkedin.com/in/jasonkloess/"),
+    # Apple Maps (Business Connect) and Bing Places listings, claimed Dec 2026: add their public URLs here when known,
+    # e.g. ("Apple Maps", "https://maps.apple.com/place?auid=..."), ("Bing Places", "https://www.bing.com/maps?...")
 ]
 
 AGENT_REF = {"@id": f"{SITE}/#jason-kloess"}
@@ -114,7 +116,7 @@ def tail(slug_event):
   <a class="btn btn-outline-gold ap-outline-light" href="tel:+16154570768" style="flex:0 0 auto" aria-label="Call Jason">Call</a>
 </nav>
 
-<script src="/assets/js/partials.js?v=20261102a"></script>
+<script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 <script>
 (function(){{

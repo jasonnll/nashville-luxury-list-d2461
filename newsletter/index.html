@@ -369,6 +369,7 @@ h2.h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,5.5vw,36px);
             <legend class="visually-hidden">Relocation</legend>
             <div class="chips" style="margin-top:0">
               <button type="button" class="chip" id="reloc" aria-pressed="false">I'm moving to Nashville</button>
+              <button type="button" class="chip" id="selling" aria-pressed="false">I'm also thinking of selling</button>
             </div>
           </fieldset>
           <div style="display:flex;flex-direction:column;gap:4px">
@@ -667,6 +668,8 @@ window.NLL_CONFIG = {
   });
   var reloc = document.getElementById('reloc');
   reloc.addEventListener('click', function () { reloc.setAttribute('aria-pressed', reloc.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  var selling = document.getElementById('selling');
+  selling.addEventListener('click', function () { selling.setAttribute('aria-pressed', selling.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
 
   function picked(group) {
     return Array.prototype.map.call(document.querySelectorAll('#prefs-form fieldset[data-group="' + group + '"] .chip[aria-pressed="true"]'), function (c) { return c.textContent.trim(); });
@@ -685,7 +688,8 @@ window.NLL_CONFIG = {
     post({
       step: 'prefs', email: state.email, fname: name,
       areas: picked('areas'), price: picked('price')[0] || '', timeline: picked('timeline')[0] || '',
-      relocating: reloc.getAttribute('aria-pressed') === 'true'
+      relocating: reloc.getAttribute('aria-pressed') === 'true',
+      selling: selling.getAttribute('aria-pressed') === 'true'
     }).catch(function () { /* the email is already saved; never block the reader on preferences */ })
       .then(function () { finish(name); });
   });
@@ -712,11 +716,18 @@ window.NLL_CONFIG = {
 <div hidden aria-hidden="true">
   <form name="vip-newsletter" netlify netlify-honeypot="bot-field" hidden>
     <input name="email"><input name="first_name"><input name="last_name"><input name="area_of_interest">
-    <input name="price_point"><input name="timeline"><input name="source"><input name="bot-field">
+    <input name="price_point"><input name="timeline"><input name="source"><input name="intent">
+    <input name="first_touch"><input name="landing_page"><input name="bot-field">
   </form>
   <form name="off-market-access" netlify netlify-honeypot="bot-field" hidden>
     <input name="email"><input name="first_name"><input name="last_name"><input name="lane"><input name="source">
-    <input name="utm_campaign"><input name="bot-field">
+    <input name="utm_campaign"><input name="phone"><input name="sms_consent"><input name="intent">
+    <input name="first_touch"><input name="landing_page"><input name="bot-field">
+  </form>
+  <!-- Behavior signals from known subscribers (/assets/js/signals.js): forwarded to the lead Zap's Slack alert. -->
+  <form name="hot-signal" netlify netlify-honeypot="bot-field" hidden>
+    <input name="email"><input name="mc_eid"><input name="signal"><input name="detail"><input name="page">
+    <input name="first_touch"><input name="landing_page"><input name="bot-field">
   </form>
   <form name="access-match" netlify netlify-honeypot="bot-field" hidden>
     <input name="email"><input name="first_name"><input name="last_name"><input name="phone"><input name="sms_consent">
@@ -724,7 +735,7 @@ window.NLL_CONFIG = {
     <input name="lane"><input name="source"><input name="utm_campaign"><input name="bot-field">
   </form>
 </div>
-<script src="/assets/js/partials.js?v=20261102a"></script>
+<script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104r"></script>
 </body>
 </html>

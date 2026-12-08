@@ -33,6 +33,11 @@ const LEAD_FORMS: Record<string, string> = {
   // /off-market/ Private Buyer Registry (criteria, financing, mobile) and Quiet Sale request (owner's address)
   'private-registry': 'Buyer',
   'quiet-sale': 'Seller',
+  // /sellers/: inline pricing-read form, and the gated Seller Launch Plan download
+  'pricing-read': 'Seller',
+  'marketing-plan': 'Seller',
+  // Behavior signals from known subscribers (/assets/js/signals.js); the Zap alerts Jason in Slack
+  'hot-signal': 'Signal',
 }
 
 // Forms the Zap should treat as another form it already routes (same lane, tags, Compass lead and emails)
@@ -51,7 +56,11 @@ const ZAP_FORM_ALIAS: Record<string, string> = {
   // Quiet Sale request (/off-market/#quiet-sale): Seller lane like home-valuation, with the address, so a Compass
   // lead and an alert to Jason for a private pricing conversation.
   'quiet-sale': 'home-valuation',
+  'pricing-read': 'home-valuation',
 }
+
+// "I'm mostly: buying / selling / relocating / just looking" on signup forms sets the lead's lane.
+const INTENT_LANE: Record<string, string> = { buying: 'Buyer', selling: 'Seller', relocating: 'Relocation', watching: 'Buyer' }
 
 const CRM_WEBHOOK_FALLBACK = 'https://hooks.zapier.com/hooks/catch/25124451/4m7pk3q/'
 
@@ -74,7 +83,8 @@ export default async (req: Request) => {
   const form = clean(payload?.form_name)
   const data = payload?.data ?? {}
   const email = clean(data.email ?? payload?.email).toLowerCase()
-  if (!email) return new Response('missing email')
+  // A behavior signal may carry only Mailchimp's mc_eid (from a Friday List click); the Zap looks the email up.
+  if (!email && !(form === 'hot-signal' && clean(data.mc_eid))) return new Response('missing email')
   const submitted_at = payload?.created_at ?? new Date().toISOString()
 
   const jobs: Promise<boolean>[] = []
@@ -85,7 +95,14 @@ export default async (req: Request) => {
       const zapForm = ZAP_FORM_ALIAS[form] || form
       jobs.push(post(webhook, {
         form: zapForm,
-        lane: clean(data.lane) || LEAD_FORMS[form],
+        lane: INTENT_LANE[clean(data.intent)] || clean(data.lane) || LEAD_FORMS[form],
+        intent: clean(data.intent),
+        first_touch: clean(data.first_touch),
+        landing_page: clean(data.landing_page),
+        signal: clean(data.signal),
+        signal_detail: clean(data.detail),
+        signal_page: clean(data.page),
+        mc_eid: clean(data.mc_eid),
         email,
         first_name: clean(data.first_name) || clean(data.name).split(/\s+/)[0] || '',
         last_name: clean(data.last_name) || (clean(data.first_name) ? '' : clean(data.name).split(/\s+/).slice(1).join(' ')),

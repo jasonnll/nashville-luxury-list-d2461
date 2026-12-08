@@ -65,11 +65,11 @@ COMPARE = [
                 'Green Hills is the better fit for walkability and new construction; Belle Meade for land and privacy'],
         table=dict(
             cols=['', 'Belle Meade', 'Green Hills'],
-            rows=[['Median sale price', '$4,297,155', '$1,249,565'],
-                  ['Price per sq ft', '$880', '$439'],
-                  ['Median days on market', '71', '62'],
-                  ['Sale-to-list', '96.5%', '96.9%'],
-                  ['Period', '3 months to Aug 2026', '3 months to Jun 2026'],
+            rows=[['Median sale price', '$4,396,942', '$1,114,467'],
+                  ['Price per sq ft', '$698', '$422'],
+                  ['Days on market (average)', '82', '77'],
+                  ['Sale-to-list', '97.0%', '96.0%'],
+                  ['Period', '3 months to Oct 2026', '3 months to Oct 2026'],
                   ['Typical luxury range', '$1.5M&ndash;$8M+', '$1.2M&ndash;$4M'],
                   ['Typical lot', '1&ndash;2 acres', 'About 0.3 acre'],
                   ['Government', 'Separate city (inc. 1938): own police, zoning', 'Metro Nashville (Urban Services District)'],
@@ -100,8 +100,8 @@ COMPARE = [
                 'small city levy. The real cost difference is the purchase price per square foot.']),
         ],
         faq=[('Is Belle Meade more expensive than Green Hills?',
-              'Yes, by about double per square foot. Belle Meade\'s median sale price was $4,297,155 ($880 a square foot) over the '
-              'three months to August 2026; Green Hills\' was $1,249,565 ($439 a square foot) over the three months to June 2026 (Redfin).'),
+              'Yes, by well over half again per square foot. Belle Meade\'s median sale price was $4,396,942 ($698 a square foot) over the '
+              'three months to October 2026; Green Hills\' was $1,114,467 ($422 a square foot) over the same period (Redfin).'),
              ('Is Belle Meade a separate city from Nashville?',
               'Yes. Belle Meade incorporated in 1938 and has its own police department and zoning, inside Davidson County. Green Hills '
               'is a neighborhood of Metro Nashville.'),
@@ -135,16 +135,16 @@ COMPARE = [
                 'bigger and more varied, with a historic Main Street, master-planned communities and the region\'s largest estates, '
                 'and its top end goes higher. Both are Williamson County Schools, and property tax is close: about $11,175 on a '
                 '$3 million home in Brentwood vs $12,150 in Franklin.'),
-        points=['Brentwood median: $1.42M; Franklin: $863K (3 months to Aug 2026)',
-                'Franklin homes sold faster: 49 median days vs 63 in Brentwood',
+        points=['Brentwood median: $1.28M; Franklin: $849K (3 months to Oct 2026)',
+                'Franklin homes sold slightly faster: about 61 days on average vs 62 in Brentwood',
                 'Brentwood is about 10 minutes closer to downtown Nashville and BNA',
                 'Franklin\'s estates go higher: September 2026\'s top regional sale was $6.72M on Old Hillsboro Road'],
         table=dict(
             cols=['', 'Brentwood', 'Franklin'],
-            rows=[['Median sale price', '$1,424,058', '$862,929'],
-                  ['Price per sq ft', '$356', '$317'],
-                  ['Median days on market', '63', '49'],
-                  ['Sale-to-list', '97.4%', '98.3%'],
+            rows=[['Median sale price', '$1,281,609', '$849,409'],
+                  ['Price per sq ft', '$352', '$337'],
+                  ['Days on market (average)', '62', '61'],
+                  ['Sale-to-list', '96.8%', '97.9%'],
                   ['Typical luxury range', '$1.2M&ndash;$6M+', '$1.5M&ndash;$7M+'],
                   ['Typical lot', 'About 1 acre (minimum in most of the city)', '0.2 to 20+ acres'],
                   ['Tax rate per $100 assessed', '$1.49', '$1.62'],
@@ -152,7 +152,7 @@ COMPARE = [
                   ['Public schools', 'Williamson County Schools', 'Williamson County Schools; Franklin Special School District (K&ndash;8) in parts'],
                   ['To downtown / BNA', '~20&ndash;25 / ~25 min', '~30&ndash;35 / ~30&ndash;35 min'],
                   ['Gated &amp; club communities', 'Governors Club, Annandale', 'Laurelbrooke, Legends Ridge, Westhaven (club)']],
-            note=f'Medians: {REDFIN}, three months to August 2026, as published in the Nashville Luxury List market report. Lots, ranges '
+            note=f'Medians: {REDFIN}, three months to October 2026, as published in the Nashville Luxury List market report. Lots, ranges '
                  f'and off-peak drive times: The Nashville Relocation Playbook, 2026. Tax: {TAX_SOURCE}.'),
         sections=[
             ('The difference', 'Two kinds of Williamson County', [
@@ -166,13 +166,13 @@ COMPARE = [
                 '<strong>Choose Brentwood</strong> if commute time to Nashville matters, you want an acre in an established neighborhood, '
                 'or you are looking at the gated golf and estate communities. It held firmer than the wider region in 2026.',
                 '<strong>Choose Franklin</strong> if you want a real town center, a walkable master-planned community, acreage, or the '
-                'very top of the estate market. It was the tightest market in the areas we track this year, with homes closing at 98.3% of list.',
+                'very top of the estate market. Homes there closed at a median 97.9% of list in the three months to October 2026, against 96.8% in Brentwood.',
                 'Check the school district on every Franklin address: parts of the city are zoned for the Franklin Special School District '
                 'for kindergarten through eighth grade, then Williamson County high schools.']),
         ],
         faq=[('Is Brentwood or Franklin more expensive?',
-              'Brentwood, on a typical home. Its median sale price was $1,424,058 ($356 a square foot) over the three months to August 2026, '
-              'against $862,929 ($317) in Franklin (Redfin). Franklin\'s highest-priced estates sell for more than Brentwood\'s, though.'),
+              'Brentwood, on a typical home. Its median sale price was $1,281,609 ($352 a square foot) over the three months to October 2026, '
+              'against $849,409 ($337) in Franklin (Redfin). Franklin\'s highest-priced estates sell for more than Brentwood\'s, though.'),
              ('Which has lower property taxes, Brentwood or Franklin?',
               'Brentwood, slightly. At 2026 rates the bill on a $3 million home is about $11,175 in Brentwood ($1.49 per $100 of assessed '
               'value) and about $12,150 in Franklin ($1.62). Both are roughly half the Davidson County bill.'),
@@ -307,25 +307,25 @@ COMPARE = [
         photo='/assets/images/neighborhoods/franklin.jpg',
         desc="Franklin vs Thompson's Station, TN in 2026: median prices, price per square foot, days on market, schools and "
              "what each offers, side by side.",
-        answer=("Thompson's Station is the value play next door to Franklin: a median sale price of <strong>$829,451</strong> at "
-                "<strong>$302 a square foot</strong>, against <strong>$862,929</strong> and <strong>$317</strong> in Franklin over the "
-                "same three months to August 2026. You generally get more house and land for the money in Thompson's Station, in "
+        answer=("Thompson's Station is the value play next door to Franklin: a median sale price of <strong>$852,937</strong> at "
+                "<strong>$299 a square foot</strong>, against <strong>$849,409</strong> and <strong>$337</strong> in Franklin over the "
+                "same three months to October 2026. You generally get more house and land for the money in Thompson's Station, in "
                 "master-planned communities such as Tollgate Village, Bridgemore Village and Canterbury. Franklin offers the historic "
                 "Main Street, more established neighborhoods and a much deeper estate market. Both are Williamson County Schools."),
-        points=["Thompson's Station: $302 a square foot vs $317 in Franklin",
-                'Franklin homes sold faster: 49 median days vs 64',
-                "Thompson's Station homes sold closer to list: 99.2% vs 98.3%"],
+        points=["Thompson's Station: $299 a square foot vs $337 in Franklin",
+                'Franklin homes sold faster: about 61 days on average vs 83',
+                "Thompson's Station homes sold closer to list: 98.7% vs 97.9%"],
         table=dict(
             cols=['', 'Franklin', "Thompson's Station"],
-            rows=[['Median sale price', '$862,929', '$829,451'],
-                  ['Price per sq ft', '$317', '$302'],
-                  ['Median days on market', '49', '64'],
-                  ['Sale-to-list', '98.3%', '99.2%'],
+            rows=[['Median sale price', '$849,409', '$852,937'],
+                  ['Price per sq ft', '$337', '$299'],
+                  ['Days on market (average)', '61', '83'],
+                  ['Sale-to-list', '97.9%', '98.7%'],
                   ['Character', 'Historic Main Street, master-planned (Westhaven), gated estates, horse farms',
                    'Master-planned communities (Tollgate Village, Bridgemore Village, Canterbury), acreage on the rural edges'],
                   ['Public schools', 'Williamson County Schools; FSSD (K&ndash;8) in parts', 'Williamson County Schools'],
                   ['Location', 'Williamson County seat', 'Just south of Franklin']],
-            note=f'{REDFIN}, three months to August 2026, retrieved October 7, 2026.'),
+            note=f'{REDFIN}, three months to October 2026, retrieved November 18, 2026.'),
         sections=[
             ('Choosing', 'Which one fits you', [
                 "<strong>Choose Thompson's Station</strong> if you want newer construction, a larger home for the budget and a quieter "
@@ -334,11 +334,11 @@ COMPARE = [
                 "market: Franklin's estates along Old Hillsboro Road regularly trade above $5 million."]),
         ],
         faq=[("Is Thompson's Station cheaper than Franklin?",
-              "Slightly, per square foot: $302 against $317 over the three months to August 2026, with medians of $829,451 and $862,929 (Redfin)."),
+              "Per square foot, yes: $299 against $337 over the three months to October 2026, though the medians were close, at $852,937 and $849,409 (Redfin)."),
              ("Is Thompson's Station in Williamson County Schools?",
               "Yes. Thompson's Station is served by Williamson County Schools."),
              ("How fast are homes selling in Thompson's Station?",
-              'In a median of 64 days, at a median 99.2% of list price, over the three months to August 2026 (Redfin).')],
+              'In about 83 days on average, at a median 98.7% of list price, over the three months to October 2026 (Redfin).')],
         sources=[("Thompson's Station luxury realtor page", '/thompsons-station-tn-luxury-realtor/'), ('Franklin guide', '/neighborhoods/franklin/'),
                  ('Market report', '/market-report/')],
         related=[('/compare/brentwood-vs-franklin/', 'Brentwood vs Franklin'), ('/franklin-tn-luxury-realtor/', 'Franklin luxury realtor'),
@@ -494,21 +494,21 @@ ANSWERS = [
         photo='/images/1805-shackleford/kitchen-island.jpg',
         desc='Median days on market for Belle Meade, Brentwood, Green Hills, Franklin and East Nashville, plus $1M+ supply, so '
              'you can plan a luxury sale.',
-        answer=('Plan on about two months on the market, then roughly 30 to 45 days to close. In the three months to August 2026, homes '
-                'sold in a median of <strong>49 days in Franklin</strong>, <strong>63 in Brentwood</strong>, <strong>62 in Green Hills</strong> '
-                'and <strong>71 in Belle Meade</strong>. The $1 million-plus market regionally had about <strong>five months of supply</strong> '
+        answer=('Plan on about two months on the market, then roughly 30 to 45 days to close. In the three months to October 2026, homes '
+                'took about <strong>61 days on average in Franklin</strong>, <strong>62 in Brentwood</strong>, <strong>77 in Green Hills</strong> '
+                'and <strong>82 in Belle Meade</strong> (Redfin). The $1 million-plus market regionally had about <strong>five months of supply</strong> '
                 'in September 2026, and 43% of active $1M+ listings had cut their price, so a well-priced home still sells in weeks while an '
                 'overpriced one can sit for months.'),
-        points=['Franklin was fastest: 49 median days', 'Belle Meade was slowest: 71 median days, with few sales',
+        points=['East Nashville (37206) and Franklin were quickest: about 58 and 61 days', 'Forest Hills and Belle Meade were slowest: about 95 and 82 days, with few sales',
                 'About 2,289 $1M+ homes were for sale against ~460 closings a month', 'Price is the biggest lever on time'],
-        sections=[('By area', 'Median days on market, luxury areas', 'DOM_TABLE'),
+        sections=[('By area', 'Days on market, luxury areas', 'DOM_TABLE'),
                   ('Timing', 'What changes the clock', [
                       'The first two weeks matter most. That is when agents and buyers who have been waiting see the home, and when a price that is '
                       'too high gets noticed. A quiet start, such as a Private Exclusive or Coming Soon period, can test price before the public '
                       'days-on-market count begins.',
                       'After an accepted offer, a financed purchase usually takes 30 to 45 days to close; cash can close faster.'])],
         faq=[('How long do luxury homes take to sell in Brentwood?',
-              'A median of 63 days on the market in the three months to August 2026, at a median 97.4% of list price (Redfin).'),
+              'About 62 days on average in the three months to October 2026, at a median 96.8% of list price (Redfin).'),
              ('Is the Nashville luxury market slowing down?',
               'Regionally, closings fell 10% year over year in September 2026 while inventory rose 3%, and the $1M+ tier had about five months '
               'of supply, which leans toward buyers. Well-priced homes in the best locations are still selling quickly.')],

@@ -102,6 +102,8 @@ export default async (req: Request) => {
   if (price) tags.push(`Price: ${price}`)
   if (timeline) tags.push(`Timeline: ${timeline}`)
   if (relocating) tags.push('Relocating')
+  const selling = data.selling === true || data.selling === 'true'
+  if (selling) tags.push('Intent: selling')
 
   const tagRes = await fetch(`${base}/tags`, {
     method: 'POST',
@@ -118,6 +120,14 @@ export default async (req: Request) => {
       timeline: '', timeline_stated_on: '', price_range: '', areas: '', address: '', goal: '', message: '',
       moving_from: '', financing: '', has_agent: '',
       source: `Friday List page${src ? ` – ${src}` : ''}`, utm_campaign: '', playbook_url: '', submitted_at,
+    })
+  } else if (selling) {
+    // Gap 6: a subscriber who says they're thinking of selling is a seller lead (Compass + Slack alert via the Zap).
+    await forwardToZap({
+      form: 'intent-seller', lane: 'Seller', intent: 'selling', email, first_name: fname, last_name: '', phone: '', sms_consent: 'No',
+      timeline, timeline_stated_on: timeline ? submitted_at.slice(0, 10) : '', price_range: price, areas: areas.join(', '),
+      address: '', goal: 'Friday List subscriber thinking of selling', message: relocating ? 'Also relocating' : '',
+      moving_from: '', financing: '', has_agent: '', source: 'Friday List page – preferences', utm_campaign: '', playbook_url: '', submitted_at,
     })
   } else if (areas.length || price || (timeline && timeline !== 'Just watching') || relocating) {
     await forwardToZap({
