@@ -3,10 +3,28 @@
  "price_floor": "$1.5M+",
  "headline": "One sentence on what moved this week.",
  "counties": [
-  {"county": "Davidson", "new_listings": 0, "pending": 0, "closed": 0, "price_cuts": 0},
-  {"county": "Williamson", "new_listings": 0, "pending": 0, "closed": 0, "price_cuts": 0}
+  {
+   "county": "Davidson",
+   "new_listings": 0,
+   "pending": 0,
+   "closed": 0,
+   "price_cuts": 0,
+   "private": 0
+  },
+  {
+   "county": "Williamson",
+   "new_listings": 0,
+   "pending": 0,
+   "closed": 0,
+   "price_cuts": 0,
+   "private": 0
+  }
  ],
  "private_homes": 0,
  "notable": [],
- "source": "RealTracs MLS via Compass, single-family homes and condos listed or sold at $1.5M+, the 7 days ending the Thursday before this Friday. Private and coming-soon count: Compass Private Exclusives and Coming Soon homes at $1.5M+ seen by Nashville Luxury List that week."
+ "source": "RealTracs MLS via Compass, single-family homes and condos listed or sold at $1.5M+, the 7 days ending the Thursday before this Friday. Private and coming-soon counts: Compass Private Exclusives and Compass Coming Soon homes in each county as of the pull, counted by Jason Kloess (Compass); no addresses are published.",
+ "private_all_prices": {
+  "Davidson": 0,
+  "Williamson": 0
+ }
 }
