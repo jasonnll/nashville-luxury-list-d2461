@@ -1,139 +1,130 @@
 {
  "name": "Nashville Luxury Index",
- "edition": "2026-11",
- "month": "November 2026",
- "data_through": "October 2026",
+ "edition": "2026-12",
+ "month": "December 2026",
+ "data_through": "November 2026",
  "url": "https://www.nashvilleluxurylist.com/luxury-index/",
- "citation": "Nashville Luxury List, “Nashville Luxury Index, November 2026” (data through October 2026), https://www.nashvilleluxurylist.com/luxury-index/",
+ "citation": "Nashville Luxury List, “Nashville Luxury Index, December 2026” (data through November 2026), https://www.nashvilleluxurylist.com/luxury-index/",
  "license": "CC BY 4.0 (credit Nashville Luxury List)",
  "market_temperature": "Buyer’s market",
  "key_stats": [
   {
-   "value": "2,540",
-   "label": "October closings",
-   "note": "9 counties, -12% YoY"
+   "value": "133",
+   "label": "$1.5M+ closings",
+   "note": "Nov 2026 · Davidson 44, Williamson 89"
   },
   {
-   "value": "-21%",
-   "label": "Pending sales",
-   "note": "1,805 under contract, Oct 2026 vs Oct 2025"
+   "value": "$2.61M",
+   "label": "Davidson $1.5M+ median",
+   "note": "Nov 2026 · Williamson $2.15M"
   },
   {
-   "value": "6 mo",
-   "label": "Supply",
-   "note": "15,379 homes for sale, all prices"
+   "value": "7.7 mo",
+   "label": "Supply ($1.5M+)",
+   "note": "Davidson 10.2, Williamson 6.4 · Dec 7 listings vs Sep to Nov sales"
   },
   {
-   "value": "+18.6%",
-   "label": "Williamson listings",
-   "note": "1,665 active, Oct 2026 YoY"
+   "value": "151",
+   "label": "Private & coming soon",
+   "note": "$1.5M+ Compass homes not on the MLS, Dec 7"
   }
  ],
  "summary": [
-  "Across nine Middle Tennessee counties, 2,540 homes closed in October, 12% fewer than a year earlier, and pending sales fell 21% to 1,805.",
-  "15,379 homes were for sale, about six months of supply at the current pace, according to Greater Nashville Realtors.",
-  "Williamson County had 1,665 active listings in October, up 18.6% from a year earlier; Davidson County had 4,621, up 11.1%.",
-  "The nine-county median sale price was $499,990, and the median condo price was $343,776.",
-  "At $1.5M and up, 144 homes closed in Davidson and Williamson in October (Realtracs), with medians of $2.10M in Davidson and $1.95M in Williamson; by December 7 there were about 10.2 months of $1.5M+ supply in Davidson and 6.4 in Williamson."
+  "133 homes closed at $1.5M and up in Davidson and Williamson in November (Realtracs MLS): 44 in Davidson and 89 in Williamson, down from 144 in October.",
+  "Davidson's $1.5M+ median rose to $2.61M from $2.10M in October, as 16 of its 44 sales were $3M or more. Williamson's median was $2.15M.",
+  "On December 7 there were 498 active $1.5M+ listings in Davidson and 605 in Williamson: about 10.2 and 6.4 months of supply at the last three months' sales pace.",
+  "Across the 27-county Realtracs region, 1,927 homes closed in November, 14% fewer than a year earlier, and the median sale price was $446,500, down 1%."
  ],
  "neighborhoods": [
   {
-   "name": "Belle Meade",
-   "median": 4396942.0,
-   "dom": 82.0,
-   "ppsf": 698.0,
-   "stl": 97.0,
-   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/belle-meade/"
-  },
-  {
-   "name": "Forest Hills",
-   "median": 2597193.0,
-   "dom": 95.0,
-   "ppsf": 601.0,
-   "stl": 94.5,
-   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/forest-hills-oak-hill/"
-  },
-  {
    "name": "College Grove (37046)",
-   "median": 1911270.0,
-   "dom": 77.0,
-   "ppsf": 446.0,
-   "stl": 98.3,
+   "median": 3388163.0,
+   "dom": 28.0,
+   "ppsf": 539.0,
+   "stl": 98.4,
    "guide": "https://www.nashvilleluxurylist.com/neighborhoods/college-grove/"
   },
   {
-   "name": "Oak Hill",
-   "median": 1526438.0,
-   "dom": 63.0,
-   "ppsf": 452.0,
-   "stl": 89.6,
-   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/forest-hills-oak-hill/"
+   "name": "Belle Meade & West End (37205)",
+   "median": 2750000.0,
+   "dom": 7.0,
+   "ppsf": 613.0,
+   "stl": 97.3,
+   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/belle-meade/"
   },
   {
-   "name": "Brentwood",
-   "median": 1281609.0,
-   "dom": 62.0,
-   "ppsf": 352.0,
-   "stl": 96.8,
-   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/brentwood/"
+   "name": "12 South & Melrose (37204)",
+   "median": 2350000.0,
+   "dom": 22.0,
+   "ppsf": 471.0,
+   "stl": 97.7,
+   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/12-south/"
   },
   {
-   "name": "Green Hills",
-   "median": 1114467.0,
-   "dom": 77.0,
-   "ppsf": 422.0,
-   "stl": 96.0,
+   "name": "Green Hills & Forest Hills (37215)",
+   "median": 2300000.0,
+   "dom": 18.0,
+   "ppsf": 460.0,
+   "stl": 96.5,
    "guide": "https://www.nashvilleluxurylist.com/neighborhoods/green-hills/"
   },
   {
-   "name": "Nolensville",
-   "median": 969326.0,
-   "dom": 64.0,
-   "ppsf": 288.0,
-   "stl": 97.7,
-   "guide": null
-  },
-  {
-   "name": "Thompson's Station",
-   "median": 852937.0,
-   "dom": 83.0,
-   "ppsf": 299.0,
-   "stl": 98.7,
-   "guide": "https://www.nashvilleluxurylist.com/thompsons-station-tn-luxury-realtor/"
+   "name": "Brentwood",
+   "median": 2240000.0,
+   "dom": 27.0,
+   "ppsf": 440.0,
+   "stl": 97.2,
+   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/brentwood/"
   },
   {
    "name": "Franklin",
-   "median": 849409.0,
-   "dom": 61.0,
-   "ppsf": 337.0,
+   "median": 2055000.0,
+   "dom": 27.0,
+   "ppsf": 497.0,
    "stl": 97.9,
    "guide": "https://www.nashvilleluxurylist.com/neighborhoods/franklin/"
   },
   {
-   "name": "East Nashville (37206)",
-   "median": 691645.0,
-   "dom": 58.0,
-   "ppsf": 401.0,
-   "stl": 97.4,
-   "guide": "https://www.nashvilleluxurylist.com/neighborhoods/east-nashville/"
+   "name": "Thompson's Station",
+   "median": 1900000.0,
+   "dom": 14.0,
+   "ppsf": 414.0,
+   "stl": 99.4,
+   "guide": "https://www.nashvilleluxurylist.com/thompsons-station-tn-luxury-realtor/"
   },
   {
-   "name": "Nashville (citywide)",
-   "median": 457132.0,
-   "dom": 66.0,
-   "ppsf": 263.0,
-   "stl": 97.3,
+   "name": "Nolensville (37135)",
+   "median": 1697450.0,
+   "dom": 16.5,
+   "ppsf": 371.0,
+   "stl": 99.4,
+   "guide": null
+  },
+  {
+   "name": "Davidson County ($1.5M+)",
+   "median": 2264500.0,
+   "dom": 21.5,
+   "ppsf": 503.0,
+   "stl": 97.1,
+   "guide": null
+  },
+  {
+   "name": "Williamson County ($1.5M+)",
+   "median": 2056000.0,
+   "dom": 25.0,
+   "ppsf": 474.0,
+   "stl": 98.0,
    "guide": null
   }
  ],
- "neighborhood_note": "Three months ending October 2026, all home types, from Redfin calculations of MLS and public-record data (retrieved November 18, 2026). Days on market is Redfin’s reported average. Forest Hills, Oak Hill, Thompson’s Station and Nolensville are the cities of those names; College Grove is ZIP 37046 and East Nashville is ZIP 37206. Belle Meade, Forest Hills and Oak Hill have few sales a month, so their figures can swing widely.",
+ "neighborhood_note": "Closed sales at $1.5M and up, September 1 to November 30, 2026, from Realtracs MLS (compiled by Jason Kloess, Compass). Days on market is the MLS median. Areas are ZIP codes or cities as labeled; Oak Hill and East Nashville had fewer than 10 sales and are left out. Earlier editions used Redfin medians for all price ranges, so these figures are not comparable with past editions.",
  "counties": [
   {
    "county": "Williamson",
    "metric": "Median listing price",
-   "period": "Sep 2026",
-   "value": 1155000,
-   "prior": 1144338,
+   "period": "Nov 2026",
+   "value": 1198250,
+   "prior": 1175000,
    "fmt": "money"
   },
   {
@@ -147,9 +138,9 @@
   {
    "county": "Davidson",
    "metric": "Median listing price",
-   "period": "Sep 2026",
+   "period": "Oct 2026",
    "value": 525000,
-   "prior": 549900,
+   "prior": 549450,
    "fmt": "money"
   },
   {
@@ -163,16 +154,16 @@
  ],
  "sources": [
   [
-   "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, October 2026 (compiled by Jason Kloess, Compass)",
+   "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, December 2025 to November 2026 (compiled by Jason Kloess, Compass)",
    "https://www.nashvilleluxurylist.com/luxury-index/#by-zip"
   ],
   [
    "Realtracs MLS: $1.5M+ active, coming soon and under contract listings, Davidson and Williamson counties, as of December 7, 2026 (compiled by Jason Kloess, Compass)",
-   "https://www.nashvilleluxurylist.com/market-report/2026-11/"
+   "https://www.nashvilleluxurylist.com/market-report/2026-12/"
   ],
   [
-   "Greater Nashville Realtors monthly home sales report (October 2026 snapshot)",
-   "https://www.greaternashvillerealtors.org/monthly-home-sales-report"
+   "Realtracs monthly market stats, November 2026",
+   "https://realtracs.com/info/monthly-stats"
   ],
   [
    "FRED: Realtor.com median listing price, Williamson County, TN",
@@ -189,50 +180,6 @@
   [
    "FRED: Realtor.com active listings, Davidson County, TN",
    "https://fred.stlouisfed.org/series/ACTLISCOU47037"
-  ],
-  [
-   "Redfin: Belle Meade housing market",
-   "https://www.redfin.com/city/1224/TN/Belle-Meade/housing-market"
-  ],
-  [
-   "Redfin: Brentwood housing market",
-   "https://www.redfin.com/city/2149/TN/Brentwood/housing-market"
-  ],
-  [
-   "Redfin: Green Hills housing market",
-   "https://www.redfin.com/neighborhood/207762/TN/Nashville/Green-Hills/housing-market"
-  ],
-  [
-   "Redfin: Franklin housing market",
-   "https://www.redfin.com/city/7080/TN/Franklin/housing-market"
-  ],
-  [
-   "Redfin: 37206 housing market",
-   "https://www.redfin.com/zipcode/37206/housing-market"
-  ],
-  [
-   "Redfin: Nashville housing market",
-   "https://www.redfin.com/city/13415/TN/Nashville/housing-market"
-  ],
-  [
-   "Redfin: Forest Hills housing market",
-   "https://www.redfin.com/city/6913/TN/Forest-Hills/housing-market"
-  ],
-  [
-   "Redfin: Oak Hill housing market",
-   "https://www.redfin.com/city/14175/TN/Oak-Hill/housing-market"
-  ],
-  [
-   "Redfin: 37046 (College Grove) housing market",
-   "https://www.redfin.com/zipcode/37046/housing-market"
-  ],
-  [
-   "Redfin: Thompson’s Station housing market",
-   "https://www.redfin.com/city/18788/TN/Thompson-s-Station/housing-market"
-  ],
-  [
-   "Redfin: Nolensville housing market",
-   "https://www.redfin.com/city/13801/TN/Nolensville/housing-market"
   ]
  ],
  "by_zip": [
@@ -718,6 +665,7 @@
   }
  ],
  "editions": [
+  "https://www.nashvilleluxurylist.com/market-report/2026-12/",
   "https://www.nashvilleluxurylist.com/market-report/2026-11/",
   "https://www.nashvilleluxurylist.com/market-report/2026-10/"
  ]

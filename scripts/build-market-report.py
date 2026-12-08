@@ -21,6 +21,7 @@ HUB_PHOTO = "/assets/images/neighborhoods/oak-hill.jpg"
 EDITION_PHOTOS = {
     "2026-10": "/assets/images/neighborhoods/college-grove.jpg",
     "2026-11": "/assets/images/neighborhoods/forest-hills.jpg",
+    "2026-12": "/assets/images/neighborhoods/the-grove.jpg",
 }
 
 
