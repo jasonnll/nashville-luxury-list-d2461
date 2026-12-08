@@ -137,7 +137,7 @@
           "name": "How much is my Nashville home worth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Request a valuation at /home-valuation/. Jason prices from this month's closed and pending sales in your neighborhood, not an algorithm, and adjusts for condition, lot and the competition you'll face."
+            "text": "Request a private pricing read with the form at the bottom of this page. Jason prices from this month's closed and pending sales in your neighborhood, not an algorithm, and adjusts for condition, lot and the competition you'll face."
           }
         },
         {
@@ -227,6 +227,25 @@
 <script>(function(w,d){if(w.__nll3pInit)return;w.__nll3pInit=1;function add(l){(l||[]).forEach(function(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s);});}var g=0,m=0;function google(){if(g)return;g=1;add(w.__nll3p);}function meta(){if(m)return;m=1;add(w.__nll3pLate);}function first(){google();setTimeout(meta,3000);}['pointerdown','keydown','touchstart','scroll'].forEach(function(t){w.addEventListener(t,first,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(google,2500);setTimeout(meta,10000);});})(window,document);</script>
 <link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css?v=20261112d">
+<style>
+.slp-plan{margin-top:2.5rem;display:grid;gap:1.5rem;background:rgba(250,247,239,.06);border:1px solid rgba(216,197,154,.35);padding:clamp(1.25rem,3vw,2rem)}
+@media(min-width:900px){.slp-plan{grid-template-columns:1fr 1.1fr;align-items:center}}
+.slp-plan h3{font-family:var(--font-serif);font-style:normal;font-weight:500;font-size:1.6rem;margin:.4rem 0 .6rem}
+.slp-form label{display:block;margin-bottom:.8rem;font-size:.85rem}
+.slp-form label span{display:block;margin-bottom:.3rem}
+.slp-form em{font-style:normal;opacity:.75}
+.slp-form input:not([type=checkbox]),.slp-form select{width:100%;padding:.75rem .85rem;border:1px solid var(--stone);background:#fff;color:#2E2A24;font:inherit;font-size:1rem;border-radius:0}
+.slp-row{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+@media(max-width:520px){.slp-row{grid-template-columns:1fr}}
+.slp-check{display:flex!important;gap:.55rem;align-items:flex-start;font-size:.78rem!important;line-height:1.5;opacity:.85}
+.slp-check input{margin-top:.2rem}
+.slp-fine{font-size:.8rem;opacity:.8;margin-top:.7rem}
+.slp-form .btn{width:100%;justify-content:center}
+.slp-dark{background:var(--ivory);color:#2E2A24;padding:clamp(1.25rem,3vw,2rem);border-top:3px solid var(--bronze);scroll-margin-top:calc(var(--header-h,72px) + 1rem)}
+.slp-dark .form-success h3{color:var(--ink)}
+#launch-plan{scroll-margin-top:calc(var(--header-h,72px) + 1rem)}
+</style>
+<script>document.addEventListener('submit',function(e){if(e.target&&e.target.id==='slp-plan-form'){setTimeout(function(){try{window.open('/assets/guides/nll-seller-launch-plan-2026.pdf','_blank','noopener')}catch(x){}},400)}});</script>
 </head>
 <body class="ap-has-sticky">
 
@@ -284,7 +303,8 @@
         <li>Compass Concierge: improvements paid at closing*</li>
         <li>Monthly luxury market data</li>
       </ul>
-      <p class="ap-updated">Updated October 2026 &middot; By Jason Kloess, REALTOR&reg;, Compass</p>
+      <p style="margin:1rem 0 .4rem"><a class="btn btn-gold" href="#pricing-read">Request a private pricing read</a> <a class="btn btn-outline-gold" href="#launch-plan" style="margin-left:.4rem">Get the Seller Launch Plan</a></p>
+      <p class="ap-updated">Updated December 2026 &middot; By Jason Kloess, REALTOR&reg;, Compass</p>
     </div>
   </div>
 </section>
@@ -326,8 +346,8 @@
     <div class="ap-record">
       <div>
         <div class="ap-steps">
-          <div class="ap-step"><div class="n">1</div><div><h3>Private exclusive first</h3><p>Before a home goes public it can be offered as a Compass Private Exclusive, and Jason emails it to every Middle Tennessee agent, more than 9,000 of them, so agents who already have qualified buyers hear about it first.</p></div></div>
-          <div class="ap-step"><div class="n">2</div><div><h3>Coming soon, live and open house</h3><p>The same agent-wide email goes out again at coming soon, on the day it goes live and before each open house.</p></div></div>
+          <div class="ap-step"><div class="n">1</div><div><h3>Private exclusive first (optional)</h3><p>Before a home goes public it can be offered as a Compass Private Exclusive: quiet, one-to-one introductions to Compass agents, the top agents in your area and qualified buyers on Jason&rsquo;s Private Buyer Registry, so price is tested with no days on market.</p></div></div>
+          <div class="ap-step"><div class="n">2</div><div><h3>Coming soon, live and open house</h3><p>At Coming Soon, Jason emails every Middle Tennessee agent, more than 9,000 of them, then again on the day it goes live and before each open house.</p></div></div>
           <div class="ap-step"><div class="n">3</div><div><h3>Photography and video, promoted</h3><p>A professional photo shoot and video, then paid promotion of that video to the buyers most likely to move at this price.</p></div></div>
           <div class="ap-step"><div class="n">4</div><div><h3>Targeted buyer ads</h3><p>Google, Facebook and Instagram campaigns aimed at luxury buyers in Middle Tennessee and at people relocating here.</p></div></div>
           <div class="ap-step"><div class="n">5</div><div><h3>The Nashville Luxury List</h3><p>Every listing is featured in Jason's weekly email of the area's best $1.5M+ homes, read by 600+ buyers who are actively looking.</p></div></div>
@@ -342,6 +362,31 @@
           <li><div><b>1702 Russell Street</b><small>East Nashville</small></div><span>$1,365,000</span></li>
           <li><div><b>1417 Eastland Avenue</b><small>East Nashville</small></div><span>$1,244,000</span></li>
         </ul>
+      </div>
+    </div>
+    <div class="slp-plan" id="launch-plan">
+      <div class="slp-plan-copy">
+        <span class="eyebrow">Free download &middot; 6 pages</span>
+        <h3>The Seller Launch Plan</h3>
+        <p>The full playbook Jason presents at listing appointments: the three-phase launch, every channel your home reaches, the first 21 days week by week, and the Monday seller report.</p>
+      </div>
+      <div class="form-wrapper slp-form">
+        <form name="marketing-plan" method="POST" action="/sellers/" netlify data-netlify="true" data-netlify-honeypot="bot-field" id="slp-plan-form">
+          <input type="hidden" name="form-name" value="marketing-plan">
+          <input type="hidden" name="source" value="Sellers page – Seller Launch Plan download">
+          <input type="hidden" name="lane" value="Seller">
+          <input type="hidden" name="goal" value="Downloaded the Seller Launch Plan">
+          <p hidden><label>Leave blank <input name="bot-field"></label></p>
+          <div class="slp-row"><label><span>First name</span><input name="first_name" autocomplete="given-name" required></label><label><span>Email</span><input name="email" type="email" autocomplete="email" required></label></div>
+          <div class="slp-row"><label><span>Home address <em>(optional)</em></span><input name="address" autocomplete="street-address"></label><label><span>Thinking of selling</span><select name="timeline"><option value="">Select</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just planning ahead</option></select></label></div>
+          <button type="submit" class="btn btn-gold">Send me the plan</button>
+          <p class="slp-fine">Opens instantly. Your details go only to Jason. <a href="/privacy-policy/">Privacy</a>.</p>
+        </form>
+        <div class="form-success" style="display:none">
+          <h3>Your plan is ready.</h3>
+          <p><a class="btn btn-gold" href="/assets/guides/nll-seller-launch-plan-2026.pdf" download="Nashville-Luxury-List-Seller-Launch-Plan.pdf" target="_blank" rel="noopener">Download the Seller Launch Plan (PDF)</a></p>
+          <p class="slp-fine">Want Jason to walk you through it for your home? <a href="#pricing-read">Request a pricing read</a>.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -378,7 +423,7 @@
       <h2 class="section-title" id="faqh">Questions, answered</h2>
     </div>
     <div class="ap-faq">
-      <details><summary>How much is my Nashville home worth?</summary><div class="ap-faq-a">Request a valuation at /home-valuation/. Jason prices from this month's closed and pending sales in your neighborhood, not an algorithm, and adjusts for condition, lot and the competition you'll face.</div></details>
+      <details><summary>How much is my Nashville home worth?</summary><div class="ap-faq-a">Request a private pricing read with the form at the bottom of this page. Jason prices from this month's closed and pending sales in your neighborhood, not an algorithm, and adjusts for condition, lot and the competition you'll face.</div></details>
       <details><summary>How should I price a luxury home right now?</summary><div class="ap-faq-a">Price to the last 90 days of sales. In September 2026, 43% of active $1M+ listings in the region were below their original asking price, so homes priced to spring's numbers are adjusting. Well-priced homes in the best locations still sell quickly.</div></details>
       <details><summary>How do you market a luxury home?</summary><div class="ap-faq-a">A Compass Private Exclusive or Coming Soon launch announced to 9,000+ Middle Tennessee agents, professional photography and video, targeted Google, Facebook and Instagram ads, and the weekly Nashville Luxury List sent to 600+ buyers.</div></details>
       <details><summary>Can I improve my home before listing without paying up front?</summary><div class="ap-faq-a">Yes. Compass Concierge fronts the cost of staging, paint, flooring and 100+ other services, with zero due until closing.* Terms apply; see the Compass Concierge page.</div></details>
@@ -391,12 +436,25 @@
     <div>
       <span class="eyebrow">Next step</span>
       <h2 class="section-title" id="ap-final-h" style="margin:.6rem 0 1rem">What could your home sell for?</h2>
-      <p class="ap-lede">Start with a valuation. Jason will show you the sales behind the number and how he'd launch your home.</p>
+      <p class="ap-lede">Request a private pricing read right here. Jason will show you the sales behind the number and how he&rsquo;d launch your home. No algorithm, no obligation.</p>
       <p class="ap-contact">Call or text <a href="tel:+16154570768">615-457-0768</a> &middot; <a href="mailto:jason@nashvilleluxurylist.com">jason@nashvilleluxurylist.com</a></p>
     </div>
-    <div>
-      <a class="btn btn-gold btn-lg" href="/contact/">Contact Jason</a>
-      <a class="btn btn-outline-gold btn-lg ap-outline-light" href="/relocation/">Get the Relocation Playbook</a>
+    <div class="form-wrapper slp-form slp-dark" id="pricing-read">
+      <form name="pricing-read" method="POST" action="/sellers/" netlify data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="pricing-read">
+        <input type="hidden" name="source" value="Sellers page – Pricing read">
+        <input type="hidden" name="lane" value="Seller">
+        <input type="hidden" name="goal" value="Private pricing read">
+        <p hidden><label>Leave blank <input name="bot-field"></label></p>
+        <label><span>Property address</span><input name="address" autocomplete="street-address" required></label>
+        <div class="slp-row"><label><span>First name</span><input name="first_name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last_name" autocomplete="family-name"></label></div>
+        <div class="slp-row"><label><span>Email</span><input name="email" type="email" autocomplete="email" required></label><label><span>Mobile</span><input name="phone" type="tel" autocomplete="tel"></label></div>
+        <label><span>When might you sell?</span><select name="timeline" required><option value="">Select</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>12+ months, just curious</option></select></label>
+        <label class="slp-check"><input type="checkbox" name="sms_consent" value="Yes"> Text me about my pricing read. Jason Kloess, Compass. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
+        <button type="submit" class="btn btn-gold btn-lg">Request my pricing read</button>
+        <p class="slp-fine">Private. Jason replies within one business day with the sales behind the number.</p>
+      </form>
+      <div class="form-success" style="display:none"><h3>Received.</h3><p>Jason will be in touch within one business day. Urgent? Text <a href="sms:+16154570768">615-457-0768</a>.</p></div>
     </div>
   </div>
 </section>
@@ -451,7 +509,7 @@
   <a class="btn btn-outline-gold ap-outline-light" href="tel:+16154570768" style="flex:0 0 auto" aria-label="Call Jason">Call</a>
 </nav>
 
-<script src="/assets/js/partials.js?v=20261102a"></script>
+<script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 <script>
 (function(){

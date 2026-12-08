@@ -1,0 +1,121 @@
+"""Turn a Realtracs closed-sales export into the Luxury Index ZIP table data (aggregates only).
+
+Usage (run by hand or by the monthly task; never on Netlify):
+    python3 scripts/zip_table.py <export.csv> [--floor 1500000]
+
+The export is Jason's Realtracs search of CLOSED sales for one county over the last 12 months. It holds agent
+names and phone numbers, so it is never committed: only the per-ZIP aggregates in
+_data/market/zip/<county>.json are. A ZIP with fewer than MIN_SALES closings is folded into "Other ZIPs" so a
+single sale is never published as a median. build_seller_tools.py renders the table on /luxury-index/#by-zip.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import date
+
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, '_data', 'market', 'zip')
+MIN_SALES = 5
+
+# How buyers name each ZIP. Plain area names only (no descriptions of who lives there).
+ZIP_NAMES = {
+    '37205': 'Belle Meade, West End, Sylvan Heights', '37215': 'Green Hills, Forest Hills, Lipscomb',
+    '37204': '12 South, Melrose, Waverly-Belmont', '37209': 'Sylvan Park, The Nations, West Nashville',
+    '37212': 'Hillsboro Village, Belmont, Music Row', '37220': 'Oak Hill, Crieve Hall north',
+    '37027': 'Brentwood (Davidson County side)', '37206': 'East Nashville, Lockeland Springs, Edgefield',
+    '37216': 'Inglewood, East Nashville north', '37203': 'The Gulch, Midtown, Edgehill',
+    '37201': 'Downtown', '37208': 'Germantown, North Nashville', '37221': 'Bellevue',
+    '37138': 'Old Hickory', '37211': 'Crieve Hall, South Nashville', '37218': 'Bordeaux, Scottsboro',
+    '37207': 'East Nashville north, Cleveland Park', '37219': 'Downtown', '37214': 'Donelson',
+}
+# Same ZIP, different name when the county differs.
+ZIP_NAMES_BY_COUNTY = {
+    'Williamson': {'37027': 'Brentwood', '37221': 'Bellevue (Williamson County side)', '37135': 'Nolensville'},
+}
+ZIP_NAMES.update({
+    '37064': 'Franklin (west and south)', '37067': 'Franklin (Cool Springs, east)', '37069': 'Franklin (Westhaven, north)',
+    '37179': "Thompson's Station", '37046': 'College Grove', '37135': 'Nolensville', '37014': 'Arrington',
+    '37174': 'Spring Hill', '37062': 'Fairview',
+})
+
+
+def money_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(r'[$,]', '', regex=True), errors='coerce')
+
+
+def top_acres(g):
+    """Acreage of the top sale when it is 10+ acres, so a farm sale isn't mistaken for a house price."""
+    if 'Acres' not in g.columns:
+        return None
+    a = pd.to_numeric(g.loc[g.SalesPrice.idxmax(), 'Acres'], errors='coerce')
+    return round(float(a), 1) if pd.notna(a) and a >= 10 else None
+
+
+def stats(g):
+    """Medians skip blank values (a few exports have rows with no list price or square footage)."""
+    med = lambda x: x.dropna().median()
+    s2l = med(g.SalesPrice / g.ListPrice)
+    s2o = med(g.SalesPrice / g.OriginalListPrice)
+    ppsf = med(g.SalesPricePerSqFt)
+    return {
+        'closed': int(len(g)),
+        'median_price': int(round(med(g.SalesPrice))),
+        'median_ppsf': None if pd.isna(ppsf) else int(round(ppsf)),
+        'median_dom': float(med(g.DaysOnMarket)),
+        'sale_to_list': round(float(s2l), 3),
+        'sale_to_original_list': round(float(s2o), 3),
+        'top_price': int(g.SalesPrice.max()),
+        'top_acres': top_acres(g),
+        'closed_3m_plus': int((g.SalesPrice >= 3_000_000).sum()),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('csv')
+    ap.add_argument('--floor', type=int, default=1_500_000)
+    a = ap.parse_args()
+    d = pd.read_csv(a.csv, low_memory=False)
+    need = ['ListingStatus', 'County', 'ZipCode', 'ListPrice', 'OriginalListPrice', 'SalesPrice', 'SalesPricePerSqFt', 'DaysOnMarket', 'ClosedDate']
+    missing = [c for c in need if c not in d.columns]
+    if missing:
+        sys.exit(f'Export is missing columns: {", ".join(missing)}')
+    for c in ('ListPrice', 'OriginalListPrice', 'SalesPrice', 'SalesPricePerSqFt', 'DaysOnMarket'):
+        d[c] = money_num(d[c])
+    d['closed'] = pd.to_datetime(d.ClosedDate, format='mixed', errors='coerce')
+    d = d[(d.ListingStatus.str.lower() == 'closed') & (d.SalesPrice >= a.floor) & d.closed.notna()]
+    counties = d.County.dropna().unique().tolist()
+    if len(counties) != 1:
+        sys.exit(f'Expected one county per export, found: {counties}')
+    county = counties[0]
+    d['zip'] = d.ZipCode.astype(str).str[:5]
+    rows, other = [], []
+    for z, g in d.groupby('zip'):
+        (rows if len(g) >= MIN_SALES else other).append((z, g))
+    rows.sort(key=lambda t: -len(t[1]))
+    q = d.groupby(d.closed.dt.to_period('Q')).size()
+    out = {
+        'county': county,
+        'price_floor': a.floor,
+        'window_start': d.closed.min().date().isoformat(),
+        'window_end': d.closed.max().date().isoformat(),
+        'generated': date.today().isoformat(),
+        'source': f'Realtracs MLS closed sales, {county} County, ${a.floor / 1e6:g}M and up, compiled by Jason Kloess (Compass). '
+                  'Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.',
+        'min_sales': MIN_SALES,
+        'all': stats(d),
+        'zips': [dict(zip=z, area=ZIP_NAMES_BY_COUNTY.get(county, {}).get(z) or ZIP_NAMES.get(z, ''), **stats(g)) for z, g in rows],
+        'other': (dict(zips=[z for z, _ in other], **stats(pd.concat([g for _, g in other]))) if other else None),
+        'by_quarter': [{'quarter': str(p), 'closed': int(n)} for p, n in q.items()],
+    }
+    os.makedirs(OUT, exist_ok=True)
+    f = os.path.join(OUT, f'{county.lower()}.json')
+    json.dump(out, open(f, 'w'), indent=1)
+    print(f'Wrote {f}: {out["all"]["closed"]} sales, {len(rows)} ZIPs (+{len(other)} folded), {out["window_start"]} to {out["window_end"]}')
+
+
+if __name__ == '__main__':
+    main()

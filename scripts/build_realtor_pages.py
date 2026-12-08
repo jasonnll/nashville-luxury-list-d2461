@@ -303,15 +303,15 @@ NEW_PAGES = [
         card_line='Buying or selling in East Nashville? Jason has closed more homes here than anywhere else.',
         market=dict(
             label='East Nashville (37206) market',
-            stats=[('$739,680', 'Median sale price', '37206 · 3 mo. to Aug 2026'),
-                   ('56 days', 'Median time on market', '37206 · 3 mo. to Aug 2026'),
-                   ('98.3%', 'Sale-to-list ratio', '37206 · 3 mo. to Aug 2026'),
-                   ('$340', 'Median price per sq ft', '37206 · 3 mo. to Aug 2026')],
-            source='Redfin calculations of MLS and public-record data, all home types, retrieved October 7, 2026.',
-            paras=['The 37206 median sits near $740,000 across all home types, but renovated historic homes and larger new builds on prime Lockeland Springs and Edgefield streets regularly trade above $1 million. East Nashville\'s luxury inventory sits mostly in and around Lockeland Springs, Edgefield and the streets near Five Points.',
+            stats=[('$691,645', 'Median sale price', '37206 · 3 mo. to Oct 2026'),
+                   ('58 days', 'Average time on market', '37206 · 3 mo. to Oct 2026'),
+                   ('97.4%', 'Sale-to-list ratio', '37206 · 3 mo. to Oct 2026'),
+                   ('$401', 'Median price per sq ft', '37206 · 3 mo. to Oct 2026')],
+            source='Redfin calculations of MLS and public-record data, all home types, retrieved November 18, 2026.',
+            paras=['The 37206 median sits near $690,000 across all home types, but renovated historic homes and larger new builds on prime Lockeland Springs and Edgefield streets regularly trade above $1 million. East Nashville\'s luxury inventory sits mostly in and around Lockeland Springs, Edgefield and the streets near Five Points.',
                    'Parts of East Nashville sit in historic overlays, which govern exterior changes and new construction. First Street data shown on Redfin rates 37206 at moderate flood risk overall, with about 11% of properties at risk of severe flooding over 30 years, concentrated closer to the Cumberland River and creeks, so flood risk depends on the street.',
                    'The 37206 ZIP code carries a Walk Score of 55, Shelby Park and the Shelby Bottoms Greenway are on the east edge, and downtown Nashville is typically 5 to 10 minutes by car.']),
-        faq_extra=[('How fast are East Nashville homes selling?', 'Homes in 37206 sold in a median of 56 days over the three months ending August 2026, at a median 98.3% of list price (Redfin).'),
+        faq_extra=[('How fast are East Nashville homes selling?', 'Homes in 37206 took about 58 days on average to sell over the three months ending October 2026, at a median 97.4% of list price (Redfin).'),
                    ('Is East Nashville in a historic overlay?', 'Parts of it are. Historic and conservation overlays govern exterior changes, demolition and new construction on many Lockeland Springs and Edgefield streets, so check the overlay before you plan a renovation or addition.')],
         testimonials=['joy-t'],
     ),
@@ -347,14 +347,14 @@ NEW_PAGES = [
         card_line="Buying or selling in Thompson's Station? Jason has closed three homes here, up to $1.56M.",
         market=dict(
             label="Thompson's Station market",
-            stats=[('$829,451', 'Median sale price', '3 mo. to Aug 2026'),
-                   ('64 days', 'Median time on market', '3 mo. to Aug 2026'),
-                   ('99.2%', 'Sale-to-list ratio', '3 mo. to Aug 2026'),
-                   ('$302', 'Median price per sq ft', 'vs $317 in Franklin')],
-            source='Redfin calculations of MLS and public-record data, all home types, retrieved October 7, 2026.',
+            stats=[('$852,937', 'Median sale price', '3 mo. to Oct 2026'),
+                   ('83 days', 'Average time on market', '3 mo. to Oct 2026'),
+                   ('98.7%', 'Sale-to-list ratio', '3 mo. to Oct 2026'),
+                   ('$299', 'Median price per sq ft', 'vs $337 in Franklin')],
+            source='Redfin calculations of MLS and public-record data, all home types, retrieved November 18, 2026.',
             paras=["Thompson's Station sits in Williamson County just south of Franklin, with master-planned communities such as Tollgate Village, Bridgemore Village and Canterbury, and acreage properties on the town's rural edges.",
-                   "Its median price per square foot was $302 against $317 in Franklin, so buyers generally get more house and land for the money. Homes are served by Williamson County Schools, and Thompson's Station Elementary holds a 9/10 GreatSchools rating."]),
-        faq_extra=[("Are Thompson's Station homes selling over or under list price?", 'Close to list. Homes sold for a median 99.2% of list price over the three months ending August 2026, in a median of 64 days (Redfin).'),
+                   "Its median price per square foot was $299 against $337 in Franklin, so buyers generally get more house and land for the money. Homes are served by Williamson County Schools, and Thompson's Station Elementary holds a 9/10 GreatSchools rating."]),
+        faq_extra=[("Are Thompson's Station homes selling over or under list price?", 'Close to list. Homes sold for a median 98.7% of list price over the three months ending October 2026, taking about 83 days on average (Redfin).'),
                    ("Is Thompson's Station in Williamson County Schools?", "Yes. Thompson's Station is served by Williamson County Schools, and Thompson's Station Elementary holds a 9/10 GreatSchools rating.")],
         testimonials=['keith-s'],
     ),
@@ -577,6 +577,79 @@ def assemble(p, data, crumbs, title, desc, answer, points, stats, rec_body, faq_
     out = out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
     return out
 
+
+# ── Hub: "best luxury realtor in [neighborhood]" ──────────────────────────────
+HUB_PATH = '/best-luxury-realtor/'
+HUB_KEYS = ('nashville', 'east-nashville', '12-south', 'green-hills', 'brentwood', 'franklin', 'thompsons-station')
+
+
+def hub_page(data):
+    """One page that answers "best luxury realtor in X" for every area with a record, linking each area page."""
+    title = 'Best Luxury Realtor in Nashville, Brentwood and Franklin, by Neighborhood'
+    desc = ('Jason Kloess\'s closed sales by neighborhood across Nashville and Williamson County: count, top sale and '
+            'latest closing for each area, from his Compass record, with a link to every address.')
+    rows, faq, ld_items = [], [], []
+    for k in HUB_KEYS:
+        name, href = AREA_LABEL[k]
+        if not href or not os.path.exists(os.path.join(ROOT, href.strip('/'), 'index.html')):
+            continue
+        sm = summary([s for s in data['sales'] if AREA_MATCH[k](s)])
+        listed = listings_in(k, data)
+        if sm:
+            t = sm['top']
+            rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', str(sm['n']),
+                         f"{money(t['price'])}<br><small>{E(t['address'])}</small>", mon_short(sm['last']),
+                         f'<a href="{href}" style="color:var(--bronze-deep)">See the record &rarr;</a>'])
+        elif listed:
+            rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', '0',
+                         f"Listing {E(listed[0]['address'])}", '&ndash;',
+                         f'<a href="{href}" style="color:var(--bronze-deep)">See the listing &rarr;</a>'])
+        else:
+            continue
+        faq.append((f'Who is the best luxury realtor in {name}?',
+                    f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} '
+                    f'The full list is on the <a href="{href}">{E(name)} page</a>.'))
+        ld_items.append({'@type': 'ListItem', 'position': len(ld_items) + 1, 'url': SITE + href,
+                         'name': f'Best luxury realtor in {name}: Jason Kloess\'s record'})
+    total = data['closed_count']
+    n1m = sum(s['price'] >= 1_000_000 for s in data['sales'])
+    answer = (f'No one publishes an official ranking, so the honest answer is a record you can check. Jason Kloess of '
+              f'Compass has {plural(total, "closed sale")} on his Compass profile, {n1m} of them at $1 million or more. '
+              f'Below is his record in each neighborhood, with a link to every address.')
+    points = ['Every count comes from his Compass profile and refreshes on each site build',
+              'Each area page lists the address, price, month and side he represented',
+              'Where he has no closings yet, the page says so']
+    table = L.table(['Neighborhood', 'Closed sales', 'Top sale', 'Latest closing', ''], rows,
+                    label='Jason Kloess closed sales by neighborhood', first_is_th=False) + '\n' + source_note(data)
+    crit = L.criteria([
+        ('Ask for addresses, not career totals', 'Badges and totals are hard to compare. Recent closed addresses at your price, with the side the agent represented, are easy to check.'),
+        ('Match the agent to the street', 'Belle Meade, 12 South and Thompson\'s Station are different markets. Ask what the agent closed on your blocks in the last two years.'),
+        ('Get the launch plan in writing', 'Sellers should see the first 21 days: private exclusive or not, who hears first, the photo and video budget and where the ads run. <a href="/sellers/#launch-plan" style="color:var(--bronze-deep)">See Jason\'s plan</a>.'),
+    ])
+    faq.append(('How do I contact Jason Kloess?', 'Call or text 615-457-0768, email jason@nashvilleluxurylist.com, or use the contact page. He works from Compass Nashville, 1610 West End Ave, Suite 115, Nashville, TN 37203.'))
+    crumbs = [('Home', '/'), ('Best Luxury Realtor', None)]
+    graph = L.graph_base(HUB_PATH, title, desc, [('Home', '/'), ('Best Luxury Realtor', HUB_PATH)], about={'@type': 'Place', 'name': 'Nashville and Williamson County, Tennessee'},
+                         faq=faq, extra=[{'@type': 'ItemList', '@id': f'{SITE}{HUB_PATH}#areas', 'name': 'Luxury realtor record by neighborhood',
+                                          'numberOfItems': len(ld_items), 'itemListElement': ld_items},
+                                         record_ld(HUB_PATH, 'All closed sales by Jason Kloess', data['sales'])])
+    photo = '/assets/images/neighborhoods/belle-meade.jpg'
+    if not os.path.exists(os.path.join(ROOT, photo.strip('/'))):
+        photo = '/assets/images/hero/brentwood-estate.jpg'
+    out = (L.head(title + ' | Nashville Luxury List', desc, HUB_PATH, photo, graph, pixel_name='Best Luxury Realtor Hub')
+           + L.hero(crumbs, 'Nashville &middot; Brentwood &middot; Franklin &middot; Williamson County',
+                    'Who is the best <em>luxury realtor</em> in your neighborhood?', answer, points, photo,
+                    'Selling or buying above $1.5M? Ask Jason for the record on your street.',
+                    updated=f'Record updated {fmt_day(data["retrieved"])} &middot; By Jason Kloess, REALTOR&reg;, Compass')
+           + L.section('ap-record', 'The record', 'Jason Kloess, neighborhood by neighborhood',
+                       lede='Closed sales on his Compass profile, grouped the way buyers search. Nashville counts every Davidson County sale, so it includes the Nashville neighborhoods below it.',
+                       body=table)
+           + L.section('ap-choose', 'Hiring an agent', 'How to judge any agent\'s claim to be the best', body=crit, alt=True)
+           + L.section('ap-faq', 'FAQ', 'Questions, answered', body=L.faq_block(faq))
+           + L.final_cta('Want the record on your street?', 'Tell Jason the address. He\'ll send the recent $1.5M+ sales around it and what they mean for your price.')
+           .replace('href="/relocation/">Get the Relocation Playbook', 'href="/sellers/#pricing-read">Request a Pricing Read')
+           + L.COMPLIANCE + L.tail('best_realtor_hub'))
+    return out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
+
 # ── Record blocks on existing pages ───────────────────────────────────────────
 def city_block(key, data, nearby_key=None):
     """Replaces the closed-sales list in the dark 'What Jason has sold' section of a city realtor page."""
@@ -730,6 +803,8 @@ def main():
             record_ld(path, f'Closed sales by Jason Kloess in {AREA_LABEL[near or key][0]}', sales))
         if edit(rel, fn):
             changed.append(path)
+    if write(HUB_PATH.strip('/') + '/index.html', hub_page(data)):
+        changed.append(HUB_PATH)
     if edit('past-sales/index.html', lambda src: set_ld(
             replace_region(src, 'all', past_sales_block(data), r'<section class="ap-sec alt" aria-labelledby="how">'),
             record_ld('/past-sales/', 'All closed sales by Jason Kloess', data['sales']))):
@@ -738,7 +813,7 @@ def main():
         changed.append('/llms.txt')
 
     def sitemap(src):
-        for p in NEW_PAGES:
+        for p in NEW_PAGES + [dict(path=HUB_PATH)]:
             loc = f'<loc>{SITE}{p["path"]}</loc>'
             if loc not in src and os.path.exists(os.path.join(ROOT, p['path'].strip('/'), 'index.html')):
                 src = src.replace('</urlset>', f'  <url>{loc}<lastmod>{data["retrieved"]}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>')

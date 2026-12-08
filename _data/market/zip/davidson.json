@@ -1,0 +1,245 @@
+{
+ "county": "Davidson",
+ "price_floor": 1500000,
+ "window_start": "2025-12-08",
+ "window_end": "2026-12-07",
+ "generated": "2026-12-07",
+ "source": "Realtracs MLS closed sales, Davidson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
+ "min_sales": 5,
+ "all": {
+  "closed": 723,
+  "median_price": 2225000,
+  "median_ppsf": 509,
+  "median_dom": 17.0,
+  "sale_to_list": 0.974,
+  "sale_to_original_list": 0.967,
+  "top_price": 13500000,
+  "top_acres": null,
+  "closed_3m_plus": 193
+ },
+ "zips": [
+  {
+   "zip": "37215",
+   "area": "Green Hills, Forest Hills, Lipscomb",
+   "closed": 206,
+   "median_price": 2225000,
+   "median_ppsf": 467,
+   "median_dom": 15.5,
+   "sale_to_list": 0.974,
+   "sale_to_original_list": 0.963,
+   "top_price": 8500000,
+   "top_acres": null,
+   "closed_3m_plus": 46
+  },
+  {
+   "zip": "37205",
+   "area": "Belle Meade, West End, Sylvan Heights",
+   "closed": 172,
+   "median_price": 2500000,
+   "median_ppsf": 572,
+   "median_dom": 11.5,
+   "sale_to_list": 0.97,
+   "sale_to_original_list": 0.964,
+   "top_price": 11550000,
+   "top_acres": null,
+   "closed_3m_plus": 74
+  },
+  {
+   "zip": "37204",
+   "area": "12 South, Melrose, Waverly-Belmont",
+   "closed": 95,
+   "median_price": 2475000,
+   "median_ppsf": 527,
+   "median_dom": 24.0,
+   "sale_to_list": 0.975,
+   "sale_to_original_list": 0.962,
+   "top_price": 10750000,
+   "top_acres": null,
+   "closed_3m_plus": 27
+  },
+  {
+   "zip": "37209",
+   "area": "Sylvan Park, The Nations, West Nashville",
+   "closed": 49,
+   "median_price": 1770000,
+   "median_ppsf": 482,
+   "median_dom": 12.0,
+   "sale_to_list": 0.988,
+   "sale_to_original_list": 0.979,
+   "top_price": 4275000,
+   "top_acres": null,
+   "closed_3m_plus": 2
+  },
+  {
+   "zip": "37212",
+   "area": "Hillsboro Village, Belmont, Music Row",
+   "closed": 44,
+   "median_price": 2262500,
+   "median_ppsf": 598,
+   "median_dom": 24.0,
+   "sale_to_list": 0.971,
+   "sale_to_original_list": 0.96,
+   "top_price": 5064050,
+   "top_acres": null,
+   "closed_3m_plus": 14
+  },
+  {
+   "zip": "37220",
+   "area": "Oak Hill, Crieve Hall north",
+   "closed": 36,
+   "median_price": 2652500,
+   "median_ppsf": 505,
+   "median_dom": 24.5,
+   "sale_to_list": 0.983,
+   "sale_to_original_list": 0.974,
+   "top_price": 9100000,
+   "top_acres": null,
+   "closed_3m_plus": 15
+  },
+  {
+   "zip": "37027",
+   "area": "Brentwood (Davidson County side)",
+   "closed": 30,
+   "median_price": 2387500,
+   "median_ppsf": 462,
+   "median_dom": 33.0,
+   "sale_to_list": 0.971,
+   "sale_to_original_list": 0.96,
+   "top_price": 4350000,
+   "top_acres": null,
+   "closed_3m_plus": 8
+  },
+  {
+   "zip": "37206",
+   "area": "East Nashville, Lockeland Springs, Edgefield",
+   "closed": 26,
+   "median_price": 1937500,
+   "median_ppsf": 495,
+   "median_dom": 9.0,
+   "sale_to_list": 0.983,
+   "sale_to_original_list": 0.985,
+   "top_price": 2900000,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  },
+  {
+   "zip": "37203",
+   "area": "The Gulch, Midtown, Edgehill",
+   "closed": 18,
+   "median_price": 1912500,
+   "median_ppsf": 797,
+   "median_dom": 29.5,
+   "sale_to_list": 0.978,
+   "sale_to_original_list": 0.978,
+   "top_price": 6000000,
+   "top_acres": null,
+   "closed_3m_plus": 2
+  },
+  {
+   "zip": "37138",
+   "area": "Old Hickory",
+   "closed": 9,
+   "median_price": 1850000,
+   "median_ppsf": 319,
+   "median_dom": 64.0,
+   "sale_to_list": 0.932,
+   "sale_to_original_list": 0.879,
+   "top_price": 2400000,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  },
+  {
+   "zip": "37201",
+   "area": "Downtown",
+   "closed": 8,
+   "median_price": 2897500,
+   "median_ppsf": 1812,
+   "median_dom": 73.0,
+   "sale_to_list": 0.97,
+   "sale_to_original_list": 0.937,
+   "top_price": 13500000,
+   "top_acres": null,
+   "closed_3m_plus": 3
+  },
+  {
+   "zip": "37221",
+   "area": "Bellevue",
+   "closed": 8,
+   "median_price": 1987500,
+   "median_ppsf": 408,
+   "median_dom": 30.5,
+   "sale_to_list": 0.984,
+   "sale_to_original_list": 0.984,
+   "top_price": 3250000,
+   "top_acres": null,
+   "closed_3m_plus": 1
+  },
+  {
+   "zip": "37216",
+   "area": "Inglewood, East Nashville north",
+   "closed": 6,
+   "median_price": 1687450,
+   "median_ppsf": 399,
+   "median_dom": 23.0,
+   "sale_to_list": 1.0,
+   "sale_to_original_list": 0.993,
+   "top_price": 1800000,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  },
+  {
+   "zip": "37208",
+   "area": "Germantown, North Nashville",
+   "closed": 5,
+   "median_price": 2075000,
+   "median_ppsf": 667,
+   "median_dom": 6.0,
+   "sale_to_list": 0.987,
+   "sale_to_original_list": 0.965,
+   "top_price": 2349000,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  }
+ ],
+ "other": {
+  "zips": [
+   "37072",
+   "37080",
+   "37189",
+   "37207",
+   "37211",
+   "37218"
+  ],
+  "closed": 11,
+  "median_price": 1750000,
+  "median_ppsf": 395,
+  "median_dom": 7.0,
+  "sale_to_list": 0.98,
+  "sale_to_original_list": 0.977,
+  "top_price": 4200000,
+  "top_acres": 94.2,
+  "closed_3m_plus": 1
+ },
+ "by_quarter": [
+  {
+   "quarter": "2025Q4",
+   "closed": 40
+  },
+  {
+   "quarter": "2026Q1",
+   "closed": 138
+  },
+  {
+   "quarter": "2026Q2",
+   "closed": 241
+  },
+  {
+   "quarter": "2026Q3",
+   "closed": 204
+  },
+  {
+   "quarter": "2026Q4",
+   "closed": 100
+  }
+ ]
+}

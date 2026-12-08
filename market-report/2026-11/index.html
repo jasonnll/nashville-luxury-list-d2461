@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=20261113pl">
 <link rel="stylesheet" href="/assets/css/palette.css?v=20261113pl">
-<link rel="stylesheet" href="/assets/css/agent-page.css?v=20261118vh">
+<link rel="stylesheet" href="/assets/css/agent-page.css?v=20261102a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -138,14 +138,13 @@
    },
    "spatialCoverage": "Davidson County and Williamson County, Tennessee",
    "isBasedOn": [
+    "https://www.nashvilleluxurylist.com/luxury-index/#by-zip",
+    "https://www.nashvilleluxurylist.com/market-report/2026-11/",
     "https://www.greaternashvillerealtors.org/monthly-home-sales-report",
     "https://fred.stlouisfed.org/series/MEDLISPRI47187",
     "https://fred.stlouisfed.org/series/ACTLISCOU47187",
     "https://fred.stlouisfed.org/series/MEDLISPRI47037",
     "https://fred.stlouisfed.org/series/ACTLISCOU47037",
-    "https://williamsonsource.com/williamson-county-property-transfers-october-5-2026/",
-    "https://williamsonsource.com/williamson-county-property-transfers-october-19-2026/",
-    "https://williamsonsource.com/williamson-county-property-transfers-october-26-2026/",
     "https://www.redfin.com/city/1224/TN/Belle-Meade/housing-market",
     "https://www.redfin.com/city/2149/TN/Brentwood/housing-market",
     "https://www.redfin.com/neighborhood/207762/TN/Nashville/Green-Hills/housing-market",
@@ -179,28 +178,37 @@
 <div id="floating-cta" class="floating-cta"></div>
 
 <main>
-<section class="ap-hero ap-hero--photo" aria-labelledby="ap-h1">
-  <img class="ap-hero-bg" src="/.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=1600&amp;q=72" srcset="/.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=800&amp;q=72 800w, /.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=1600&amp;q=72 1600w, /.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=2400&amp;q=72 2400w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+<section class="ap-hero" aria-labelledby="ap-h1">
+  <img class="ap-hero-bg" src="/.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=1600&amp;q=60" srcset="/.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=800&amp;q=60 800w, /.netlify/images?url=/assets/images/neighborhoods/forest-hills.jpg&amp;w=1600&amp;q=60 1600w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="container">
-    <div class="ap-hero-text">
+    <div>
       <nav class="ap-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/market-report/">Market Report</a> &rsaquo; November 2026</nav>
       <span class="eyebrow">Market report &middot; Data through October 2026</span>
       <h1 id="ap-h1">Nashville Luxury Market Report: November 2026</h1>
-    </div>
-  </div>
-</section>
-<section class="ap-sec ap-intro" aria-label="In brief">
-  <div class="container">
-    <div class="ap-intro-text">
       <p class="ap-answer">Closings and new contracts slowed in October while listings kept climbing.</p>
       <ul class="ap-points">
         <li>Across nine Middle Tennessee counties, 2,540 homes closed in October, 12% fewer than a year earlier, and pending sales fell 21% to 1,805.</li>
         <li>15,379 homes were for sale, about six months of supply at the current pace, according to Greater Nashville Realtors.</li>
         <li>Williamson County had 1,665 active listings in October, up 18.6% from a year earlier; Davidson County had 4,621, up 11.1%.</li>
         <li>The nine-county median sale price was $499,990, and the median condo price was $343,776.</li>
+        <li>At $1.5M and up, 144 homes closed in Davidson and Williamson in October (Realtracs), with medians of $2.10M in Davidson and $1.95M in Williamson; by December 7 there were about 10.2 months of $1.5M+ supply in Davidson and 6.4 in Williamson.</li>
       </ul>
       <p class="ap-updated">Published 2026-11-18 &middot; By Jason Kloess, REALTOR&reg;, Compass</p>
     </div>
+    <aside class="ap-card" id="talk" aria-label="Contact Jason Kloess">
+      <div class="ap-card-head">
+        <img src="/.netlify/images?url=/assets/images/jason-kloess.jpg&amp;w=200&amp;q=75" alt="Jason Kloess, luxury REALTOR&reg; with Compass" width="84" height="84" decoding="async">
+        <div><h2>Talk to Jason</h2><p>REALTOR&reg; &middot; Compass &middot; TN #357138</p></div>
+      </div>
+      <p>Want this read on your home or your search? Jason can pull the comps behind these numbers for your street.</p>
+      <a class="btn btn-gold btn-lg" href="/contact/">Contact Jason</a>
+      <a class="btn btn-outline-gold btn-lg" href="/newsletter/">Get Off-Market Homes Weekly</a>
+      <div class="ap-card-contact">
+        <a href="tel:+16154570768">Call or text 615-457-0768</a>
+        <a href="mailto:jason@nashvilleluxurylist.com">jason@nashvilleluxurylist.com</a>
+        <span>Compass Nashville &middot; 1610 West End Ave, Suite 115, Nashville, TN 37203</span>
+      </div>
+    </aside>
   </div>
 </section>
 <section class="ap-strip" aria-label="Key numbers">
@@ -240,8 +248,10 @@
       <h2 class="section-title" id="lux">The luxury market</h2>
     </div>
     <div class="ap-prose">
-      <p>No October count of $1M+ closings or listings had been published when this edition was prepared, so this month leans on county listing data. Williamson County is a reasonable stand-in for the luxury tier: its median listing price was about $1.16M in September, so roughly half of its listings are priced above $1.1M. Williamson had 1,665 active listings in October, up 18.6% from a year earlier, and has held above 1,650 every month since July.</p>
-      <p>Across the nine-county region, pending sales fell 21% from a year earlier, a sharper drop than closings (down 12%). Contracts signed now become closings over the next month or two, so closings are likely to stay soft into the end of the year. With about six months of supply overall, buyers have more room to negotiate than they did a year ago, and sellers are competing with more listings.</p>
+      <p>Realtracs MLS data shows 144 homes closed at $1.5M and up across Davidson and Williamson counties in October: 49 in Davidson and 95 in Williamson. That is down from 153 in September and well below the June peak of 246. Davidson's median sale was $2.10M after a median 21 days on market, at 97.0% of the final list price. Williamson's median was $1.95M after 20 days, at 98.5%.</p>
+      <p>Williamson's top end was deeper: 25 of its 95 October sales were $3M or more and 10 were $5M or more, against 8 and 2 in Davidson. Green Hills (37215) led Davidson with 17 closings. Franklin's 37064 led Williamson with 35, and College Grove (37046) had 10 sales at a $3.67M median. Davidson sellers closed at a median 94.9% of their original asking price, so many first prices were set too high; in Williamson the figure was 97.7%.</p>
+      <p>Contracts ran ahead of closings. At least 55 Davidson homes and 93 Williamson homes at $1.5M+ went under contract in October, counting those that have since closed and those still pending on December 7, against 49 and 95 closings. Supply is the bigger story. On December 7, 498 Davidson homes and 605 Williamson homes were listed at $1.5M and up, plus 29 and 23 marked coming soon. At the last three months' closing pace, that is roughly 10.2 months of supply in Davidson and 6.4 in Williamson. The median active listing had been on the market 67 days in Davidson and 66 in Williamson, and 34% and 30% had cut their price at least once.</p>
+      <p>Listings kept building. Williamson had 1,665 active listings in October, up 18.6% from a year earlier, and has held above 1,650 every month since July. Across the nine-county region, pending sales fell 21% from a year earlier, a sharper drop than closings (down 12%). Contracts signed now become closings over the next month or two, so $1.5M+ closings are likely to stay soft into the end of the year.</p>
     </div>
   </div>
 </section>
@@ -296,12 +306,14 @@
   <div class="container">
     <div class="ap-head">
       <span class="eyebrow">Sales</span>
-      <h2 class="section-title" id="top">Notable October transfers in Williamson County</h2>
+      <h2 class="section-title" id="top">Top October $1.5M+ closings, Davidson and Williamson</h2>
     </div>
     <div class="ap-hoods">
-      <div class="ap-hood"><small>Closed</small><h3>Trident Ridge, Troubadour (College Grove)</h3><p><strong>$11.50M</strong> &middot; Deed recorded Oct 26-30; county records don't state property type</p></div>
-      <div class="ap-hood"><small>Closed</small><h3>Mountaintop Drive, The Grove (College Grove)</h3><p><strong>$6.85M</strong> &middot; Deed recorded Oct 19-23; county records don't state property type</p></div>
-      <div class="ap-hood"><small>Closed</small><h3>Geralds Drive, Reserve at Raintree Forest (Brentwood)</h3><p><strong>$4.36M</strong> &middot; Deed recorded Oct 5-9; county records don't state property type</p></div>
+      <div class="ap-hood"><small>Closed</small><h3>Bennett Hollow Road, Thompson's Station</h3><p><strong>$13.25M</strong> &middot; 23 acres; 14 days on market</p></div>
+      <div class="ap-hood"><small>Closed</small><h3>Trident Ridge Road, Troubadour (College Grove)</h3><p><strong>$11.50M</strong> &middot; 78 days on market</p></div>
+      <div class="ap-hood"><small>Closed</small><h3>Sweeney Hollow Road, Leiper's Fork (Franklin)</h3><p><strong>$10.00M</strong> &middot; 41 acres</p></div>
+      <div class="ap-hood"><small>Closed</small><h3>Meadowlake Road, Meadow Lake (Brentwood)</h3><p><strong>$8.39M</strong> &middot; 42 days on market</p></div>
+      <div class="ap-hood"><small>Closed</small><h3>Stanford Drive, Stanford Heights (Green Hills)</h3><p><strong>$7.00M</strong> &middot; 6.4 acres; 62 days on market</p></div>
     </div>
   </div>
 </section>
@@ -315,6 +327,7 @@
       <div class="ap-means">
         <h3>If you're buying</h3>
         <ul>
+          <li><strong>&rarr;</strong> On December 7 there were about 10 months of $1.5M+ supply in Davidson and 6 in Williamson, and roughly a third of active listings had cut their price: negotiate from the comps, not the asking price.</li>
           <li><strong>&rarr;</strong> Six months of supply and a 21% drop in contracts give you room to negotiate on price, repairs and closing costs.</li>
           <li><strong>&rarr;</strong> Ask how long a home has been listed and whether the price has been cut; the longer it has sat, the more room there usually is.</li>
           <li><strong>&rarr;</strong> Well-priced homes in the most sought-after locations still sell, so have your financing ready before you tour.</li>
@@ -323,6 +336,7 @@
       <div class="ap-means">
         <h3>If you're selling</h3>
         <ul>
+          <li><strong>&rarr;</strong> Davidson's $1.5M+ sellers closed at a median 94.9% of their original asking price in October; launching at the right number saves a price cut later.</li>
           <li><strong>&rarr;</strong> Price to recent closed sales, not to what neighbors listed for in the spring.</li>
           <li><strong>&rarr;</strong> With more listings to choose from, condition and presentation decide which homes get the showings.</li>
           <li><strong>&rarr;</strong> If you can wait, a private pre-market launch lets you test the price before the home goes public.</li>
@@ -338,8 +352,8 @@
       <h2 class="section-title" id="more">Keep tracking the market</h2>
     </div>
     <div class="ap-areas"><a class="ap-area" href="/market-report/2026-10/"><small>Older</small><b>October 2026</b><span>Read &rarr;</span></a><a class="ap-area" href="/market-report/"><small>Archive</small><b>All market reports</b><span>Browse &rarr;</span></a><a class="ap-area" href="/newsletter/"><small>Weekly</small><b>Off-market homes</b><span>Get the list &rarr;</span></a></div>
-    <p class="ap-note" style="margin-top:1.5rem">Sources: <a href="https://www.greaternashvillerealtors.org/monthly-home-sales-report" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Greater Nashville Realtors monthly home sales report (October 2026 snapshot)</a>; <a href="https://fred.stlouisfed.org/series/MEDLISPRI47187" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com median listing price, Williamson County, TN</a>; <a href="https://fred.stlouisfed.org/series/ACTLISCOU47187" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com active listings, Williamson County, TN</a>; <a href="https://fred.stlouisfed.org/series/MEDLISPRI47037" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com median listing price, Davidson County, TN</a>; <a href="https://fred.stlouisfed.org/series/ACTLISCOU47037" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com active listings, Davidson County, TN</a>; <a href="https://williamsonsource.com/williamson-county-property-transfers-october-5-2026/" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Williamson Source: property transfers, Oct 5-9, 2026</a>; <a href="https://williamsonsource.com/williamson-county-property-transfers-october-19-2026/" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Williamson Source: property transfers, Oct 19-23, 2026</a>; <a href="https://williamsonsource.com/williamson-county-property-transfers-october-26-2026/" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Williamson Source: property transfers, Oct 26-30, 2026</a>; <a href="https://www.redfin.com/city/1224/TN/Belle-Meade/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Belle Meade housing market</a>; <a href="https://www.redfin.com/city/2149/TN/Brentwood/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Brentwood housing market</a>; <a href="https://www.redfin.com/neighborhood/207762/TN/Nashville/Green-Hills/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Green Hills housing market</a>; <a href="https://www.redfin.com/city/7080/TN/Franklin/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Franklin housing market</a>; <a href="https://www.redfin.com/zipcode/37206/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: 37206 housing market</a>; <a href="https://www.redfin.com/city/13415/TN/Nashville/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Nashville housing market</a>; <a href="https://www.redfin.com/city/6913/TN/Forest-Hills/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Forest Hills housing market</a>; <a href="https://www.redfin.com/city/14175/TN/Oak-Hill/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Oak Hill housing market</a>; <a href="https://www.redfin.com/zipcode/37046/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: 37046 (College Grove) housing market</a>; <a href="https://www.redfin.com/city/18788/TN/Thompson-s-Station/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Thompson’s Station housing market</a>; <a href="https://www.redfin.com/city/13801/TN/Nolensville/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Nolensville housing market</a>.</p>
-    <p class="ap-note">Figures come from the sources listed, as published at the time of this report; MLS and listing data are revised after publication. Regional figures in this edition come from Greater Nashville Realtors and cover nine counties. Listing prices are asking prices, not sale prices. Deed transfers are public-record filings and may include land or homes.</p>
+    <p class="ap-note" style="margin-top:1.5rem">Sources: <a href="https://www.nashvilleluxurylist.com/luxury-index/#by-zip" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, October 2026 (compiled by Jason Kloess, Compass)</a>; <a href="https://www.nashvilleluxurylist.com/market-report/2026-11/" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Realtracs MLS: $1.5M+ active, coming soon and under contract listings, Davidson and Williamson counties, as of December 7, 2026 (compiled by Jason Kloess, Compass)</a>; <a href="https://www.greaternashvillerealtors.org/monthly-home-sales-report" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Greater Nashville Realtors monthly home sales report (October 2026 snapshot)</a>; <a href="https://fred.stlouisfed.org/series/MEDLISPRI47187" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com median listing price, Williamson County, TN</a>; <a href="https://fred.stlouisfed.org/series/ACTLISCOU47187" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com active listings, Williamson County, TN</a>; <a href="https://fred.stlouisfed.org/series/MEDLISPRI47037" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com median listing price, Davidson County, TN</a>; <a href="https://fred.stlouisfed.org/series/ACTLISCOU47037" target="_blank" rel="noopener" style="color:var(--bronze-deep)">FRED: Realtor.com active listings, Davidson County, TN</a>; <a href="https://www.redfin.com/city/1224/TN/Belle-Meade/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Belle Meade housing market</a>; <a href="https://www.redfin.com/city/2149/TN/Brentwood/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Brentwood housing market</a>; <a href="https://www.redfin.com/neighborhood/207762/TN/Nashville/Green-Hills/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Green Hills housing market</a>; <a href="https://www.redfin.com/city/7080/TN/Franklin/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Franklin housing market</a>; <a href="https://www.redfin.com/zipcode/37206/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: 37206 housing market</a>; <a href="https://www.redfin.com/city/13415/TN/Nashville/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Nashville housing market</a>; <a href="https://www.redfin.com/city/6913/TN/Forest-Hills/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Forest Hills housing market</a>; <a href="https://www.redfin.com/city/14175/TN/Oak-Hill/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Oak Hill housing market</a>; <a href="https://www.redfin.com/zipcode/37046/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: 37046 (College Grove) housing market</a>; <a href="https://www.redfin.com/city/18788/TN/Thompson-s-Station/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Thompson’s Station housing market</a>; <a href="https://www.redfin.com/city/13801/TN/Nolensville/housing-market" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Redfin: Nolensville housing market</a>.</p>
+    <p class="ap-note">Figures come from the sources listed, as published at the time of this report; MLS and listing data are revised after publication. Regional figures in this edition come from Greater Nashville Realtors and cover nine counties. Listing prices are asking prices, not sale prices. Deed transfers are public-record filings and may include land or homes. The $1.5M+ closed-sale figures were added on December 7, 2026 from Realtracs MLS exports of closed sales in Davidson and Williamson counties; information deemed reliable but not guaranteed.</p>
   </div>
 </section>
 <section class="ap-sec dark ap-final" aria-labelledby="ap-final-h">
@@ -356,32 +370,17 @@
     </div>
   </div>
 </section>
-
-<!-- nll-offer:seller -->
-<section data-band="sand" class="nll-offer nll-offer-seller" aria-labelledby="seller-offer-h">
-  <div class="container nll-offer-in">
-    <div class="nll-offer-copy">
-      <span class="eyebrow">Own a home here?</span>
-      <h2 id="seller-offer-h">What would your home sell for in this market?</h2>
-      <p>Get a quick estimate now, or a private pricing read from Jason built on the closed and off-market sales around you.</p>
-    </div>
-    <div class="nll-offer-ctas">
-      <a class="btn btn-gold btn-full" href="/sellers/home-value-estimate/">Get an instant estimate</a>
-      <a class="btn btn-outline-gold btn-full" href="/home-valuation/">Request a private valuation</a>
-    </div>
-  </div>
-</section>
-<!-- /nll-offer:seller -->
 </main>
 <div id="site-footer"></div>
 
 <nav class="ap-sticky" id="ap-sticky" aria-label="Quick contact">
   <a class="btn btn-gold" href="/contact/">Contact Jason</a>
   <a class="btn btn-outline-gold ap-outline-light" href="/home-valuation/">Home Value</a>
+  <a class="btn btn-outline-gold ap-outline-light" href="sms:+16154570768?&amp;body=Hi%20Jason%2C%20" style="flex:0 0 auto" aria-label="Text Jason" data-track="text-jason-sticky">Text</a>
   <a class="btn btn-outline-gold ap-outline-light" href="tel:+16154570768" style="flex:0 0 auto" aria-label="Call Jason">Call</a>
 </nav>
 
-<script src="/assets/js/partials.js?v=20261102a"></script>
+<script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 <script>
 (function(){

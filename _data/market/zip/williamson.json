@@ -1,0 +1,203 @@
+{
+ "county": "Williamson",
+ "price_floor": 1500000,
+ "window_start": "2025-12-08",
+ "window_end": "2026-12-07",
+ "generated": "2026-12-07",
+ "source": "Realtracs MLS closed sales, Williamson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
+ "min_sales": 5,
+ "all": {
+  "closed": 1192,
+  "median_price": 2099900,
+  "median_ppsf": 453,
+  "median_dom": 17.0,
+  "sale_to_list": 0.986,
+  "sale_to_original_list": 0.976,
+  "top_price": 35000000,
+  "top_acres": 727.0,
+  "closed_3m_plus": 257
+ },
+ "zips": [
+  {
+   "zip": "37027",
+   "area": "Brentwood",
+   "closed": 374,
+   "median_price": 2150000,
+   "median_ppsf": 434,
+   "median_dom": 16.0,
+   "sale_to_list": 0.98,
+   "sale_to_original_list": 0.972,
+   "top_price": 9327883,
+   "top_acres": null,
+   "closed_3m_plus": 91
+  },
+  {
+   "zip": "37064",
+   "area": "Franklin (west and south)",
+   "closed": 346,
+   "median_price": 2100460,
+   "median_ppsf": 502,
+   "median_dom": 19.0,
+   "sale_to_list": 0.991,
+   "sale_to_original_list": 0.976,
+   "top_price": 18250000,
+   "top_acres": 39.9,
+   "closed_3m_plus": 66
+  },
+  {
+   "zip": "37046",
+   "area": "College Grove",
+   "closed": 110,
+   "median_price": 2688384,
+   "median_ppsf": 502,
+   "median_dom": 13.5,
+   "sale_to_list": 1.0,
+   "sale_to_original_list": 1.0,
+   "top_price": 11500000,
+   "top_acres": null,
+   "closed_3m_plus": 48
+  },
+  {
+   "zip": "37069",
+   "area": "Franklin (Westhaven, north)",
+   "closed": 89,
+   "median_price": 2500000,
+   "median_ppsf": 430,
+   "median_dom": 20.0,
+   "sale_to_list": 0.975,
+   "sale_to_original_list": 0.968,
+   "top_price": 35000000,
+   "top_acres": 727.0,
+   "closed_3m_plus": 27
+  },
+  {
+   "zip": "37014",
+   "area": "Arrington",
+   "closed": 67,
+   "median_price": 1951463,
+   "median_ppsf": 395,
+   "median_dom": 14.0,
+   "sale_to_list": 0.99,
+   "sale_to_original_list": 0.986,
+   "top_price": 9000000,
+   "top_acres": 145.1,
+   "closed_3m_plus": 5
+  },
+  {
+   "zip": "37067",
+   "area": "Franklin (Cool Springs, east)",
+   "closed": 64,
+   "median_price": 1875000,
+   "median_ppsf": 407,
+   "median_dom": 24.5,
+   "sale_to_list": 0.979,
+   "sale_to_original_list": 0.967,
+   "top_price": 11800000,
+   "top_acres": null,
+   "closed_3m_plus": 9
+  },
+  {
+   "zip": "37179",
+   "area": "Thompson's Station",
+   "closed": 54,
+   "median_price": 1900000,
+   "median_ppsf": 401,
+   "median_dom": 4.5,
+   "sale_to_list": 0.99,
+   "sale_to_original_list": 0.99,
+   "top_price": 13250000,
+   "top_acres": 23.1,
+   "closed_3m_plus": 5
+  },
+  {
+   "zip": "37135",
+   "area": "Nolensville",
+   "closed": 45,
+   "median_price": 1737010,
+   "median_ppsf": 357,
+   "median_dom": 20.0,
+   "sale_to_list": 0.996,
+   "sale_to_original_list": 0.981,
+   "top_price": 6100000,
+   "top_acres": 44.9,
+   "closed_3m_plus": 2
+  },
+  {
+   "zip": "37221",
+   "area": "Bellevue (Williamson County side)",
+   "closed": 24,
+   "median_price": 1956900,
+   "median_ppsf": 424,
+   "median_dom": 33.5,
+   "sale_to_list": 0.993,
+   "sale_to_original_list": 0.993,
+   "top_price": 4250000,
+   "top_acres": null,
+   "closed_3m_plus": 1
+  },
+  {
+   "zip": "37062",
+   "area": "Fairview",
+   "closed": 6,
+   "median_price": 1532030,
+   "median_ppsf": 337,
+   "median_dom": 3.5,
+   "sale_to_list": 1.0,
+   "sale_to_original_list": 1.034,
+   "top_price": 1771455,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  },
+  {
+   "zip": "37174",
+   "area": "Spring Hill",
+   "closed": 5,
+   "median_price": 1831500,
+   "median_ppsf": 512,
+   "median_dom": 17.0,
+   "sale_to_list": 0.962,
+   "sale_to_original_list": 0.929,
+   "top_price": 2400000,
+   "top_acres": null,
+   "closed_3m_plus": 0
+  }
+ ],
+ "other": {
+  "zips": [
+   "37060",
+   "38401",
+   "38476"
+  ],
+  "closed": 8,
+  "median_price": 2869544,
+  "median_ppsf": 494,
+  "median_dom": 131.0,
+  "sale_to_list": 0.972,
+  "sale_to_original_list": 0.91,
+  "top_price": 16500000,
+  "top_acres": 447.9,
+  "closed_3m_plus": 3
+ },
+ "by_quarter": [
+  {
+   "quarter": "2025Q4",
+   "closed": 62
+  },
+  {
+   "quarter": "2026Q1",
+   "closed": 196
+  },
+  {
+   "quarter": "2026Q2",
+   "closed": 406
+  },
+  {
+   "quarter": "2026Q3",
+   "closed": 328
+  },
+  {
+   "quarter": "2026Q4",
+   "closed": 200
+  }
+ ]
+}

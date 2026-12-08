@@ -33,7 +33,8 @@
   "Across nine Middle Tennessee counties, 2,540 homes closed in October, 12% fewer than a year earlier, and pending sales fell 21% to 1,805.",
   "15,379 homes were for sale, about six months of supply at the current pace, according to Greater Nashville Realtors.",
   "Williamson County had 1,665 active listings in October, up 18.6% from a year earlier; Davidson County had 4,621, up 11.1%.",
-  "The nine-county median sale price was $499,990, and the median condo price was $343,776."
+  "The nine-county median sale price was $499,990, and the median condo price was $343,776.",
+  "At $1.5M and up, 144 homes closed in Davidson and Williamson in October (Realtracs), with medians of $2.10M in Davidson and $1.95M in Williamson; by December 7 there were about 10.2 months of $1.5M+ supply in Davidson and 6.4 in Williamson."
  ],
  "neighborhoods": [
   {
@@ -162,6 +163,14 @@
  ],
  "sources": [
   [
+   "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, October 2026 (compiled by Jason Kloess, Compass)",
+   "https://www.nashvilleluxurylist.com/luxury-index/#by-zip"
+  ],
+  [
+   "Realtracs MLS: $1.5M+ active, coming soon and under contract listings, Davidson and Williamson counties, as of December 7, 2026 (compiled by Jason Kloess, Compass)",
+   "https://www.nashvilleluxurylist.com/market-report/2026-11/"
+  ],
+  [
    "Greater Nashville Realtors monthly home sales report (October 2026 snapshot)",
    "https://www.greaternashvillerealtors.org/monthly-home-sales-report"
   ],
@@ -180,18 +189,6 @@
   [
    "FRED: Realtor.com active listings, Davidson County, TN",
    "https://fred.stlouisfed.org/series/ACTLISCOU47037"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 5-9, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-5-2026/"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 19-23, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-19-2026/"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 26-30, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-26-2026/"
   ],
   [
    "Redfin: Belle Meade housing market",
@@ -237,6 +234,456 @@
    "Redfin: Nolensville housing market",
    "https://www.redfin.com/city/13801/TN/Nolensville/housing-market"
   ]
+ ],
+ "by_zip": [
+  {
+   "county": "Davidson",
+   "price_floor": 1500000,
+   "window_start": "2025-12-08",
+   "window_end": "2026-12-07",
+   "generated": "2026-12-07",
+   "source": "Realtracs MLS closed sales, Davidson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
+   "min_sales": 5,
+   "all": {
+    "closed": 723,
+    "median_price": 2225000,
+    "median_ppsf": 509,
+    "median_dom": 17.0,
+    "sale_to_list": 0.974,
+    "sale_to_original_list": 0.967,
+    "top_price": 13500000,
+    "top_acres": null,
+    "closed_3m_plus": 193
+   },
+   "zips": [
+    {
+     "zip": "37215",
+     "area": "Green Hills, Forest Hills, Lipscomb",
+     "closed": 206,
+     "median_price": 2225000,
+     "median_ppsf": 467,
+     "median_dom": 15.5,
+     "sale_to_list": 0.974,
+     "sale_to_original_list": 0.963,
+     "top_price": 8500000,
+     "top_acres": null,
+     "closed_3m_plus": 46
+    },
+    {
+     "zip": "37205",
+     "area": "Belle Meade, West End, Sylvan Heights",
+     "closed": 172,
+     "median_price": 2500000,
+     "median_ppsf": 572,
+     "median_dom": 11.5,
+     "sale_to_list": 0.97,
+     "sale_to_original_list": 0.964,
+     "top_price": 11550000,
+     "top_acres": null,
+     "closed_3m_plus": 74
+    },
+    {
+     "zip": "37204",
+     "area": "12 South, Melrose, Waverly-Belmont",
+     "closed": 95,
+     "median_price": 2475000,
+     "median_ppsf": 527,
+     "median_dom": 24.0,
+     "sale_to_list": 0.975,
+     "sale_to_original_list": 0.962,
+     "top_price": 10750000,
+     "top_acres": null,
+     "closed_3m_plus": 27
+    },
+    {
+     "zip": "37209",
+     "area": "Sylvan Park, The Nations, West Nashville",
+     "closed": 49,
+     "median_price": 1770000,
+     "median_ppsf": 482,
+     "median_dom": 12.0,
+     "sale_to_list": 0.988,
+     "sale_to_original_list": 0.979,
+     "top_price": 4275000,
+     "top_acres": null,
+     "closed_3m_plus": 2
+    },
+    {
+     "zip": "37212",
+     "area": "Hillsboro Village, Belmont, Music Row",
+     "closed": 44,
+     "median_price": 2262500,
+     "median_ppsf": 598,
+     "median_dom": 24.0,
+     "sale_to_list": 0.971,
+     "sale_to_original_list": 0.96,
+     "top_price": 5064050,
+     "top_acres": null,
+     "closed_3m_plus": 14
+    },
+    {
+     "zip": "37220",
+     "area": "Oak Hill, Crieve Hall north",
+     "closed": 36,
+     "median_price": 2652500,
+     "median_ppsf": 505,
+     "median_dom": 24.5,
+     "sale_to_list": 0.983,
+     "sale_to_original_list": 0.974,
+     "top_price": 9100000,
+     "top_acres": null,
+     "closed_3m_plus": 15
+    },
+    {
+     "zip": "37027",
+     "area": "Brentwood (Davidson County side)",
+     "closed": 30,
+     "median_price": 2387500,
+     "median_ppsf": 462,
+     "median_dom": 33.0,
+     "sale_to_list": 0.971,
+     "sale_to_original_list": 0.96,
+     "top_price": 4350000,
+     "top_acres": null,
+     "closed_3m_plus": 8
+    },
+    {
+     "zip": "37206",
+     "area": "East Nashville, Lockeland Springs, Edgefield",
+     "closed": 26,
+     "median_price": 1937500,
+     "median_ppsf": 495,
+     "median_dom": 9.0,
+     "sale_to_list": 0.983,
+     "sale_to_original_list": 0.985,
+     "top_price": 2900000,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    },
+    {
+     "zip": "37203",
+     "area": "The Gulch, Midtown, Edgehill",
+     "closed": 18,
+     "median_price": 1912500,
+     "median_ppsf": 797,
+     "median_dom": 29.5,
+     "sale_to_list": 0.978,
+     "sale_to_original_list": 0.978,
+     "top_price": 6000000,
+     "top_acres": null,
+     "closed_3m_plus": 2
+    },
+    {
+     "zip": "37138",
+     "area": "Old Hickory",
+     "closed": 9,
+     "median_price": 1850000,
+     "median_ppsf": 319,
+     "median_dom": 64.0,
+     "sale_to_list": 0.932,
+     "sale_to_original_list": 0.879,
+     "top_price": 2400000,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    },
+    {
+     "zip": "37201",
+     "area": "Downtown",
+     "closed": 8,
+     "median_price": 2897500,
+     "median_ppsf": 1812,
+     "median_dom": 73.0,
+     "sale_to_list": 0.97,
+     "sale_to_original_list": 0.937,
+     "top_price": 13500000,
+     "top_acres": null,
+     "closed_3m_plus": 3
+    },
+    {
+     "zip": "37221",
+     "area": "Bellevue",
+     "closed": 8,
+     "median_price": 1987500,
+     "median_ppsf": 408,
+     "median_dom": 30.5,
+     "sale_to_list": 0.984,
+     "sale_to_original_list": 0.984,
+     "top_price": 3250000,
+     "top_acres": null,
+     "closed_3m_plus": 1
+    },
+    {
+     "zip": "37216",
+     "area": "Inglewood, East Nashville north",
+     "closed": 6,
+     "median_price": 1687450,
+     "median_ppsf": 399,
+     "median_dom": 23.0,
+     "sale_to_list": 1.0,
+     "sale_to_original_list": 0.993,
+     "top_price": 1800000,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    },
+    {
+     "zip": "37208",
+     "area": "Germantown, North Nashville",
+     "closed": 5,
+     "median_price": 2075000,
+     "median_ppsf": 667,
+     "median_dom": 6.0,
+     "sale_to_list": 0.987,
+     "sale_to_original_list": 0.965,
+     "top_price": 2349000,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    }
+   ],
+   "other": {
+    "zips": [
+     "37072",
+     "37080",
+     "37189",
+     "37207",
+     "37211",
+     "37218"
+    ],
+    "closed": 11,
+    "median_price": 1750000,
+    "median_ppsf": 395,
+    "median_dom": 7.0,
+    "sale_to_list": 0.98,
+    "sale_to_original_list": 0.977,
+    "top_price": 4200000,
+    "top_acres": 94.2,
+    "closed_3m_plus": 1
+   },
+   "by_quarter": [
+    {
+     "quarter": "2025Q4",
+     "closed": 40
+    },
+    {
+     "quarter": "2026Q1",
+     "closed": 138
+    },
+    {
+     "quarter": "2026Q2",
+     "closed": 241
+    },
+    {
+     "quarter": "2026Q3",
+     "closed": 204
+    },
+    {
+     "quarter": "2026Q4",
+     "closed": 100
+    }
+   ]
+  },
+  {
+   "county": "Williamson",
+   "price_floor": 1500000,
+   "window_start": "2025-12-08",
+   "window_end": "2026-12-07",
+   "generated": "2026-12-07",
+   "source": "Realtracs MLS closed sales, Williamson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
+   "min_sales": 5,
+   "all": {
+    "closed": 1192,
+    "median_price": 2099900,
+    "median_ppsf": 453,
+    "median_dom": 17.0,
+    "sale_to_list": 0.986,
+    "sale_to_original_list": 0.976,
+    "top_price": 35000000,
+    "top_acres": 727.0,
+    "closed_3m_plus": 257
+   },
+   "zips": [
+    {
+     "zip": "37027",
+     "area": "Brentwood",
+     "closed": 374,
+     "median_price": 2150000,
+     "median_ppsf": 434,
+     "median_dom": 16.0,
+     "sale_to_list": 0.98,
+     "sale_to_original_list": 0.972,
+     "top_price": 9327883,
+     "top_acres": null,
+     "closed_3m_plus": 91
+    },
+    {
+     "zip": "37064",
+     "area": "Franklin (west and south)",
+     "closed": 346,
+     "median_price": 2100460,
+     "median_ppsf": 502,
+     "median_dom": 19.0,
+     "sale_to_list": 0.991,
+     "sale_to_original_list": 0.976,
+     "top_price": 18250000,
+     "top_acres": 39.9,
+     "closed_3m_plus": 66
+    },
+    {
+     "zip": "37046",
+     "area": "College Grove",
+     "closed": 110,
+     "median_price": 2688384,
+     "median_ppsf": 502,
+     "median_dom": 13.5,
+     "sale_to_list": 1.0,
+     "sale_to_original_list": 1.0,
+     "top_price": 11500000,
+     "top_acres": null,
+     "closed_3m_plus": 48
+    },
+    {
+     "zip": "37069",
+     "area": "Franklin (Westhaven, north)",
+     "closed": 89,
+     "median_price": 2500000,
+     "median_ppsf": 430,
+     "median_dom": 20.0,
+     "sale_to_list": 0.975,
+     "sale_to_original_list": 0.968,
+     "top_price": 35000000,
+     "top_acres": 727.0,
+     "closed_3m_plus": 27
+    },
+    {
+     "zip": "37014",
+     "area": "Arrington",
+     "closed": 67,
+     "median_price": 1951463,
+     "median_ppsf": 395,
+     "median_dom": 14.0,
+     "sale_to_list": 0.99,
+     "sale_to_original_list": 0.986,
+     "top_price": 9000000,
+     "top_acres": 145.1,
+     "closed_3m_plus": 5
+    },
+    {
+     "zip": "37067",
+     "area": "Franklin (Cool Springs, east)",
+     "closed": 64,
+     "median_price": 1875000,
+     "median_ppsf": 407,
+     "median_dom": 24.5,
+     "sale_to_list": 0.979,
+     "sale_to_original_list": 0.967,
+     "top_price": 11800000,
+     "top_acres": null,
+     "closed_3m_plus": 9
+    },
+    {
+     "zip": "37179",
+     "area": "Thompson's Station",
+     "closed": 54,
+     "median_price": 1900000,
+     "median_ppsf": 401,
+     "median_dom": 4.5,
+     "sale_to_list": 0.99,
+     "sale_to_original_list": 0.99,
+     "top_price": 13250000,
+     "top_acres": 23.1,
+     "closed_3m_plus": 5
+    },
+    {
+     "zip": "37135",
+     "area": "Nolensville",
+     "closed": 45,
+     "median_price": 1737010,
+     "median_ppsf": 357,
+     "median_dom": 20.0,
+     "sale_to_list": 0.996,
+     "sale_to_original_list": 0.981,
+     "top_price": 6100000,
+     "top_acres": 44.9,
+     "closed_3m_plus": 2
+    },
+    {
+     "zip": "37221",
+     "area": "Bellevue (Williamson County side)",
+     "closed": 24,
+     "median_price": 1956900,
+     "median_ppsf": 424,
+     "median_dom": 33.5,
+     "sale_to_list": 0.993,
+     "sale_to_original_list": 0.993,
+     "top_price": 4250000,
+     "top_acres": null,
+     "closed_3m_plus": 1
+    },
+    {
+     "zip": "37062",
+     "area": "Fairview",
+     "closed": 6,
+     "median_price": 1532030,
+     "median_ppsf": 337,
+     "median_dom": 3.5,
+     "sale_to_list": 1.0,
+     "sale_to_original_list": 1.034,
+     "top_price": 1771455,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    },
+    {
+     "zip": "37174",
+     "area": "Spring Hill",
+     "closed": 5,
+     "median_price": 1831500,
+     "median_ppsf": 512,
+     "median_dom": 17.0,
+     "sale_to_list": 0.962,
+     "sale_to_original_list": 0.929,
+     "top_price": 2400000,
+     "top_acres": null,
+     "closed_3m_plus": 0
+    }
+   ],
+   "other": {
+    "zips": [
+     "37060",
+     "38401",
+     "38476"
+    ],
+    "closed": 8,
+    "median_price": 2869544,
+    "median_ppsf": 494,
+    "median_dom": 131.0,
+    "sale_to_list": 0.972,
+    "sale_to_original_list": 0.91,
+    "top_price": 16500000,
+    "top_acres": 447.9,
+    "closed_3m_plus": 3
+   },
+   "by_quarter": [
+    {
+     "quarter": "2025Q4",
+     "closed": 62
+    },
+    {
+     "quarter": "2026Q1",
+     "closed": 196
+    },
+    {
+     "quarter": "2026Q2",
+     "closed": 406
+    },
+    {
+     "quarter": "2026Q3",
+     "closed": 328
+    },
+    {
+     "quarter": "2026Q4",
+     "closed": 200
+    }
+   ]
+  }
  ],
  "weekly_pulse": [],
  "editions": [

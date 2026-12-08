@@ -75,7 +75,7 @@
      Posts as the "off-market-access" form, so the lead Zap adds it to Mailchimp with the
      Off-Market Access tag; submission-created.mts also sends popup signups to Compass CRM. */
   const POPUP_KEY = 'nll-offmarket-popup';
-  const popupSkip = ['/access', '/newsletter', '/contact', '/thank-you', '/admin', '/jasonkloess', '/music', '/athletes', '/relocation/guide', '/off-market'].some(p => currentPath.startsWith(p));
+  const popupSkip = ['/access', '/newsletter', '/contact', '/thank-you', '/admin', '/jasonkloess', '/music', '/athletes', '/relocation/guide', '/off-market', '/sellers', '/home-valuation'].some(p => currentPath.startsWith(p));
   // Anyone who joins through any signup form on the site never sees the popup again
   document.addEventListener('submit', (e) => {
     if (['vip-newsletter', 'off-market-access', 'relocation-guide', 'private-registry'].includes(e.target.getAttribute('name'))) {
@@ -110,6 +110,12 @@
               <label class="form-label" for="om-email">Email *</label>
               <input type="email" id="om-email" name="email" class="form-control" placeholder="you@email.com" autocomplete="email" required>
             </div>
+            <div class="form-group">
+              <label class="form-label" for="om-phone">Mobile <span style="font-weight:400;opacity:.7">(optional, for private homes by text)</span></label>
+              <input type="tel" id="om-phone" name="phone" class="form-control" placeholder="615-555-0123" autocomplete="tel">
+            </div>
+            <label class="om-sms" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.75rem;line-height:1.45;margin:-.2rem 0 .8rem;opacity:.85"><input type="checkbox" name="sms_consent" value="Yes" style="margin-top:.2rem"> Text me private homes that match. Jason Kloess, Compass. Msg &amp; data rates may apply. Reply STOP to opt out. Not a condition of purchase.</label>
+            <fieldset class="nll-intent"><legend>I’m mostly:</legend><label><input type="radio" name="intent" value="buying"><span>Buying</span></label><label><input type="radio" name="intent" value="selling"><span>Selling</span></label><label><input type="radio" name="intent" value="relocating"><span>Relocating</span></label><label><input type="radio" name="intent" value="watching"><span>Just looking</span></label></fieldset>
             <button type="submit" class="btn btn-gold btn-full btn-lg">Send Me the Off-Market List →</button>
             <p class="form-note">One email a week. Unsubscribe anytime.</p>
           </form>
@@ -163,3 +169,6 @@
     document.addEventListener('mouseout', onLeave);
   }
 })();
+
+/* Lead follow-up helpers (first-touch source, intent and behavior signals): /assets/js/signals.js */
+(function(){try{if(document.querySelector('script[data-nll-signals]'))return;var sc=document.createElement('script');sc.src='/assets/js/signals.js?v=20261207';sc.defer=true;sc.setAttribute('data-nll-signals','');document.head.appendChild(sc);}catch(e){}})();

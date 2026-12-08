@@ -39,7 +39,7 @@ EMAIL = 'jason@nashvilleluxurylist.com'
 
 # ── Site chrome (2026 redesign) ───────────────────────────────────────────────
 # Styles live in /assets/css/chrome.css, which bake() links on every page.
-CHROME_CSS = '/assets/css/chrome.css?v=20261126mx'
+CHROME_CSS = '/assets/css/chrome.css?v=20261207in'
 SANS_FONT = '/assets/fonts/lato-latin-400-normal.woff2'
 
 # Desktop header: each top link opens a dropdown on hover (and on keyboard focus); clicking the top link goes to
@@ -93,7 +93,7 @@ MENU = [
                 ('/compare/', 'Compare areas'), ('/faq/', 'Market FAQ'),
                 ('/blog/', 'Past weekly lists'), ('/guides/', 'Free guides')]),
     ('Jason', [('/about/', 'About Jason'), ('/testimonials/', 'Client reviews'),
-               ('/past-sales/', 'Past sales'), ('/music/', 'Entertainment &amp; Music Division'), ('/athletes/', 'Athletes &amp; Sports Division'), ('/contact/', 'Contact')]),
+               ('/past-sales/', 'Past sales'), ('/best-luxury-realtor/', 'Record by neighborhood'), ('/music/', 'Entertainment &amp; Music Division'), ('/athletes/', 'Athletes &amp; Sports Division'), ('/contact/', 'Contact')]),
     ('Jason’s record by area', AREA_PAGES),
 ]
 
@@ -237,6 +237,7 @@ def footer(pg):
           <label class="nll-sr" for="foot-email">Email address</label>
           <input id="foot-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
           <button class="nll-btn" type="submit">Send me Friday’s list</button>
+          <fieldset class="nll-intent"><legend>I’m mostly:</legend><label><input type="radio" name="intent" value="buying"><span>Buying</span></label><label><input type="radio" name="intent" value="selling"><span>Selling</span></label><label><input type="radio" name="intent" value="relocating"><span>Relocating</span></label><label><input type="radio" name="intent" value="watching"><span>Just looking</span></label></fieldset>
         </form>
         <small>No spam. Unsubscribe in one click.</small>
         <div class="form-success" style="display:none;">
@@ -420,6 +421,15 @@ def ensure_jsonld(src):
          'image': SITE + 'assets/images/jason-kloess.jpg', 'telephone': '+1-' + PHONE, 'email': EMAIL,
          'priceRange': '$1,500,000+', 'brand': {'@id': SITE + '#brand'},
          'parentOrganization': {'@type': 'RealEstateAgent', 'name': 'Compass RE', 'url': 'https://www.compass.com/'},
+         'hasCredential': {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'license',
+                           'name': 'Tennessee Real Estate License', 'identifier': '357138'},
+         'areaServed': [{'@type': 'City', 'name': c, 'containedInPlace': {'@type': 'State', 'name': 'Tennessee'}}
+                        for c in ('Nashville', 'Brentwood', 'Franklin', "Thompson's Station", 'College Grove')]
+                       + [{'@type': 'Place', 'name': p} for p in ('Belle Meade, Tennessee', 'Green Hills, Nashville, Tennessee',
+                                                                  'Forest Hills, Tennessee', 'East Nashville, Tennessee')],
+         'knowsAbout': ['Nashville luxury real estate', 'Off-market and Compass Private Exclusive homes',
+                        'Luxury home marketing', 'Relocation to Middle Tennessee'],
+         'sameAs': list(SAME_AS),
          'address': {'@type': 'PostalAddress', 'streetAddress': '1610 West End Ave, Suite 115',
                      'addressLocality': 'Nashville', 'addressRegion': 'TN', 'postalCode': '37203', 'addressCountry': 'US'}},
     ]
@@ -690,6 +700,7 @@ def final_join(pg):
           <label class="nll-sr" for="final-email">Email address</label>
           <input id="final-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
           <button class="nll-btn" type="submit">Send me Friday’s list</button>
+          <fieldset class="nll-intent"><legend>I’m mostly:</legend><label><input type="radio" name="intent" value="buying"><span>Buying</span></label><label><input type="radio" name="intent" value="selling"><span>Selling</span></label><label><input type="radio" name="intent" value="relocating"><span>Relocating</span></label><label><input type="radio" name="intent" value="watching"><span>Just looking</span></label></fieldset>
         </form>
         <small>The best new $1.5M+ homes every Friday. Unsubscribe in one click.</small>
         <div class="form-success" style="display:none;"><h3>You’re on the List.</h3><p>Your first Friday list is on its way.</p></div>
@@ -808,6 +819,21 @@ def jump_nav(html, pg):
            f'{links}</div></nav><!-- /nll-jump -->')
     return html[:start] + head + nav + body + html[end:]
 
+# Every Netlify form carries hidden first_touch and landing_page fields (filled in by /assets/js/signals.js), so
+# Netlify registers them on every form and each lead's source reaches the Master Lead Log. Added at build time.
+_FORM_OPEN_RX = re.compile(r'(<form\b[^>]*>)(.*?)(</form>)', re.S | re.I)
+
+
+def add_attribution_fields(html):
+    def fix(m):
+        head, body, tail = m.groups()
+        if 'name="form-name"' not in body and not re.search(r'\b(netlify|data-netlify)\b', head):
+            return m.group(0)
+        extra = ''.join(f'<input type="hidden" name="{n}">' for n in ('first_touch', 'landing_page') if f'name="{n}"' not in body)
+        return head + extra + body + tail if extra else m.group(0)
+    return _FORM_OPEN_RX.sub(fix, html)
+
+
 def bake(html, path, rel=''):
     pg = Page(path)
     html = COMPLIANCE_RX.sub('', html)
@@ -847,6 +873,7 @@ def main():
             out = sync_same_as(out)
             out = add_sticky_text(out)
             out = link_google_reviews(out)  # also on standalone pages without the shared chrome (e.g. /jasonkloess/)
+            out = add_attribution_fields(out)
             if any(m in out for m in CHROME_MARKERS):
                 total += 1
                 rel = os.path.relpath(full, ROOT)

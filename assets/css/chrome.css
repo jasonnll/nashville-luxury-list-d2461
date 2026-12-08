@@ -326,3 +326,14 @@ details.faqp-item>p{padding:0 1.25rem 1.1rem;margin:0}
   .nll-jump-in{gap:4px 18px}
 }
 @media (max-width:640px){.ap-hero .ap-crumbs~.eyebrow{display:none}}
+
+/* "I'm mostly" intent pills on signup forms (Gap 6: one more tap, routed to Mailchimp tags) */
+.nll-intent{flex:1 1 100%;border:0;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nll-intent legend{float:left;font-size:12.5px;opacity:.8;margin-right:4px;padding:0}
+.nll-intent label{position:relative;cursor:pointer;margin:0}
+.nll-intent input{position:absolute;opacity:0;width:1px;height:1px}
+.nll-intent span{display:inline-block;padding:5px 11px;border:1px solid currentColor;border-radius:999px;font-size:12.5px;line-height:1.3;opacity:.75}
+.nll-intent input:checked+span{opacity:1;background:#A6874E;border-color:#A6874E;color:#13203A}
+.nll-intent input:focus-visible+span{outline:2px solid var(--n-brass,#A6874E);outline-offset:2px}
+.nll-intent-alt{font-size:13px;margin-top:10px;opacity:.85}
+.nll-intent-alt a{text-decoration:underline}

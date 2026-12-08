@@ -15,6 +15,7 @@ Runs on every Netlify build after fetch_compass_sales.py and before build_realto
 address in its sales tables to the page built here). Run by hand with:  python3 scripts/build_answer_pages.py
 """
 import html
+import glob
 import json
 import os
 import re
@@ -29,7 +30,9 @@ ROOT = R.ROOT
 SITE = L.SITE
 E = html.escape
 STORIES = os.path.join(ROOT, '_data', 'sales', 'stories.json')
-MARKET = os.path.join(ROOT, '_data', 'market', '2026-10.json')
+MARKET = sorted(glob.glob(os.path.join(ROOT, '_data', 'market', '[0-9][0-9][0-9][0-9]-[0-9][0-9].json')))[-1]  # newest edition
+with open(MARKET, encoding='utf-8') as _f:
+    MARKET_THROUGH = json.load(_f)['data_through']  # e.g. 'October 2026'
 MIN_BUYER_PRICE = 700_000
 DEFAULT_PHOTO = '/assets/images/neighborhoods/belle-meade.jpg'
 # Hero photos for the /answers/ and /compare/ hub pages (each page gets its own, not the default)
@@ -178,8 +181,8 @@ def home_page(key, sales, data, med, stories, slugs):
         rel = f"{abs(diff):.0%} {'above' if diff >= 0 else 'below'}"
         ctx_body = L.prose([
             f"For context, the median sale price in {E(name)} was <strong>{row['price']}</strong> at {row['ppsf']} a square foot, "
-            f"with a median of {row['dom']} days on market and {row['s2l']} of list price, over the "
-            f"{'three months to June 2026' if name == 'Green Hills' else 'three months to August 2026'} (Redfin). This home's "
+            f"about {row['dom']} days on market and {row['s2l']} of list price, over the "
+            f"three months to {MARKET_THROUGH} (Redfin). This home's "
             f"{R.mon(last['closed'])} sale price was {rel} that median. Sales from different months aren't directly comparable, so "
             "use this as a sense of scale, not an appraisal."])
         ctx_body += '\n    <p class="ap-note">Source: Redfin calculations of MLS and public-record data, as published in the <a href="/market-report/" style="color:var(--bronze-deep)">Nashville Luxury List market report</a>.</p>'
@@ -244,11 +247,11 @@ def special(kind, data, market, med):
         return L.table(['County', 'Measure', 'Period', 'Value', 'Year over year'], rows, label=c['title']) + f'\n    <p class="ap-note">{c["note"]}</p>'
     if kind in ('DOM_TABLE',):
         rows = [[f'<b>{n}</b>', v['dom'], v['s2l'], v['price']] for n, v in sorted(med.items(), key=lambda kv: int(kv[1]['dom']))]
-        return L.table(['Area', 'Median days on market', 'Sale-to-list', 'Median sale price'], rows, label='Days on market by area') + \
+        return L.table(['Area', 'Days on market', 'Sale-to-list', 'Median sale price'], rows, label='Days on market by area') + \
             f'\n    <p class="ap-note">{market["neighborhoods"]["note"]}</p>'
     if kind == 'MARKET_TABLE':
         rows = [[f'<b>{k["value"]}</b>', k['label'], k['note']] for k in market['key_stats']]
-        rows += [[f"<b>{r[1]}</b>", r[0], f"{r[2]} year over year (Realtracs, Sep 2026)"] for r in market['regional']['rows']]
+        rows += [[f"<b>{r[1]}</b>", r[0], (f"{r[2]} year over year" if r[2][:1] in '+-−' else 'Year-over-year change not published') + f" ({market['regional']['title'].split('(')[-1].rstrip(')')})"] for r in market['regional']['rows']]
         return L.table(['Figure', 'What it measures', 'Detail'], rows, label='Fall 2026 market') + \
             f'\n    <p class="ap-note">Source: <a href="/market-report/" style="color:var(--bronze-deep)">Nashville Luxury List market report</a>, {market["month_label"]}, data through {market["data_through"]}.</p>'
     if kind == 'SELL_TABLE':
