@@ -118,3 +118,4 @@
 .st-zip-h{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;margin:2rem 0 .5rem}
 .st-zip th small,.st-zip td small{display:block;font-weight:400;font-size:.78rem;line-height:1.3}
 .st-zip tr.st-total th,.st-zip tr.st-total td{font-weight:700;border-top:2px solid var(--ink,#16212B)}
+.st-top-link{display:inline-block;margin-top:.35rem;font-size:.85rem;font-weight:600;color:var(--bronze-deep,#7D6040)}

@@ -74,7 +74,9 @@ def edition_page(d, prev, nxt):
     n = d["neighborhoods"]
     out += section("hoods", "Neighborhoods", n["title"], alt=True, body=table(n["cols"], n["rows"], label=n["title"]) + "\n" + note(n["note"]))
     ts = d["top_sales"]
-    out += section("top", "Sales", ts["title"], body=cards([("Closed", a, f"<strong>{p}</strong> &middot; {t}", None, None) for a, p, t in ts["items"]]))
+    out += section("top", "Sales", ts["title"], body=cards([("Closed", it[0], f"<strong>{it[1]}</strong> &middot; {it[2]}",
+                                                                (it[3] if len(it) > 3 and str(it[3]).startswith("https://") else None), "View on Compass")
+                                                               for it in ts["items"]]) + (("\n" + note(ts["note"])) if ts.get("note") else ""))
     tk = d["takeaways"]
     out += section("what", "What it means", "What this means for you", alt=True, body=two_col(
         means("If you're buying", [("&rarr;", t) for t in tk["buyers"]]),
