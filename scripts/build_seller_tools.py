@@ -68,8 +68,13 @@ def weekly_section(W):
     split = lambda k: ' · '.join(f'{E(c["county"])} {int(c.get(k) or 0)}' for c in w.get('counties', []))
     tiles = ''.join(f'<div class="rg-fact"><b>{t[k]:,}</b><span>{E(lbl)}<br><small>{split(k)}</small></span></div>' for k, lbl in WEEKLY_KEYS if t[k] is not None)
     priv = w.get('private_homes')
-    priv_line = (f'<p class="st-pulse-priv"><b>{int(priv)}</b> private and coming-soon {E(w.get("price_floor", "$1.5M+"))} homes '
-                 f'crossed Jason’s desk this week. Registry buyers see them first: <a href="/off-market/">join the Private Buyer Registry</a>.</p>') if priv is not None else ''
+    by_c = [c for c in w.get('counties', []) if c.get('private') is not None]
+    split_p = f' ({" · ".join(E(c["county"]) + " " + str(int(c["private"])) for c in by_c)})' if by_c else ''
+    allp = w.get('private_all_prices') or {}
+    all_line = (f' At every price point the count was {" and ".join(f"{int(v):,} in {E(k)}" for k, v in allp.items())}.') if allp else ''
+    priv_line = (f'<p class="st-pulse-priv"><b>{int(priv):,}</b> Compass Private Exclusive and Coming Soon homes at {E(w.get("price_floor", "$1.5M+"))}{split_p} '
+                 f'as of {nice_date(w["week_ending"])}. None of them are on the MLS yet, and some never will be.{all_line} '
+                 f'Registry buyers hear about the right ones first: <a href="/off-market/">join the Private Buyer Registry</a>.</p>') if priv is not None else ''
     rows = ''.join(f'<tr><th scope="row">{nice_date(x["week_ending"])}</th>' + ''.join(f'<td>{"–" if x["totals"][k] is None else format(x["totals"][k], ",")}</td>' for k, _ in WEEKLY_KEYS)
                    + f'<td>{"" if x.get("private_homes") is None else int(x["private_homes"])}</td></tr>' for x in W[:8])
     head = ''.join(f'<th scope="col">{E(lbl)}</th>' for _, lbl in WEEKLY_KEYS)
@@ -432,7 +437,7 @@ def build():
                                                'neighborhoods': [dict({k: a[k] for k in ('name', 'median', 'dom', 'ppsf', 'stl')}, guide=(SITE + a['guide'] if a['guide'] else None)) for a in A],
                                                'neighborhood_note': nb_note, 'counties': d['counties']['rows'], 'sources': d.get('sources', []),
                                                'by_zip': Z,
-                                               'weekly_pulse': [{k: w.get(k) for k in ('week_ending', 'price_floor', 'headline', 'counties', 'private_homes', 'notable', 'source')} for w in W[:12]],
+                                               'weekly_pulse': [{k: w.get(k) for k in ('week_ending', 'price_floor', 'headline', 'counties', 'private_homes', 'private_all_prices', 'notable', 'source')} for w in W[:12]],
                                                'editions': [SITE + f'/market-report/{e["edition"]}/' for e in eds]}, indent=1, ensure_ascii=False))
     pages.append((path, f'Nashville Luxury Index ({month})', 'Monthly $1M+ market indicators by neighborhood, trailing 12-month $1.5M+ closed sales by ZIP code (Davidson and Williamson, from Realtracs MLS), open data and citation.'))
 

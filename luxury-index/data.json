@@ -685,7 +685,38 @@
    ]
   }
  ],
- "weekly_pulse": [],
+ "weekly_pulse": [
+  {
+   "week_ending": "2026-12-07",
+   "price_floor": "$1.5M+",
+   "headline": "151 Compass Private Exclusive and Coming Soon homes at $1.5M+ were waiting in Davidson and Williamson on December 7, alongside 23 public closings in the first week of December.",
+   "counties": [
+    {
+     "county": "Davidson",
+     "new_listings": null,
+     "pending": null,
+     "closed": 7,
+     "price_cuts": null,
+     "private": 87
+    },
+    {
+     "county": "Williamson",
+     "new_listings": null,
+     "pending": null,
+     "closed": 16,
+     "price_cuts": null,
+     "private": 64
+    }
+   ],
+   "private_homes": 151,
+   "private_all_prices": {
+    "Davidson": 264,
+    "Williamson": 93
+   },
+   "notable": [],
+   "source": "Closed sales: Realtracs MLS, $1.5M+, December 1 to 7, 2026. Private and coming-soon counts: Compass Private Exclusives and Compass Coming Soon homes in Davidson and Williamson counties as of December 7, 2026, counted by Jason Kloess (Compass); no addresses are published."
+  }
+ ],
  "editions": [
   "https://www.nashvilleluxurylist.com/market-report/2026-11/",
   "https://www.nashvilleluxurylist.com/market-report/2026-10/"
