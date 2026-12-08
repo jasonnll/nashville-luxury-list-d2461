@@ -30,6 +30,9 @@ const LEAD_FORMS: Record<string, string> = {
   'seller-estimate': 'Seller',
   // /coming-in-2027/ guide form: lane (Buyer / Seller / Relocation) comes from the form's own select
   'coming-2027': 'Buyer',
+  // /off-market/ Private Buyer Registry (criteria, financing, mobile) and Quiet Sale request (owner's address)
+  'private-registry': 'Buyer',
+  'quiet-sale': 'Seller',
 }
 
 // Forms the Zap should treat as another form it already routes (same lane, tags, Compass lead and emails)
@@ -42,6 +45,12 @@ const ZAP_FORM_ALIAS: Record<string, string> = {
   'seller-estimate': 'home-valuation',
   // "What's Coming in 2027" guide: Compass lead + alert to Jason like access-match, source kept as the guide
   'coming-2027': 'access-match',
+  // Private Buyer Registry (/off-market/): Buyer lane like access-match, so a Compass lead with areas, price range,
+  // timing and financing, plus an alert to Jason, who matches private homes to the buyer by text.
+  'private-registry': 'access-match',
+  // Quiet Sale request (/off-market/#quiet-sale): Seller lane like home-valuation, with the address, so a Compass
+  // lead and an alert to Jason for a private pricing conversation.
+  'quiet-sale': 'home-valuation',
 }
 
 const CRM_WEBHOOK_FALLBACK = 'https://hooks.zapier.com/hooks/catch/25124451/4m7pk3q/'

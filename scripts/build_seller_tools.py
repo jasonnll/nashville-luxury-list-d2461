@@ -36,6 +36,49 @@ def editions():
     return sorted(eds, key=lambda d: d['edition'], reverse=True)
 
 
+WEEKLY_DIR = os.path.join(ROOT, '_data', 'market', 'weekly')
+WEEKLY_KEYS = [('new_listings', 'New listings'), ('pending', 'Went under contract'), ('closed', 'Closed'),
+               ('price_cuts', 'Price cuts')]
+
+
+def weeklies():
+    """The weekly $1.5M+ pulse: one _data/market/weekly/YYYY-MM-DD.json per Friday (week ending date), newest first.
+    _template.json (and any file not starting with a digit) is ignored. See _data/market/weekly/README.md."""
+    out = []
+    for f in glob.glob(os.path.join(WEEKLY_DIR, '[0-9]*.json')):
+        w = json.load(open(f))
+        w['totals'] = {k: sum(int(c.get(k) or 0) for c in w.get('counties', [])) for k, _ in WEEKLY_KEYS}
+        out.append(w)
+    return sorted(out, key=lambda w: w['week_ending'], reverse=True)
+
+
+def nice_date(iso):
+    y, m, dd = (int(x) for x in iso.split('-'))
+    return date(y, m, dd).strftime('%b %-d, %Y')
+
+
+def weekly_section(W):
+    """'This week' block at the top of the Luxury Index. Empty string until the first weekly file exists."""
+    if not W:
+        return ''
+    w = W[0]
+    t = w['totals']
+    split = lambda k: ' · '.join(f'{E(c["county"])} {int(c.get(k) or 0)}' for c in w.get('counties', []))
+    tiles = ''.join(f'<div class="rg-fact"><b>{t[k]:,}</b><span>{E(lbl)}<br><small>{split(k)}</small></span></div>' for k, lbl in WEEKLY_KEYS)
+    priv = w.get('private_homes')
+    priv_line = (f'<p class="st-pulse-priv"><b>{int(priv)}</b> private and coming-soon {E(w.get("price_floor", "$1.5M+"))} homes '
+                 f'crossed Jason’s desk this week. Registry buyers see them first: <a href="/off-market/">join the Private Buyer Registry</a>.</p>') if priv is not None else ''
+    rows = ''.join(f'<tr><th scope="row">{nice_date(x["week_ending"])}</th>' + ''.join(f'<td>{x["totals"][k]:,}</td>' for k, _ in WEEKLY_KEYS)
+                   + f'<td>{"" if x.get("private_homes") is None else int(x["private_homes"])}</td></tr>' for x in W[:8])
+    head = ''.join(f'<th scope="col">{E(lbl)}</th>' for _, lbl in WEEKLY_KEYS)
+    notable = ''.join(f'<li>{E(n)}</li>' for n in w.get('notable', []))
+    return f'''<section class="st-sec" id="this-week"><div class="st-sec-h"><h2>This week: the {E(w.get("price_floor", "$1.5M+"))} pulse</h2><span class="rg-muted">Week ending {nice_date(w["week_ending"])}</span></div>
+{f'<p class="st-pulse-lede">{E(w["headline"])}</p>' if w.get('headline') else ''}<div class="rg-facts">{tiles}</div>{priv_line}
+{f'<ul class="rg-ul">{notable}</ul>' if notable else ''}
+{f'<div class="rg-tscroll"><table class="rg-table st-table"><caption class="rg-sr">Recent weeks, Davidson and Williamson combined</caption><thead><tr><th scope="col">Week ending</th>{head}<th scope="col">Private / coming soon</th></tr></thead><tbody>{rows}</tbody></table></div>' if len(W) > 1 else ''}
+<p class="rg-note">{E(w.get("source", ""))} Weekly counts are small and swing from week to week; the monthly edition below is the citable trend.</p></section>'''
+
+
 def plain(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
 
@@ -207,6 +250,7 @@ def money(v):
 
 def build():
     eds = editions()
+    W = weeklies()
     d = eds[0]
     A = areas(d)
     months, sk = supply(d)
@@ -314,6 +358,7 @@ def build():
     srcs = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in d.get('sources', []))
     body = hero(items, f'{month} edition · Data through {thru}', 'The Nashville Luxury Index', E(d['headline']), '/assets/images/relocation-guide/nashville-skyline-1600.webp', 'Nashville skyline') + subnav(path) + f'''
 <div class="rg-wrap rg-body st-body">
+{weekly_section(W)}
 <section class="st-temp" aria-label="Market temperature"><div><span class="rg-eyebrow">Market temperature</span><h2>{temp}</h2><p class="rg-muted">{("Based on " + E(sk["value"]) + " of supply: " + E(sk.get("note", ""))) if sk else ""}</p></div>
 <div class="st-gauge" role="img" aria-label="Gauge: {temp}"><div class="st-gauge-bar"><i style="left:{pos}%"></i></div><div class="st-gauge-l"><span>Sellers</span><span>Balanced</span><span>Buyers</span></div></div></section>
 <div class="rg-facts">{tiles}</div>
@@ -340,6 +385,7 @@ def build():
                                                'market_temperature': temp, 'key_stats': d['key_stats'], 'summary': d['summary'],
                                                'neighborhoods': [dict({k: a[k] for k in ('name', 'median', 'dom', 'ppsf', 'stl')}, guide=(SITE + a['guide'] if a['guide'] else None)) for a in A],
                                                'neighborhood_note': nb_note, 'counties': d['counties']['rows'], 'sources': d.get('sources', []),
+                                               'weekly_pulse': [{k: w.get(k) for k in ('week_ending', 'price_floor', 'headline', 'counties', 'private_homes', 'notable', 'source')} for w in W[:12]],
                                                'editions': [SITE + f'/market-report/{e["edition"]}/' for e in eds]}, indent=1, ensure_ascii=False))
     pages.append((path, f'Nashville Luxury Index ({month})', 'Monthly $1M+ market indicators by neighborhood with open data and citation.'))
 

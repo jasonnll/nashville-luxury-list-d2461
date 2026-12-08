@@ -1,0 +1,12 @@
+{
+ "week_ending": "YYYY-MM-DD",
+ "price_floor": "$1.5M+",
+ "headline": "One sentence on what moved this week.",
+ "counties": [
+  {"county": "Davidson", "new_listings": 0, "pending": 0, "closed": 0, "price_cuts": 0},
+  {"county": "Williamson", "new_listings": 0, "pending": 0, "closed": 0, "price_cuts": 0}
+ ],
+ "private_homes": 0,
+ "notable": [],
+ "source": "RealTracs MLS via Compass, single-family homes and condos listed or sold at $1.5M+, Monday through Sunday of the week shown. Private and coming-soon count: Compass Private Exclusives and Coming Soon homes at $1.5M+ seen by Nashville Luxury List that week."
+}
