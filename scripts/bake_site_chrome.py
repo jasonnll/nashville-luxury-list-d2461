@@ -324,26 +324,43 @@ ANCHOR_CLASSES = {'ap-final', 'rl-final', 'lead-capture-section'}
 NO_BAND_CLASSES = {'newsletter-section', 'search-bar', 'off-market-band', 'ath-band', 'ath-close', 'omk-hero', 'omk-band', 'omk-close'}  # home: navy search strip under the hero, hunter-green off-market band
 
 
+# Padded content columns. A section inside one isn't full width, so a band there paints a box with the
+# text and data flush to its edges (the Luxury Index's sections sit in .rg-wrap, the Coming in 2027
+# city blocks in .city). Those sections keep the page background instead.
+COLUMN_CLASSES = {'rg-wrap', 'city'}
+_CONTAINERS = {'div', 'article', 'main', 'aside'}
+
+
 class _Sections(HTMLParser):
-    """Collects (offset, classes) for every <section> that isn't nested inside another <section>."""
+    """Collects (offset, classes) for every <section> that isn't nested inside another <section>
+    or inside a padded content column (COLUMN_CLASSES)."""
 
     def __init__(self, src):
         super().__init__(convert_charrefs=False)
         self.lines = [0]
         for line in src.split('\n')[:-1]:
             self.lines.append(self.lines[-1] + len(line) + 1)
-        self.depth, self.found = 0, []
+        self.depth, self.found, self.open = 0, [], []
 
     def handle_starttag(self, tag, attrs):
+        classes = set((dict(attrs).get('class') or '').split())
+        if tag in _CONTAINERS:
+            self.open.append((tag, bool(classes & COLUMN_CLASSES)))
+            return
         if tag != 'section':
             return
-        if self.depth == 0:
+        if self.depth == 0 and not any(col for _, col in self.open):
             line, col = self.getpos()
-            self.found.append((self.lines[line - 1] + col, set((dict(attrs).get('class') or '').split())))
+            self.found.append((self.lines[line - 1] + col, classes))
         self.depth += 1
 
     def handle_endtag(self, tag):
-        if tag == 'section':
+        if tag in _CONTAINERS:
+            for i in range(len(self.open) - 1, -1, -1):
+                if self.open[i][0] == tag:
+                    del self.open[i:]
+                    break
+        elif tag == 'section':
             self.depth = max(0, self.depth - 1)
 
 

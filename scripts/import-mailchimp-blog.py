@@ -59,6 +59,13 @@ FRIDAY = 4
 RESEND_SIMILARITY = 0.95
 MAX_ASPECT = 3  # images wider than 3:1 are logo/wordmark banners
 
+# Posts whose email hero isn't the home the title is about: slug -> committed cover photo.
+# The cover is used for the post header, its /blog/ card, social previews and the
+# "From the weekly List" cards on the home page and /newsletter/.
+COVER_OVERRIDES = {
+    'what-17m-buys-you-in-franklin': '/assets/images/blog/what-17m-buys-you-in-franklin/hidden-river-estate.jpg',
+}
+
 FOOTER = re.compile(r'unsubscribe|update (your )?(email )?preferences|update subscription|why did i get this|'
                     r'our mailing address|copyright \(c\)|copyright ©|all rights reserved|view (this email )?in (your )?browser|'
                     r'forward to a friend|you are receiving this|you received this|add us to your address book|'
@@ -451,7 +458,13 @@ def main():
         texts.append(text)
         print('  + posting:                 ' + label + '  →  /blog/%s/' % slug)
 
-    if not new:
+    overridden = False
+    for p in existing + new:
+        cover = COVER_OVERRIDES.get(p['slug'])
+        if cover and p['cover'] != cover and os.path.isfile(os.path.join(ROOT, cover.lstrip('/'))):
+            p['cover'] = cover
+            overridden = True
+    if not new and not overridden:
         print('No new Friday newsletter posts since %s.' % START)
         return
     sq.render(existing + new)
