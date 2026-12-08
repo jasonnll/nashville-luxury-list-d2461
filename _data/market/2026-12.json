@@ -1,0 +1,265 @@
+{
+  "edition": "2026-12",
+  "month_label": "December 2026",
+  "data_through": "November 2026",
+  "published": "2026-12-07",
+  "headline": "Fewer $1.5M+ homes closed in November, but Davidson's luxury median jumped to $2.61M as supply kept building",
+  "summary": [
+    "133 homes closed at $1.5M and up in Davidson and Williamson in November (Realtracs MLS): 44 in Davidson and 89 in Williamson, down from 144 in October.",
+    "Davidson's $1.5M+ median rose to $2.61M from $2.10M in October, as 16 of its 44 sales were $3M or more. Williamson's median was $2.15M.",
+    "On December 7 there were 498 active $1.5M+ listings in Davidson and 605 in Williamson: about 10.2 and 6.4 months of supply at the last three months' sales pace.",
+    "Across the 27-county Realtracs region, 1,927 homes closed in November, 14% fewer than a year earlier, and the median sale price was $446,500, down 1%."
+  ],
+  "key_stats": [
+    {
+      "value": "133",
+      "label": "$1.5M+ closings",
+      "note": "Nov 2026 · Davidson 44, Williamson 89"
+    },
+    {
+      "value": "$2.61M",
+      "label": "Davidson $1.5M+ median",
+      "note": "Nov 2026 · Williamson $2.15M"
+    },
+    {
+      "value": "7.7 mo",
+      "label": "Supply ($1.5M+)",
+      "note": "Davidson 10.2, Williamson 6.4 · Dec 7 listings vs Sep to Nov sales"
+    },
+    {
+      "value": "151",
+      "label": "Private & coming soon",
+      "note": "$1.5M+ Compass homes not on the MLS, Dec 7"
+    }
+  ],
+  "regional": {
+    "title": "The regional market (Realtracs, November 2026)",
+    "note": "Realtracs monthly stats for its 27-county service area, all price ranges. The November edition used Greater Nashville Realtors' nine-county figures, which had not been published for November when this edition was prepared, so the two regional tables are not directly comparable. Realtracs' summary tile shows a $477k median; its own text gives $446,500, which is used here. Days on market is Realtracs' average.",
+    "rows": [
+      [
+        "Closings",
+        "1,927",
+        "-14%"
+      ],
+      [
+        "Homes for sale (inventory)",
+        "About 16,000",
+        "+6%"
+      ],
+      [
+        "Median sale price",
+        "$446,500",
+        "-1%"
+      ],
+      [
+        "Days on market (average)",
+        "44",
+        "+13%"
+      ]
+    ]
+  },
+  "luxury": {
+    "title": "The luxury market",
+    "paragraphs": [
+      "Realtracs MLS data shows 133 homes closed at $1.5M and up across Davidson and Williamson counties in November: 44 in Davidson and 89 in Williamson. That is down from 144 in October and 153 in September, and about half the June peak of 246, a normal seasonal slowdown made sharper by fewer contracts this fall.",
+      "The mix moved up in Davidson. Its median $1.5M+ sale rose to $2.61M from $2.10M in October, because 16 of 44 sales were $3M or more (8 in October) and 6 were $5M or more. Belle Meade and West End (37205) led with 15 closings at a $2.70M median. Williamson's median rose to $2.15M from $1.95M; Franklin's 37064 led with 36 closings at a $2.46M median.",
+      "Homes took a little longer to sell: the median was 25.5 days on market in Davidson and 28 in Williamson, up from 21 and 20 in October. Sale prices held at 96.9% of the final list price in Davidson and 97.5% in Williamson.",
+      "Supply is the story buyers should know. On December 7, 498 Davidson homes and 605 Williamson homes were listed at $1.5M and up, plus 29 and 23 marked coming soon. At the September to November pace, that is roughly 10.2 months of supply in Davidson and 6.4 in Williamson. About a third of active listings had cut their price at least once (34% in Davidson, 30% in Williamson). Another 151 $1.5M+ homes were waiting as Compass Private Exclusives and Coming Soons: 87 in Davidson and 64 in Williamson."
+    ]
+  },
+  "counties": {
+    "title": "Davidson vs. Williamson (Realtor.com listing data)",
+    "note": "Realtor.com county listing data via the Federal Reserve Bank of St. Louis (FRED), all price ranges. Listing prices reflect homes for sale, not closed sales. Each row shows the latest month available when this edition was prepared.",
+    "rows": [
+      {
+        "county": "Williamson",
+        "metric": "Median listing price",
+        "period": "Nov 2026",
+        "value": 1198250,
+        "prior": 1175000,
+        "fmt": "money"
+      },
+      {
+        "county": "Williamson",
+        "metric": "Active listings",
+        "period": "Oct 2026",
+        "value": 1665,
+        "prior": 1404,
+        "fmt": "count"
+      },
+      {
+        "county": "Davidson",
+        "metric": "Median listing price",
+        "period": "Oct 2026",
+        "value": 525000,
+        "prior": 549450,
+        "fmt": "money"
+      },
+      {
+        "county": "Davidson",
+        "metric": "Active listings",
+        "period": "Oct 2026",
+        "value": 4621,
+        "prior": 4161,
+        "fmt": "count"
+      }
+    ]
+  },
+  "neighborhoods": {
+    "title": "Luxury neighborhood medians ($1.5M+ sales)",
+    "note": "Closed sales at $1.5M and up, September 1 to November 30, 2026, from Realtracs MLS (compiled by Jason Kloess, Compass). Days on market is the MLS median. Areas are ZIP codes or cities as labeled; Oak Hill and East Nashville had fewer than 10 sales and are left out. Earlier editions used Redfin medians for all price ranges, so these figures are not comparable with past editions.",
+    "cols": [
+      "Area",
+      "Median sale price",
+      "Days on market",
+      "Price / sq ft",
+      "Sale-to-list"
+    ],
+    "rows": [
+      [
+        "<a href=\"/neighborhoods/college-grove/\">College Grove (37046)</a>",
+        "$3,388,163",
+        "28",
+        "$539",
+        "98.4%"
+      ],
+      [
+        "<a href=\"/neighborhoods/belle-meade/\">Belle Meade &amp; West End (37205)</a>",
+        "$2,750,000",
+        "7",
+        "$613",
+        "97.3%"
+      ],
+      [
+        "<a href=\"/neighborhoods/12-south/\">12 South &amp; Melrose (37204)</a>",
+        "$2,350,000",
+        "22",
+        "$471",
+        "97.7%"
+      ],
+      [
+        "<a href=\"/neighborhoods/green-hills/\">Green Hills &amp; Forest Hills (37215)</a>",
+        "$2,300,000",
+        "18",
+        "$460",
+        "96.5%"
+      ],
+      [
+        "<a href=\"/neighborhoods/brentwood/\">Brentwood</a>",
+        "$2,240,000",
+        "27",
+        "$440",
+        "97.2%"
+      ],
+      [
+        "<a href=\"/neighborhoods/franklin/\">Franklin</a>",
+        "$2,055,000",
+        "27",
+        "$497",
+        "97.9%"
+      ],
+      [
+        "<a href=\"/thompsons-station-tn-luxury-realtor/\">Thompson&#39;s Station</a>",
+        "$1,900,000",
+        "14",
+        "$414",
+        "99.4%"
+      ],
+      [
+        "Nolensville (37135)",
+        "$1,697,450",
+        "16.5",
+        "$371",
+        "99.4%"
+      ],
+      [
+        "Davidson County ($1.5M+)",
+        "$2,264,500",
+        "21.5",
+        "$503",
+        "97.1%"
+      ],
+      [
+        "Williamson County ($1.5M+)",
+        "$2,056,000",
+        "25",
+        "$474",
+        "98.0%"
+      ]
+    ],
+    "yoy": {}
+  },
+  "top_sales": {
+    "title": "Top November $1.5M+ closings, Davidson and Williamson",
+    "items": [
+      [
+        "Four Seasons Private Residences, Downtown Nashville",
+        "$13.50M",
+        "219 days on market"
+      ],
+      [
+        "Tyne Boulevard, Oak Hill",
+        "$9.10M",
+        "2.2 acres; 159 days on market"
+      ],
+      [
+        "Graybar Lane, Green Hills",
+        "$8.50M",
+        "1.4 acres; 18 days on market"
+      ],
+      [
+        "Solstice Drive, The Grove (College Grove)",
+        "$8.18M",
+        "0 days on market"
+      ],
+      [
+        "Running Springs Court, Kinnard Springs (Franklin)",
+        "$8.00M",
+        "5 acres; 54 days on market"
+      ]
+    ]
+  },
+  "takeaways": {
+    "buyers": [
+      "Davidson has about 10 months of $1.5M+ supply and Williamson about 6; with roughly a third of listings already reduced, negotiate from recent closings, not asking prices.",
+      "Ask about Compass Private Exclusives and Coming Soons: 151 $1.5M+ homes were waiting off the MLS on December 7.",
+      "Well-located, well-priced homes still go fast: Belle Meade and West End sales took a median 7 days this fall."
+    ],
+    "sellers": [
+      "Price to the last three months of $1.5M+ closings in your ZIP; buyers are comparing you with a deep bench of listings.",
+      "Davidson sellers closed at about 96 to 97% of list this fall; a launch price the comps support avoids the price cut a third of listings have taken.",
+      "If timing is flexible, a quiet Private Exclusive launch tests the price before the home goes public."
+    ]
+  },
+  "sources": [
+    [
+      "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, December 2025 to November 2026 (compiled by Jason Kloess, Compass)",
+      "https://www.nashvilleluxurylist.com/luxury-index/#by-zip"
+    ],
+    [
+      "Realtracs MLS: $1.5M+ active, coming soon and under contract listings, Davidson and Williamson counties, as of December 7, 2026 (compiled by Jason Kloess, Compass)",
+      "https://www.nashvilleluxurylist.com/market-report/2026-12/"
+    ],
+    [
+      "Realtracs monthly market stats, November 2026",
+      "https://realtracs.com/info/monthly-stats"
+    ],
+    [
+      "FRED: Realtor.com median listing price, Williamson County, TN",
+      "https://fred.stlouisfed.org/series/MEDLISPRI47187"
+    ],
+    [
+      "FRED: Realtor.com active listings, Williamson County, TN",
+      "https://fred.stlouisfed.org/series/ACTLISCOU47187"
+    ],
+    [
+      "FRED: Realtor.com median listing price, Davidson County, TN",
+      "https://fred.stlouisfed.org/series/MEDLISPRI47037"
+    ],
+    [
+      "FRED: Realtor.com active listings, Davidson County, TN",
+      "https://fred.stlouisfed.org/series/ACTLISCOU47037"
+    ]
+  ],
+  "footnote": "Luxury figures are Realtracs MLS closed sales and listings at $1.5M and up in Davidson and Williamson counties, compiled by Jason Kloess (Compass); information deemed reliable but not guaranteed. Private Exclusive and Coming Soon counts are Compass data as of December 7, 2026, and no addresses are published. Regional figures are Realtracs' 27-county totals for all price ranges. Months of supply is calculated here from active listings and the average monthly closings of the prior three months. MLS and listing data are revised after publication."
+}
