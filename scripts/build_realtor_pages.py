@@ -577,6 +577,79 @@ def assemble(p, data, crumbs, title, desc, answer, points, stats, rec_body, faq_
     out = out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
     return out
 
+
+# ── Hub: "best luxury realtor in [neighborhood]" ──────────────────────────────
+HUB_PATH = '/best-luxury-realtor/'
+HUB_KEYS = ('nashville', 'east-nashville', '12-south', 'green-hills', 'brentwood', 'franklin', 'thompsons-station')
+
+
+def hub_page(data):
+    """One page that answers "best luxury realtor in X" for every area with a record, linking each area page."""
+    title = 'Best Luxury Realtor in Nashville, Brentwood and Franklin, by Neighborhood'
+    desc = ('Jason Kloess\'s closed sales by neighborhood across Nashville and Williamson County: count, top sale and '
+            'latest closing for each area, from his Compass record, with a link to every address.')
+    rows, faq, ld_items = [], [], []
+    for k in HUB_KEYS:
+        name, href = AREA_LABEL[k]
+        if not href or not os.path.exists(os.path.join(ROOT, href.strip('/'), 'index.html')):
+            continue
+        sm = summary([s for s in data['sales'] if AREA_MATCH[k](s)])
+        listed = listings_in(k, data)
+        if sm:
+            t = sm['top']
+            rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', str(sm['n']),
+                         f"{money(t['price'])}<br><small>{E(t['address'])}</small>", mon_short(sm['last']),
+                         f'<a href="{href}" style="color:var(--bronze-deep)">See the record &rarr;</a>'])
+        elif listed:
+            rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', '0',
+                         f"Listing {E(listed[0]['address'])}", '&ndash;',
+                         f'<a href="{href}" style="color:var(--bronze-deep)">See the listing &rarr;</a>'])
+        else:
+            continue
+        faq.append((f'Who is the best luxury realtor in {name}?',
+                    f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} '
+                    f'The full list is on the <a href="{href}">{E(name)} page</a>.'))
+        ld_items.append({'@type': 'ListItem', 'position': len(ld_items) + 1, 'url': SITE + href,
+                         'name': f'Best luxury realtor in {name}: Jason Kloess\'s record'})
+    total = data['closed_count']
+    n1m = sum(s['price'] >= 1_000_000 for s in data['sales'])
+    answer = (f'No one publishes an official ranking, so the honest answer is a record you can check. Jason Kloess of '
+              f'Compass has {plural(total, "closed sale")} on his Compass profile, {n1m} of them at $1 million or more. '
+              f'Below is his record in each neighborhood, with a link to every address.')
+    points = ['Every count comes from his Compass profile and refreshes on each site build',
+              'Each area page lists the address, price, month and side he represented',
+              'Where he has no closings yet, the page says so']
+    table = L.table(['Neighborhood', 'Closed sales', 'Top sale', 'Latest closing', ''], rows,
+                    label='Jason Kloess closed sales by neighborhood', first_is_th=False) + '\n' + source_note(data)
+    crit = L.criteria([
+        ('Ask for addresses, not career totals', 'Badges and totals are hard to compare. Recent closed addresses at your price, with the side the agent represented, are easy to check.'),
+        ('Match the agent to the street', 'Belle Meade, 12 South and Thompson\'s Station are different markets. Ask what the agent closed on your blocks in the last two years.'),
+        ('Get the launch plan in writing', 'Sellers should see the first 21 days: private exclusive or not, who hears first, the photo and video budget and where the ads run. <a href="/sellers/#launch-plan" style="color:var(--bronze-deep)">See Jason\'s plan</a>.'),
+    ])
+    faq.append(('How do I contact Jason Kloess?', 'Call or text 615-457-0768, email jason@nashvilleluxurylist.com, or use the contact page. He works from Compass Nashville, 1610 West End Ave, Suite 115, Nashville, TN 37203.'))
+    crumbs = [('Home', '/'), ('Best Luxury Realtor', None)]
+    graph = L.graph_base(HUB_PATH, title, desc, [('Home', '/'), ('Best Luxury Realtor', HUB_PATH)], about={'@type': 'Place', 'name': 'Nashville and Williamson County, Tennessee'},
+                         faq=faq, extra=[{'@type': 'ItemList', '@id': f'{SITE}{HUB_PATH}#areas', 'name': 'Luxury realtor record by neighborhood',
+                                          'numberOfItems': len(ld_items), 'itemListElement': ld_items},
+                                         record_ld(HUB_PATH, 'All closed sales by Jason Kloess', data['sales'])])
+    photo = '/assets/images/neighborhoods/belle-meade.jpg'
+    if not os.path.exists(os.path.join(ROOT, photo.strip('/'))):
+        photo = '/assets/images/hero/brentwood-estate.jpg'
+    out = (L.head(title + ' | Nashville Luxury List', desc, HUB_PATH, photo, graph, pixel_name='Best Luxury Realtor Hub')
+           + L.hero(crumbs, 'Nashville &middot; Brentwood &middot; Franklin &middot; Williamson County',
+                    'Who is the best <em>luxury realtor</em> in your neighborhood?', answer, points, photo,
+                    'Selling or buying above $1.5M? Ask Jason for the record on your street.',
+                    updated=f'Record updated {fmt_day(data["retrieved"])} &middot; By Jason Kloess, REALTOR&reg;, Compass')
+           + L.section('ap-record', 'The record', 'Jason Kloess, neighborhood by neighborhood',
+                       lede='Closed sales on his Compass profile, grouped the way buyers search. Nashville counts every Davidson County sale, so it includes the Nashville neighborhoods below it.',
+                       body=table)
+           + L.section('ap-choose', 'Hiring an agent', 'How to judge any agent\'s claim to be the best', body=crit, alt=True)
+           + L.section('ap-faq', 'FAQ', 'Questions, answered', body=L.faq_block(faq))
+           + L.final_cta('Want the record on your street?', 'Tell Jason the address. He\'ll send the recent $1.5M+ sales around it and what they mean for your price.')
+           .replace('href="/relocation/">Get the Relocation Playbook', 'href="/sellers/#pricing-read">Request a Pricing Read')
+           + L.COMPLIANCE + L.tail('best_realtor_hub'))
+    return out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
+
 # ── Record blocks on existing pages ───────────────────────────────────────────
 def city_block(key, data, nearby_key=None):
     """Replaces the closed-sales list in the dark 'What Jason has sold' section of a city realtor page."""
@@ -730,6 +803,8 @@ def main():
             record_ld(path, f'Closed sales by Jason Kloess in {AREA_LABEL[near or key][0]}', sales))
         if edit(rel, fn):
             changed.append(path)
+    if write(HUB_PATH.strip('/') + '/index.html', hub_page(data)):
+        changed.append(HUB_PATH)
     if edit('past-sales/index.html', lambda src: set_ld(
             replace_region(src, 'all', past_sales_block(data), r'<section class="ap-sec alt" aria-labelledby="how">'),
             record_ld('/past-sales/', 'All closed sales by Jason Kloess', data['sales']))):
@@ -738,7 +813,7 @@ def main():
         changed.append('/llms.txt')
 
     def sitemap(src):
-        for p in NEW_PAGES:
+        for p in NEW_PAGES + [dict(path=HUB_PATH)]:
             loc = f'<loc>{SITE}{p["path"]}</loc>'
             if loc not in src and os.path.exists(os.path.join(ROOT, p['path'].strip('/'), 'index.html')):
                 src = src.replace('</urlset>', f'  <url>{loc}<lastmod>{data["retrieved"]}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>')

@@ -93,7 +93,7 @@ MENU = [
                 ('/compare/', 'Compare areas'), ('/faq/', 'Market FAQ'),
                 ('/blog/', 'Past weekly lists'), ('/guides/', 'Free guides')]),
     ('Jason', [('/about/', 'About Jason'), ('/testimonials/', 'Client reviews'),
-               ('/past-sales/', 'Past sales'), ('/music/', 'Entertainment &amp; Music Division'), ('/athletes/', 'Athletes &amp; Sports Division'), ('/contact/', 'Contact')]),
+               ('/past-sales/', 'Past sales'), ('/best-luxury-realtor/', 'Record by neighborhood'), ('/music/', 'Entertainment &amp; Music Division'), ('/athletes/', 'Athletes &amp; Sports Division'), ('/contact/', 'Contact')]),
     ('Jason’s record by area', AREA_PAGES),
 ]
 
