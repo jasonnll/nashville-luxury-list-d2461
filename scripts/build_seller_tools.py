@@ -81,6 +81,48 @@ def weekly_section(W):
 <p class="rg-note">{E(w.get("source", ""))} Weekly counts are small and swing from week to week; the monthly edition below is the citable trend.</p></section>'''
 
 
+ZIP_DIR = os.path.join(ROOT, '_data', 'market', 'zip')
+
+
+def zip_tables():
+    """Per-county $1.5M+ closed-sales aggregates by ZIP (written by scripts/zip_table.py from Jason's Realtracs export)."""
+    return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ZIP_DIR, '*.json')))]
+
+
+def zip_section(Z):
+    """'Luxury sales by ZIP code' tables on the Luxury Index: crawlable HTML, one table per county."""
+    if not Z:
+        return ''
+    pct = lambda v: f'{v * 100:.1f}%'
+    mm = lambda v: f'${v / 1e6:.2f}M'
+
+    def row(label, r):
+        ppsf = '' if r.get('median_ppsf') is None else f'${r["median_ppsf"]:,}'
+        return (f'<tr><th scope="row">{label}</th><td>{r["closed"]:,}</td><td>{mm(r["median_price"])}</td><td>{ppsf}</td>'
+                f'<td>{r["median_dom"]:g}</td><td>{pct(r["sale_to_list"])}</td><td>{r["closed_3m_plus"]}</td><td>{mm(r["top_price"])}'
+                f'{"<br><small class=" + chr(34) + "rg-muted" + chr(34) + ">" + format(r["top_acres"], "g") + " acres</small>" if r.get("top_acres") else ""}</td></tr>')
+
+    head = ''.join(f'<th scope="col">{h}</th>' for h in ('ZIP', 'Closed', 'Median price', 'Median $/sq ft', 'Median days on market', 'Sale-to-list', 'Sold $3M+', 'Top sale'))
+    parts = []
+    for z in Z:
+        floor = f'${z["price_floor"] / 1e6:g}M+'
+        rows = ''.join(row(f'{r["zip"]}<br><small class="rg-muted">{E(r["area"])}</small>', r) for r in z['zips'])
+        o = z.get('other')
+        if o:
+            rows += row(f'Other ZIPs<br><small class="rg-muted">{E(", ".join(o["zips"]))}, under {z["min_sales"]} sales each</small>', o)
+        a = z['all']
+        rows += row(f'All of {E(z["county"])} County', a).replace('<tr>', '<tr class="st-total">', 1)
+        win = f'{nice_date(z["window_start"])} to {nice_date(z["window_end"])}'
+        lede = (f'{a["closed"]:,} homes sold for {floor} in {E(z["county"])} County from {win}. The median sale was {mm(a["median_price"])}, '
+                f'at {pct(a["sale_to_list"])} of the final list price, after a median {a["median_dom"]:g} days on market.')
+        parts.append(
+            f'<h3 class="st-zip-h">{E(z["county"])} County, {floor} closed sales</h3><p>{lede}</p>'
+            f'<div class="rg-tscroll"><table class="rg-table st-table st-zip"><caption class="rg-sr">{E(z["county"])} County {floor} closed sales by ZIP code, {win}</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="rg-note">{E(z["source"])} Window {win}. ZIPs with fewer than {z["min_sales"]} sales are combined. Sale-to-list compares the sale price with the final list price. Acreage is shown where the top sale included 10 or more acres.</p>')
+    return ('<section class="st-sec" id="by-zip"><div class="st-sec-h"><h2>Luxury sales by ZIP code</h2><span class="rg-muted">Trailing 12 months, from the MLS</span></div>'
+            + ''.join(parts) + '</section>')
+
 def plain(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
 
@@ -253,6 +295,7 @@ def money(v):
 def build():
     eds = editions()
     W = weeklies()
+    Z = zip_tables()
     d = eds[0]
     A = areas(d)
     months, sk = supply(d)
@@ -367,6 +410,7 @@ def build():
 <section class="st-sec"><h2>What happened this month</h2><ul class="rg-ul">{"".join(f"<li>{E(x)}</li>" for x in d['summary'])}</ul></section>
 <section class="st-sec" id="neighborhoods"><div class="st-sec-h"><h2>Neighborhood scoreboard</h2><div class="rg-seg st-sort" id="ix-sort" role="group" aria-label="Sort neighborhoods"><button type="button" class="on" data-k="median">Price</button><button type="button" data-k="dom">Speed</button><button type="button" data-k="ppsf">$/sq ft</button></div></div>
 <div class="st-cards" id="ix-cards">{cards}</div><p class="rg-note">{E(nb_note)}</p></section>
+{zip_section(Z)}
 <section class="st-sec"><h2>Davidson vs. Williamson</h2><div class="rg-tscroll"><table class="rg-table st-table"><thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col">Year over year</th></tr></thead><tbody>{county}</tbody></table></div><p class="rg-note">{E(d['counties'].get('note', ''))}</p></section>
 {f'<section class="st-sec"><h2>{E(d["top_sales"]["title"])}</h2><ul class="st-top">{top}</ul></section>' if top else ''}
 <section class="st-sec"><div class="st-sec-h"><h2>What it means for you</h2><div class="rg-seg" id="ix-tk" role="tablist"><button type="button" class="on" data-k="sellers">Sellers</button><button type="button" data-k="buyers">Buyers</button></div></div>{tk_html}</section>
@@ -379,17 +423,18 @@ def build():
                'url': SITE + path, 'temporalCoverage': thru, 'spatialCoverage': {'@type': 'Place', 'name': 'Nashville and Williamson County, Tennessee'}, 'creator': {'@id': SITE + '/#person'}, 'publisher': {'@id': SITE + '/#brand'},
                'dateModified': d.get('published', today), 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/licenses/by/4.0/',
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + path + 'data.json'}],
-               'variableMeasured': ['Median sale price', 'Median days on market', 'Median price per square foot', 'Sale-to-list ratio', 'Months of supply ($1M+)'],
+               'variableMeasured': ['Closed sales by ZIP code ($1.5M+)', 'Median sale price', 'Median days on market', 'Median price per square foot', 'Sale-to-list ratio', 'Months of supply ($1M+)'],
                'isBasedOn': [u for _, u in d.get('sources', [])]}
     ld = [{'@type': 'WebPage', '@id': SITE + path + '#webpage', 'url': SITE + path, 'name': 'The Nashville Luxury Index', 'description': d['headline'], 'dateModified': d.get('published', today), 'isPartOf': {'@id': SITE + '/#website'}, 'author': {'@id': SITE + '/#person'}, 'mainEntity': {'@id': SITE + path + '#dataset'}}, dataset, crumbs(items)]
-    out('luxury-index/index.html', page(path, f'Nashville Luxury Index ({month}): $1M+ Market by Neighborhood', f'{d["headline"]}. Median price, days on market, $/sq ft and sale-to-list for Belle Meade, Brentwood, Green Hills, Franklin and East Nashville, data through {thru}.', body, ld, 'Nashville Luxury Index', '/assets/images/relocation-guide/nashville-skyline-1600.webp'))
+    out('luxury-index/index.html', page(path, f'Nashville Luxury Index ({month}): $1M+ Market by Neighborhood', f'{d["headline"]}. Median price, days on market, $/sq ft and sale-to-list for Belle Meade, Brentwood, Green Hills, Franklin and East Nashville, plus $1.5M+ closed sales by ZIP code for Davidson and Williamson counties, data through {thru}.', body, ld, 'Nashville Luxury Index', '/assets/images/relocation-guide/nashville-skyline-1600.webp'))
     out('luxury-index/data.json', json.dumps({'name': 'Nashville Luxury Index', 'edition': d['edition'], 'month': month, 'data_through': thru, 'url': SITE + path, 'citation': cite, 'license': 'CC BY 4.0 (credit Nashville Luxury List)',
                                                'market_temperature': temp, 'key_stats': d['key_stats'], 'summary': d['summary'],
                                                'neighborhoods': [dict({k: a[k] for k in ('name', 'median', 'dom', 'ppsf', 'stl')}, guide=(SITE + a['guide'] if a['guide'] else None)) for a in A],
                                                'neighborhood_note': nb_note, 'counties': d['counties']['rows'], 'sources': d.get('sources', []),
+                                               'by_zip': Z,
                                                'weekly_pulse': [{k: w.get(k) for k in ('week_ending', 'price_floor', 'headline', 'counties', 'private_homes', 'notable', 'source')} for w in W[:12]],
                                                'editions': [SITE + f'/market-report/{e["edition"]}/' for e in eds]}, indent=1, ensure_ascii=False))
-    pages.append((path, f'Nashville Luxury Index ({month})', 'Monthly $1M+ market indicators by neighborhood with open data and citation.'))
+    pages.append((path, f'Nashville Luxury Index ({month})', 'Monthly $1M+ market indicators by neighborhood, trailing 12-month $1.5M+ closed sales by ZIP code (Davidson and Williamson, from Realtracs MLS), open data and citation.'))
 
     # ---------------- sitemap + llms.txt ----------------
     f = os.path.join(ROOT, 'sitemap.xml')
