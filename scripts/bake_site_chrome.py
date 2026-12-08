@@ -50,7 +50,7 @@ AREA_PAGES = [('/nashville-luxury-realtor/', 'Nashville'), ('/brentwood-tn-luxur
               ('/thompsons-station-tn-luxury-realtor/', 'Thompson’s Station')]
 NAV = [
     ('/buyers/', 'Buyers', [('/search/', 'Homes for sale'), ('/newsletter/', 'The weekly List'),
-                         ('/answers/how-to-see-off-market-homes-in-nashville/', 'Off-market homes'),
+                         ('/off-market/', 'Off-market homes'),
                          ('/buyer-guide/', 'Buyer’s guide'), ('/buyers/buying-process/', 'The buying process'),
                          ('/strategy/', 'Private search call'), ('/mortgage-calculator/', 'Cost calculator')]),
     ('/sellers/', 'Sellers', [('/home-valuation/', 'What’s my home worth?'), ('/sellers/home-value-estimate/', 'Instant value estimate'), ('/sellers/net-proceeds/', 'Net proceeds calculator'), ('/sellers/', 'How Jason sells a home'),
@@ -78,7 +78,7 @@ NAV = [
 
 # The "Menu" panel (tablets and phones): every key page, grouped.
 MENU = [
-    ('Buyers', [('/newsletter/', 'Join the weekly List'), ('/search/', 'Search homes from $1.5M'),
+    ('Buyers', [('/newsletter/', 'Join the weekly List'), ('/off-market/', 'Off-market homes'), ('/search/', 'Search homes from $1.5M'),
              ('/strategy/', 'Book a private search call'), ('/buyer-guide/', 'Buyer’s guide'),
              ('/buyers/', 'Buyer resources'), ('/mortgage-calculator/', 'Monthly cost calculator')]),
     ('Sellers', [('/sellers/home-value-estimate/', 'Instant value estimate'), ('/sellers/net-proceeds/', 'Net proceeds calculator'), ('/home-valuation/', 'Get a pricing read'), ('/past-sales/', 'Past sales'), ('/seller-guide/', 'Seller’s guide'),
@@ -102,7 +102,7 @@ FOOTER_COLS = [
                 ('/buyers/buying-process/', 'The buying process'), ('/strategy/', 'Private search call'),
                 ('/mortgage-calculator/', 'Cost calculator'), ('/relocation/', 'Moving to Nashville'),
                 ('/relocation/guide/', 'Relocation tools & guides'), ('/coming-in-2027/', 'What’s coming in 2027')]),
-    ('Selling', [('/sellers/home-value-estimate/', 'Value estimate'), ('/sellers/net-proceeds/', 'Net proceeds'), ('/home-valuation/', 'Pricing read'), ('/seller-guide/', 'Seller’s guide'),
+    ('Selling', [('/off-market/#quiet-sale', 'Sell quietly'), ('/sellers/home-value-estimate/', 'Value estimate'), ('/sellers/net-proceeds/', 'Net proceeds'), ('/home-valuation/', 'Pricing read'), ('/seller-guide/', 'Seller’s guide'),
                  ('/sellers/compass-concierge/', 'Compass Concierge'), ('/review/', 'Private pricing review'),
                  ('/past-sales/', 'Past sales')]),
     ('Luxury realtor by area', [('/nashville-luxury-realtor/', 'Nashville'), ('/brentwood-tn-luxury-realtor/', 'Brentwood'),
@@ -320,7 +320,7 @@ BAND_CYCLE = ['ivory', 'sand', 'white', 'sand']
 BAND_SKIP_FILES = {'index.html', 'thank-you/index.html', 'jasonkloess/index.html', '702-skyview-dr.html', '1805-shackleford-rd.html', 'newsletter/index.html'}
 HERO_CLASSES = {'hero', 'ap-hero', 'page-hero', 'rl-hero', 'booking-hero', 'ath-hero'}
 ANCHOR_CLASSES = {'ap-final', 'rl-final', 'lead-capture-section'}
-NO_BAND_CLASSES = {'newsletter-section', 'search-bar', 'off-market-band', 'ath-band', 'ath-close'}  # home: navy search strip under the hero, hunter-green off-market band
+NO_BAND_CLASSES = {'newsletter-section', 'search-bar', 'off-market-band', 'ath-band', 'ath-close', 'omk-hero', 'omk-band', 'omk-close'}  # home: navy search strip under the hero, hunter-green off-market band
 
 
 class _Sections(HTMLParser):

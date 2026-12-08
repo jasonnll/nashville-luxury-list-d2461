@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Off-Market Luxury Homes in Nashville, Brentwood &amp; Franklin | Private Buyer Registry</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
+<meta name="description" content="Join the Private Buyer Registry to be matched with $1.5M+ Compass Private Exclusives, Coming Soon and quiet owner sales in Nashville, Brentwood and Franklin before they go public. Owners can sell quietly too.">
+<meta name="theme-color" content="#233A2C">
+<meta name="author" content="Jason Kloess">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.nashvilleluxurylist.com/off-market/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nashville's Private Market: Off-Market Luxury Homes | Nashville Luxury List">
+<meta property="og:description" content="Be matched with $1.5M+ private and coming-soon homes before they go public, or sell your home quietly to qualified buyers first.">
+<meta property="og:url" content="https://www.nashvilleluxurylist.com/off-market/">
+<meta property="og:site_name" content="Nashville Luxury List">
+<meta property="og:image" content="https://www.nashvilleluxurylist.com/assets/images/hero/brentwood-estate.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nashville's Private Market: Off-Market Luxury Homes">
+<meta name="twitter:description" content="Be matched with $1.5M+ private and coming-soon homes before they go public, or sell your home quietly to qualified buyers first.">
+<meta name="twitter:image" content="https://www.nashvilleluxurylist.com/assets/images/hero/brentwood-estate.jpg">
+<link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=20261113pl">
+<link rel="stylesheet" href="/assets/css/palette.css?v=20261113pl">
+<style>
+/* ── Off-market hub (/off-market/): Private Buyer Registry + Quiet Sale ───────────── */
+.omk-eyebrow{font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-light);margin-bottom:1.1rem;display:flex;align-items:center;gap:.75rem}
+.omk-eyebrow::before{content:"";width:34px;height:1px;background:var(--bronze-light)}
+.omk-eyebrow.on-light{color:var(--bronze-deep)}
+.omk-eyebrow.on-light::before{background:var(--bronze)}
+.omk-hero{background:var(--hunter);color:var(--ivory);position:relative;overflow:hidden;min-height:min(80vh,820px);display:flex;align-items:flex-end;padding:calc(var(--header-h) + 3rem) 0 clamp(2.75rem,6vw,4.75rem)}
+.omk-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.omk-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,22,18,.25) 0%,rgba(14,22,18,0) 22%,rgba(14,22,18,.1) 40%,rgba(14,22,18,.84) 100%)}
+.omk-hero .container{position:relative;z-index:1;width:100%}
+.omk-hero-text{max-width:900px}
+.omk-hero .omk-eyebrow{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.omk-hero h1{font-family:var(--font-serif);font-style:normal;font-weight:500;color:var(--ivory);font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.08;letter-spacing:-.01em;margin:.6rem 0 0;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+@media(max-width:768px){.omk-hero{min-height:68svh;padding-bottom:2.25rem}}
+
+.omk-intro{padding:clamp(2.75rem,6vw,4.5rem) 0}
+.omk-intro .container{display:grid;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media(min-width:980px){.omk-intro .container{grid-template-columns:1.05fr .95fr}}
+.omk-lede{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.75;color:var(--charcoal);max-width:640px;margin-bottom:2rem}
+.omk-pillars{list-style:none;padding:0;margin:0 0 2.25rem;display:grid;gap:.85rem;max-width:600px}
+.omk-pillars li{display:flex;gap:.85rem;align-items:flex-start;color:#4A463F;line-height:1.65}
+.omk-pillars li::before{content:"";flex:0 0 7px;height:7px;margin-top:.6rem;background:var(--bronze);transform:rotate(45deg)}
+.omk-pillars strong{color:var(--ink);font-weight:700}
+.omk-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.omk-cta .btn-solid{background:var(--hunter);color:var(--ivory);border:1px solid var(--hunter);font-weight:700}
+.omk-cta .btn-solid:hover{background:transparent;color:var(--hunter)}
+.omk-cta .btn-line{background:transparent;color:var(--ink);border:1px solid var(--bronze)}
+.omk-cta .btn-line:hover{border-color:var(--ink)}
+
+.omk-card{background:var(--cream-white,#fff);color:var(--charcoal);padding:clamp(1.5rem,3vw,2.25rem);border:1px solid var(--stone);border-top:3px solid var(--bronze);box-shadow:0 18px 44px rgba(10,20,14,.12);scroll-margin-top:calc(var(--header-h) + 1rem)}
+.omk-card-head{border-bottom:1px solid var(--stone);padding-bottom:1rem;margin-bottom:1.25rem}
+.omk-card-head h2{font-family:var(--font-serif);font-style:normal;font-weight:500;font-size:1.55rem;color:var(--ink);margin:0 0 .35rem}
+.omk-card-head p{font-size:.92rem;color:var(--taupe);margin:0;line-height:1.55}
+.omk-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze-deep);margin-bottom:.6rem}
+.omk-card .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.omk-card .form-group{margin-bottom:.95rem}
+.omk-card .form-label{font-size:.875rem;color:#4A463F}
+.omk-card .opt{font-weight:400;color:var(--taupe)}
+.omk-card textarea.form-control{min-height:84px;resize:vertical}
+.omk-areas{border:0;padding:0;margin:0 0 .95rem}
+.omk-areas legend{font-size:.875rem;color:#4A463F;margin-bottom:.45rem;padding:0}
+.omk-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.omk-chips label{position:relative;cursor:pointer}
+.omk-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.omk-chips span{display:inline-block;border:1px solid var(--stone);background:var(--ivory);padding:.45rem .75rem;font-size:.85rem;color:#4A463F;transition:background .15s,border-color .15s,color .15s}
+.omk-chips input:checked+span{background:var(--hunter);border-color:var(--hunter);color:var(--ivory)}
+.omk-chips input:focus-visible+span{outline:2px solid var(--bronze);outline-offset:2px}
+.omk-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.78rem;line-height:1.5;color:var(--taupe);margin:.35rem 0 .9rem;cursor:pointer}
+.omk-check input{margin-top:.2rem;accent-color:var(--hunter);flex:0 0 auto}
+.omk-consent{font-size:.78rem;line-height:1.55;color:var(--taupe);margin-top:.85rem}
+.omk-card .btn-gold{width:100%;justify-content:center;padding:1rem 1.25rem;font-size:1rem}
+.omk-card .form-success{text-align:center;padding:1.5rem 0}
+.omk-card .form-success h3{font-family:var(--font-serif);font-style:normal;color:var(--ink);font-size:1.5rem;margin:.9rem 0 .5rem}
+.omk-card .form-success p{color:var(--taupe);line-height:1.7}
+.omk-tick{width:54px;height:54px;border:1px solid var(--bronze);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;color:var(--bronze-deep);font-size:1.4rem}
+@media(max-width:520px){.omk-card .form-row{grid-template-columns:1fr}}
+
+.omk-sec{padding:clamp(3.5rem,8vw,6rem) 0}
+.omk-sec.alt{background:var(--parchment);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.omk-sec h2,.omk-band h2,.omk-close h2{font-family:var(--font-serif);font-style:normal;font-weight:500;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin-bottom:1rem}
+.omk-sec h2{color:var(--ink)}
+.omk-head{max-width:720px;margin-bottom:clamp(2rem,4vw,3rem)}
+.omk-head p{color:#4A463F;font-size:1.06rem;line-height:1.8}
+.omk-grid{display:grid;gap:1.25rem}
+@media(min-width:760px){.omk-grid.three{grid-template-columns:repeat(3,1fr)}}
+.omk-tile{background:var(--cream-white);border:1px solid var(--stone);padding:1.75rem 1.6rem}
+.omk-sec.alt .omk-tile{background:var(--ivory)}
+.omk-tile .num{font-family:var(--font-serif);font-size:1.15rem;color:var(--bronze);display:block;margin-bottom:.6rem}
+.omk-tile h3{font-family:var(--font-serif);font-style:normal;font-weight:500;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem}
+.omk-tile p{color:#4A463F;line-height:1.75;margin:0 0 .6rem}
+.omk-tile a{font-size:.875rem;font-weight:700;color:var(--bronze-deep)}
+
+.omk-steps{list-style:none;padding:0;margin:0;counter-reset:s;max-width:820px}
+.omk-steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--stone)}
+.omk-steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--font-serif);font-size:1.5rem;color:var(--bronze)}
+.omk-steps strong{display:block;color:var(--ink);font-size:1.08rem;margin-bottom:.25rem}
+.omk-steps p{color:#4A463F;line-height:1.75;margin:0}
+
+.omk-band{background:var(--ink);color:var(--ivory);padding:clamp(3.5rem,8vw,6rem) 0;scroll-margin-top:var(--header-h)}
+.omk-band .container{display:grid;gap:clamp(2rem,5vw,4rem)}
+@media(min-width:980px){.omk-band .container{grid-template-columns:1fr 1fr;align-items:start}}
+.omk-band h2{color:var(--ivory)}
+.omk-band p.lead{color:var(--ivory-muted);line-height:1.8;font-size:1.05rem}
+.omk-list{list-style:none;margin:1.75rem 0 0;padding:0;border-top:1px solid rgba(216,197,154,.25)}
+.omk-list li{padding:1.05rem 0;border-bottom:1px solid rgba(216,197,154,.25);display:grid;grid-template-columns:1.6rem 1fr;gap:.9rem;line-height:1.7;color:rgba(250,247,239,.85)}
+.omk-list li::before{content:"";width:8px;height:8px;margin-top:.55rem;background:var(--bronze-light);transform:rotate(45deg)}
+.omk-list strong{color:var(--ivory);display:block;font-weight:700;margin-bottom:.1rem}
+.omk-band .omk-card-head h2{color:var(--ink);font-size:1.55rem;margin:0 0 .35rem}
+.omk-band .omk-fine{color:rgba(250,247,239,.6)}
+
+.omk-faq{max-width:820px}
+.omk-faq details{border-bottom:1px solid var(--stone)}
+.omk-faq summary{list-style:none;cursor:pointer;padding:1.2rem 2.5rem 1.2rem 0;position:relative;font-family:var(--font-serif);font-size:1.15rem;color:var(--ink)}
+.omk-faq summary::-webkit-details-marker{display:none}
+.omk-faq summary::after{content:"+";position:absolute;right:.25rem;top:1.1rem;width:26px;height:26px;border:1px solid var(--stone);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);color:var(--bronze-deep);transition:transform .2s}
+.omk-faq details[open] summary::after{transform:rotate(45deg)}
+.omk-faq details p{color:#4A463F;line-height:1.8;padding:0 0 1.3rem;margin:0}
+.omk-fine{font-size:.82rem;color:var(--taupe);line-height:1.6;margin-top:1.5rem;max-width:820px}
+
+.omk-close{background:var(--ivory);color:var(--ink);text-align:center;padding:clamp(3.5rem,8vw,5.5rem) 0;border-top:1px solid var(--stone)}
+.omk-close h2{color:var(--ink)}
+.omk-close p{color:#4A463F;max-width:620px;margin:0 auto 1.8rem;line-height:1.75}
+.omk-close .btn-ivory{background:var(--hunter);color:var(--ivory);border:1px solid var(--hunter);font-weight:700}
+.omk-close .btn-ivory:hover{background:transparent;color:var(--hunter)}
+.omk-close .btn-line{background:transparent;color:var(--ink);border:1px solid var(--bronze);margin-left:.5rem}
+@media(max-width:520px){.omk-close .btn-line{margin:.75rem 0 0}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.nashvilleluxurylist.com/off-market/#webpage",
+   "url": "https://www.nashvilleluxurylist.com/off-market/",
+   "name": "Off-Market Luxury Homes in Nashville, Brentwood and Franklin",
+   "description": "The Private Buyer Registry matches qualified buyers with $1.5M+ Compass Private Exclusives, Coming Soon and quiet owner sales before they go public. Owners can request a Quiet Sale.",
+   "inLanguage": "en-US",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "isPartOf": {"@id": "https://www.nashvilleluxurylist.com/#website"},
+   "about": {"@id": "https://www.nashvilleluxurylist.com/#jason-kloess"},
+   "publisher": {"@id": "https://www.nashvilleluxurylist.com/#brand"},
+   "breadcrumb": {"@id": "https://www.nashvilleluxurylist.com/off-market/#breadcrumb"}
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.nashvilleluxurylist.com/off-market/#registry",
+   "name": "Private Buyer Registry",
+   "serviceType": "Off-market and pre-market luxury home matching for buyers",
+   "provider": {"@id": "https://www.nashvilleluxurylist.com/#jason-kloess"},
+   "areaServed": ["Nashville, TN", "Brentwood, TN", "Franklin, TN", "College Grove, TN", "Thompson's Station, TN"],
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free to join for buyers of $1.5M+ homes"}
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.nashvilleluxurylist.com/off-market/#quiet-sale",
+   "name": "Quiet Sale",
+   "serviceType": "Private, pre-market sale of a luxury home",
+   "provider": {"@id": "https://www.nashvilleluxurylist.com/#jason-kloess"},
+   "areaServed": ["Nashville, TN", "Brentwood, TN", "Franklin, TN"]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.nashvilleluxurylist.com/#brand",
+   "name": "Nashville Luxury List",
+   "url": "https://www.nashvilleluxurylist.com/",
+   "founder": {"@id": "https://www.nashvilleluxurylist.com/#jason-kloess"}
+  },
+  {
+   "@type": "RealEstateAgent",
+   "@id": "https://www.nashvilleluxurylist.com/#jason-kloess",
+   "name": "Jason Kloess",
+   "url": "https://www.nashvilleluxurylist.com/",
+   "image": "https://www.nashvilleluxurylist.com/assets/images/jason-kloess.jpg",
+   "telephone": "+1-615-457-0768",
+   "email": "jason@nashvilleluxurylist.com",
+   "priceRange": "$1,500,000+",
+   "address": {"@type": "PostalAddress", "streetAddress": "1610 West End Ave, Suite 115", "addressLocality": "Nashville", "addressRegion": "TN", "postalCode": "37203", "addressCountry": "US"},
+   "parentOrganization": {"@type": "RealEstateAgent", "name": "Compass RE", "url": "https://www.compass.com/", "telephone": "+1-615-522-5100"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.nashvilleluxurylist.com/off-market/#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nashvilleluxurylist.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Buyers", "item": "https://www.nashvilleluxurylist.com/buyers/"},
+    {"@type": "ListItem", "position": 3, "name": "Off-market homes", "item": "https://www.nashvilleluxurylist.com/off-market/"}
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.nashvilleluxurylist.com/off-market/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "What is an off-market home in Nashville?", "acceptedAnswer": {"@type": "Answer", "text": "A home that is for sale but not publicly advertised on Zillow, Realtor.com or the open MLS. In Nashville most are Compass Private Exclusives shared agent to agent, Coming Soon listings announced before showings begin, or owners who will sell quietly to the right buyer."}},
+    {"@type": "Question", "name": "Are off-market homes cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Not usually. You are buying access and less competition, not a discount. The advantage is seeing a home before other buyers and negotiating without a bidding war."}},
+    {"@type": "Question", "name": "Does the Private Buyer Registry cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free to join. If you buy a home Jason shows you, a written buyer agreement is signed before touring, and it spells out how Jason is paid."}},
+    {"@type": "Question", "name": "Why aren't private homes listed with addresses on this page?", "acceptedAnswer": {"@type": "Answer", "text": "Sellers choose a private sale so their home is not publicly advertised. Compass Private Exclusives can be shared one to one with buyers and agents but not marketed publicly, so details go only to registered buyers whose criteria match."}},
+    {"@type": "Question", "name": "Is selling off-market right for my home?", "acceptedAnswer": {"@type": "Answer", "text": "It suits owners who value privacy, want to test a price, or need time before going public. The trade-off is a smaller pool of buyers, so Jason reviews your home, price and timing with you first, and you can go public at any time."}},
+    {"@type": "Question", "name": "Can I join the registry if I already have an agent?", "acceptedAnswer": {"@type": "Answer", "text": "The registry is for buyers who are not already under a buyer agreement with another agent. If you have an agent, ask them to contact Jason directly about any home in the Friday List."}}
+   ]
+  }
+ ]
+}
+</script>
+<script>(window.__nll3p=window.__nll3p||[]).push('https://www.googletagmanager.com/gtag/js?id=G-W9WQYY6MS5');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-W9WQYY6MS5");gtag("config","AW-18543435200");</script>
+<script src="/assets/js/ads-conversions.js?v=2" defer></script>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];(f.__nll3pLate=f.__nll3pLate||[]).push(v)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1367479611783678');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Off-market homes'});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1367479611783678&ev=PageView&noscript=1"/></noscript>
+<script>(function(w,d){if(w.__nll3pInit)return;w.__nll3pInit=1;function add(l){(l||[]).forEach(function(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s);});}var g=0,m=0;function google(){if(g)return;g=1;add(w.__nll3p);}function meta(){if(m)return;m=1;add(w.__nll3pLate);}function first(){google();setTimeout(meta,3000);}['pointerdown','keydown','touchstart','scroll'].forEach(function(t){w.addEventListener(t,first,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(google,2500);setTimeout(meta,10000);});})(window,document);</script>
+</head>
+<body>
+
+<header id="site-header"></header>
+<div id="floating-cta" class="floating-cta"></div>
+
+<main id="main">
+
+<section class="omk-hero" aria-labelledby="omk-h1">
+  <img class="omk-hero-bg" src="/.netlify/images?url=/assets/images/hero/brentwood-estate.jpg&amp;w=1600&amp;q=72" srcset="/.netlify/images?url=/assets/images/hero/brentwood-estate.jpg&amp;w=800&amp;q=72 800w, /.netlify/images?url=/assets/images/hero/brentwood-estate.jpg&amp;w=1280&amp;q=72 1280w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  <div class="container">
+    <div class="omk-hero-text">
+      <p class="omk-eyebrow">The private market &middot; Nashville, Brentwood, Franklin</p>
+      <h1 id="omk-h1">Many of Nashville’s best homes sell before they’re listed.</h1>
+    </div>
+  </div>
+</section>
+
+<section class="omk-intro" aria-label="Private Buyer Registry">
+  <div class="container">
+    <div>
+      <p class="omk-lede">Every week Jason sees $1.5M+ homes that never reach Zillow: Compass Private Exclusives, Coming Soon listings and owners willing to sell quietly. The Private Buyer Registry matches them to buyers who are ready, by text, before anyone else hears about them.</p>
+      <ul class="omk-pillars">
+        <li><span><strong>Matched to your criteria.</strong> You tell Jason the areas, price and must-haves once. He sends only the private homes that fit.</span></li>
+        <li><span><strong>Before Friday’s List.</strong> Registry buyers hear first. Three private homes still go out to everyone on the Friday List, after registry buyers have had their look.</span></li>
+        <li><span><strong>Your search stays private.</strong> No public saved searches and no mailing lists sold or shared. Jason works one to one.</span></li>
+      </ul>
+      <div class="omk-cta">
+        <a class="btn btn-solid" href="#registry">Join the registry</a>
+        <a class="btn btn-line" href="#quiet-sale">Selling? Sell quietly</a>
+      </div>
+    </div>
+
+    <aside class="omk-card" id="registry" aria-label="Private Buyer Registry application">
+      <div class="omk-card-head">
+        <p class="omk-tag">Free &middot; Takes 2 minutes</p>
+        <h2>Private Buyer Registry</h2>
+        <p>For buyers of $1.5M+ homes in Nashville and Williamson County. Jason reviews each request personally.</p>
+      </div>
+      <div class="form-wrapper">
+        <form name="private-registry" method="POST" action="/off-market/" netlify data-netlify="true" data-netlify-honeypot="bot-field" id="omk-registry">
+          <input type="hidden" name="form-name" value="private-registry">
+          <input type="hidden" name="source" value="Off-market page – Private Buyer Registry">
+          <input type="hidden" name="lane" value="Buyer">
+          <input type="hidden" name="areas" id="omk-areas">
+          <input type="hidden" name="utm_campaign" class="omk-utm">
+          <p hidden><label>Leave blank <input name="bot-field"></label></p>
+
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="omk-first">First name</label><input class="form-control" id="omk-first" name="first_name" autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="omk-last">Last name</label><input class="form-control" id="omk-last" name="last_name" autocomplete="family-name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="omk-email">Email</label><input class="form-control" id="omk-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+            <div class="form-group"><label class="form-label" for="omk-phone">Mobile</label><input class="form-control" id="omk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <fieldset class="omk-areas">
+            <legend>Areas <span class="opt">(pick any)</span></legend>
+            <div class="omk-chips" id="omk-area-chips">
+              <label><input type="checkbox" value="Belle Meade"><span>Belle Meade</span></label>
+              <label><input type="checkbox" value="Green Hills"><span>Green Hills</span></label>
+              <label><input type="checkbox" value="Forest Hills / Oak Hill"><span>Forest Hills / Oak Hill</span></label>
+              <label><input type="checkbox" value="12 South / Hillsboro"><span>12 South / Hillsboro</span></label>
+              <label><input type="checkbox" value="East Nashville"><span>East Nashville</span></label>
+              <label><input type="checkbox" value="Brentwood"><span>Brentwood</span></label>
+              <label><input type="checkbox" value="Franklin"><span>Franklin</span></label>
+              <label><input type="checkbox" value="College Grove / Leiper's Fork"><span>College Grove / Leiper’s Fork</span></label>
+              <label><input type="checkbox" value="Thompson's Station"><span>Thompson’s Station</span></label>
+              <label><input type="checkbox" value="Open to suggestions"><span>Open to suggestions</span></label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="omk-price">Price range</label>
+              <select class="form-control" id="omk-price" name="price_range" required>
+                <option value="" selected disabled>Select</option>
+                <option>$1.5M to $2M</option>
+                <option>$2M to $3M</option>
+                <option>$3M to $5M</option>
+                <option>$5M to $10M</option>
+                <option>$10M+</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="omk-when">Timing</label>
+              <select class="form-control" id="omk-when" name="timeline" required>
+                <option value="" selected disabled>Select</option>
+                <option>Ready now</option>
+                <option>1 to 3 months</option>
+                <option>3 to 6 months</option>
+                <option>6 to 12 months</option>
+                <option>Only for the right home</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="omk-fin">Purchase plan</label>
+              <select class="form-control" id="omk-fin" name="financing" required>
+                <option value="" selected disabled>Select</option>
+                <option>Cash</option>
+                <option>Pre-approved for a loan</option>
+                <option>Need a lender introduction</option>
+                <option>Selling a home to buy</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="omk-agent">Working with an agent?</label>
+              <select class="form-control" id="omk-agent" name="has_agent" required>
+                <option value="" selected disabled>Select</option>
+                <option>No</option>
+                <option>Yes, under a buyer agreement</option>
+                <option>Talking to a few</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label" for="omk-must">Must-haves <span class="opt">(optional)</span></label><textarea class="form-control" id="omk-must" name="message" placeholder="Bedrooms, acreage, pool, main-level primary, gated, schools, a street you love"></textarea></div>
+          <label class="omk-check"><input type="checkbox" name="sms_consent" value="Yes" checked> Text me private homes that match. Jason Kloess, Compass. Message and data rates may apply. Message frequency varies. Reply STOP to opt out. Consent is not a condition of purchase.</label>
+          <button type="submit" class="btn btn-gold btn-lg">Join the registry</button>
+          <p class="omk-consent">Your details go only to Jason’s client file at Compass and the Friday List. Never sold or shared. <a href="/privacy-policy/">Privacy policy</a>.</p>
+        </form>
+        <div class="form-success" role="status" aria-live="polite" style="display:none">
+          <div class="omk-tick">&#10003;</div>
+          <h3>You’re on the registry.</h3>
+          <p>Jason will text you within one business day to confirm your criteria. The first match may come before Friday.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="omk-sec alt" aria-labelledby="omk-where">
+  <div class="container">
+    <div class="omk-head">
+      <p class="omk-eyebrow on-light">Where they come from</p>
+      <h2 id="omk-where" data-jump="Where they come from">Three kinds of private homes</h2>
+      <p>None of them show up on the public portals. All of them reach buyers through agents who hear about them first.</p>
+    </div>
+    <div class="omk-grid three">
+      <div class="omk-tile"><span class="num">01</span><h3>Compass Private Exclusives</h3><p>Listed with a Compass agent and shared agent to agent before any public marketing. Some sell this way without ever going public.</p><a href="/answers/how-compass-private-exclusives-work/">How Private Exclusives work &rarr;</a></div>
+      <div class="omk-tile"><span class="num">02</span><h3>Coming Soon</h3><p>Homes announced before showings begin. Prepared buyers get a head start on photos, disclosures and a private preview.</p><a href="/newsletter/">See them in the Friday List &rarr;</a></div>
+      <div class="omk-tile"><span class="num">03</span><h3>Quiet owner sales</h3><p>On the best streets in Belle Meade, Green Hills and Brentwood, owners will sell to the right buyer without listing. Jason asks on your behalf.</p><a href="/answers/how-to-see-off-market-homes-in-nashville/">How buyers find them &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="omk-sec" aria-labelledby="omk-how">
+  <div class="container">
+    <div class="omk-head">
+      <p class="omk-eyebrow on-light">How the registry works</p>
+      <h2 id="omk-how" data-jump="How it works">From application to private showing</h2>
+    </div>
+    <ol class="omk-steps">
+      <li><div><strong>Apply</strong><p>Two minutes: areas, price, timing and how you plan to buy. Being specific is what makes matching work.</p></div></li>
+      <li><div><strong>A short call with Jason</strong><p>He confirms your criteria, the streets you would and wouldn’t consider, and what would make you move fast.</p></div></li>
+      <li><div><strong>Private matches by text</strong><p>When a private or coming-soon home fits, you get photos and details by text, usually before it appears anywhere else.</p></div></li>
+      <li><div><strong>A private showing</strong><p>Toured on your schedule, often before the home has public showings. A written buyer agreement is signed before touring, as current industry rules require.</p></div></li>
+      <li><div><strong>Negotiate without a crowd</strong><p>With fewer buyers in the room, the conversation is about terms and timing, not a bidding war.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="omk-band" id="quiet-sale" aria-labelledby="omk-quiet">
+  <div class="container">
+    <div>
+      <p class="omk-eyebrow">For owners</p>
+      <h2 id="omk-quiet" data-jump="Sell quietly">The Quiet Sale: sell before you go public</h2>
+      <p class="lead">Test your price with qualified buyers first, with no public photos and no days-on-market history. If the right offer comes, you sell privately. If not, you launch publicly with everything learned.</p>
+      <ul class="omk-list">
+        <li><span><strong>Registry buyers see it first</strong>Your home goes to buyers whose criteria and finances already fit, by private text.</span></li>
+        <li><span><strong>Then 9,000+ Middle Tennessee agents</strong>Shared as a Compass Private Exclusive, agent to agent, so their buyers can see it too.</span></li>
+        <li><span><strong>No public record of a price change</strong>Feedback and pricing stay private until you decide to go public.</span></li>
+        <li><span><strong>Go public whenever you choose</strong>With Compass Concierge to prepare the home, professional photos and video, and a full launch.</span></li>
+      </ul>
+      <p class="omk-fine">A private sale reaches fewer buyers than a public launch, which can mean less competition on price. Jason will walk through that trade-off for your home before you decide. Private Exclusives follow Compass policy and local MLS rules.</p>
+    </div>
+
+    <aside class="omk-card" aria-label="Quiet Sale request">
+      <div class="omk-card-head">
+        <p class="omk-tag">Confidential</p>
+        <h2>Request a Quiet Sale review</h2>
+        <p>Jason looks at your home, recent private and public sales nearby, and which registry buyers might fit, then calls you.</p>
+      </div>
+      <div class="form-wrapper">
+        <form name="quiet-sale" method="POST" action="/off-market/" netlify data-netlify="true" data-netlify-honeypot="bot-field" id="omk-quiet-form">
+          <input type="hidden" name="form-name" value="quiet-sale">
+          <input type="hidden" name="source" value="Off-market page – Quiet Sale">
+          <input type="hidden" name="lane" value="Seller">
+          <input type="hidden" name="goal" value="Quiet Sale (private, pre-market)">
+          <input type="hidden" name="utm_campaign" class="omk-utm">
+          <p hidden><label>Leave blank <input name="bot-field"></label></p>
+          <div class="form-group"><label class="form-label" for="qs-address">Property address</label><input class="form-control" id="qs-address" name="address" autocomplete="street-address" required></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="qs-first">First name</label><input class="form-control" id="qs-first" name="first_name" autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="qs-last">Last name</label><input class="form-control" id="qs-last" name="last_name" autocomplete="family-name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="qs-email">Email</label><input class="form-control" id="qs-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+            <div class="form-group"><label class="form-label" for="qs-phone">Mobile</label><input class="form-control" id="qs-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="qs-when">When would you like to sell?</label>
+            <select class="form-control" id="qs-when" name="timeline" required>
+              <option value="" selected disabled>Select</option>
+              <option>Within 3 months</option>
+              <option>3 to 6 months</option>
+              <option>6 to 12 months</option>
+              <option>Only for the right offer</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="qs-msg">Anything Jason should know <span class="opt">(optional)</span></label><textarea class="form-control" id="qs-msg" name="message" placeholder="Updates, timing, privacy needs, where you are moving"></textarea></div>
+          <label class="omk-check"><input type="checkbox" name="sms_consent" value="Yes"> Text me about this request. Jason Kloess, Compass. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.</label>
+          <button type="submit" class="btn btn-gold btn-lg">Request a private review</button>
+          <p class="omk-consent">Confidential. Your address is never published or shared without your permission. <a href="/privacy-policy/">Privacy policy</a>.</p>
+        </form>
+        <div class="form-success" role="status" aria-live="polite" style="display:none">
+          <div class="omk-tick">&#10003;</div>
+          <h3>Received, privately.</h3>
+          <p>Jason will call you within one business day. If it’s urgent, text him at <a href="sms:+16154570768">615-457-0768</a>.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="omk-sec alt" aria-labelledby="omk-faq-h">
+  <div class="container">
+    <div class="omk-head">
+      <p class="omk-eyebrow on-light">Questions</p>
+      <h2 id="omk-faq-h" data-jump="Questions">Off-market homes, answered</h2>
+    </div>
+    <div class="omk-faq" id="faq">
+      <details><summary>What is an off-market home in Nashville?</summary><p>A home that is for sale but not publicly advertised on Zillow, Realtor.com or the open MLS. In Nashville most are Compass Private Exclusives shared agent to agent, Coming Soon listings announced before showings begin, or owners who will sell quietly to the right buyer.</p></details>
+      <details><summary>Are off-market homes cheaper?</summary><p>Not usually. You are buying access and less competition, not a discount. The advantage is seeing a home before other buyers and negotiating without a bidding war.</p></details>
+      <details><summary>Does the Private Buyer Registry cost anything?</summary><p>No. It is free to join. If you buy a home Jason shows you, a written buyer agreement is signed before touring, and it spells out how Jason is paid.</p></details>
+      <details><summary>Why aren’t private homes listed with addresses on this page?</summary><p>Sellers choose a private sale so their home is not publicly advertised. Compass Private Exclusives can be shared one to one with buyers and agents but not marketed publicly, so details go only to registered buyers whose criteria match.</p></details>
+      <details><summary>Is selling off-market right for my home?</summary><p>It suits owners who value privacy, want to test a price, or need time before going public. The trade-off is a smaller pool of buyers, so Jason reviews your home, price and timing with you first, and you can go public at any time.</p></details>
+      <details><summary>Can I join the registry if I already have an agent?</summary><p>The registry is for buyers who are not already under a buyer agreement with another agent. If you have an agent, ask them to contact Jason directly about any home in the Friday List.</p></details>
+    </div>
+    <p class="omk-fine">Jason Kloess is a real estate agent affiliated with Compass, a licensed real estate broker. Availability of private homes changes weekly and is not guaranteed. Every neighborhood is open to every buyer.</p>
+  </div>
+</section>
+
+<section class="omk-close" aria-labelledby="omk-close-h">
+  <div class="container">
+    <h2 id="omk-close-h" data-jump="Join the registry">Hear about the right home first.</h2>
+    <p>Join the registry, or text Jason what you are looking for.</p>
+    <a class="btn btn-ivory" href="#registry">Join the registry</a>
+    <a class="btn btn-line" href="sms:+16154570768">Text 615-457-0768</a>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/partials.js?v=20261207om"></script>
+<script src="/assets/js/main.js?v=20261104a"></script>
+<script>
+(function(){
+  // Area chips -> one comma-separated "areas" field (main.js posts one value per field name)
+  var chips=document.getElementById('omk-area-chips'),areas=document.getElementById('omk-areas');
+  if(chips&&areas)chips.addEventListener('change',function(){areas.value=[].slice.call(chips.querySelectorAll('input:checked')).map(function(i){return i.value;}).join(', ');});
+  var c=new URLSearchParams(location.search).get('utm_campaign')||'';
+  document.querySelectorAll('.omk-utm').forEach(function(el){el.value=c;});
+  [['omk-registry','Private Buyer Registry'],['omk-quiet-form','Quiet Sale']].forEach(function(p){
+    var f=document.getElementById(p[0]);
+    if(f)f.addEventListener('submit',function(){try{if(window.fbq)fbq('track','Lead',{content_name:p[1]});}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
