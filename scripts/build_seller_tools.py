@@ -47,7 +47,9 @@ def weeklies():
     out = []
     for f in glob.glob(os.path.join(WEEKLY_DIR, '[0-9]*.json')):
         w = json.load(open(f))
-        w['totals'] = {k: sum(int(c.get(k) or 0) for c in w.get('counties', [])) for k, _ in WEEKLY_KEYS}
+        # A count Jason couldn't pull that week is null in the file: it shows as a dash, never as zero
+        w['totals'] = {k: (None if any(c.get(k) is None for c in w.get('counties', [])) else sum(int(c[k]) for c in w.get('counties', [])))
+                       for k, _ in WEEKLY_KEYS}
         out.append(w)
     return sorted(out, key=lambda w: w['week_ending'], reverse=True)
 
@@ -64,11 +66,11 @@ def weekly_section(W):
     w = W[0]
     t = w['totals']
     split = lambda k: ' · '.join(f'{E(c["county"])} {int(c.get(k) or 0)}' for c in w.get('counties', []))
-    tiles = ''.join(f'<div class="rg-fact"><b>{t[k]:,}</b><span>{E(lbl)}<br><small>{split(k)}</small></span></div>' for k, lbl in WEEKLY_KEYS)
+    tiles = ''.join(f'<div class="rg-fact"><b>{t[k]:,}</b><span>{E(lbl)}<br><small>{split(k)}</small></span></div>' for k, lbl in WEEKLY_KEYS if t[k] is not None)
     priv = w.get('private_homes')
     priv_line = (f'<p class="st-pulse-priv"><b>{int(priv)}</b> private and coming-soon {E(w.get("price_floor", "$1.5M+"))} homes '
                  f'crossed Jason’s desk this week. Registry buyers see them first: <a href="/off-market/">join the Private Buyer Registry</a>.</p>') if priv is not None else ''
-    rows = ''.join(f'<tr><th scope="row">{nice_date(x["week_ending"])}</th>' + ''.join(f'<td>{x["totals"][k]:,}</td>' for k, _ in WEEKLY_KEYS)
+    rows = ''.join(f'<tr><th scope="row">{nice_date(x["week_ending"])}</th>' + ''.join(f'<td>{"–" if x["totals"][k] is None else format(x["totals"][k], ",")}</td>' for k, _ in WEEKLY_KEYS)
                    + f'<td>{"" if x.get("private_homes") is None else int(x["private_homes"])}</td></tr>' for x in W[:8])
     head = ''.join(f'<th scope="col">{E(lbl)}</th>' for _, lbl in WEEKLY_KEYS)
     notable = ''.join(f'<li>{E(n)}</li>' for n in w.get('notable', []))

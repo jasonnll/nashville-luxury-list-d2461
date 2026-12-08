@@ -15,3 +15,10 @@ With two or more weeks it also shows a table of the last 8 weeks.
 
 Pull the counts from a saved RealTracs/Compass search the same way every week so the numbers stay comparable.
 Files that don't start with a digit (like `_template.json`) are ignored.
+
+## How it gets filled (automatic)
+The Friday "Weekly NLL Newsletter Draft" scheduled task does this at about 5:35 AM Central. Each Thursday night Jason emails
+himself (jason@nashvilleluxurylist.com) with the subject "NLL Weekly Pulse", the RealTracs $1.5M+ export for Davidson and
+Williamson attached (CSV or Excel), and a line in the body like "Private exclusives: Davidson 4, Williamson 3".
+The task counts the week (the 7 days ending Thursday), writes this folder's file for that Friday, commits it to main, and
+puts a one-line pulse in the newsletter intro. A count it can't get from the export is written as null and shows as a dash.
