@@ -33,7 +33,8 @@
   "Across nine Middle Tennessee counties, 2,540 homes closed in October, 12% fewer than a year earlier, and pending sales fell 21% to 1,805.",
   "15,379 homes were for sale, about six months of supply at the current pace, according to Greater Nashville Realtors.",
   "Williamson County had 1,665 active listings in October, up 18.6% from a year earlier; Davidson County had 4,621, up 11.1%.",
-  "The nine-county median sale price was $499,990, and the median condo price was $343,776."
+  "The nine-county median sale price was $499,990, and the median condo price was $343,776.",
+  "At $1.5M and up, 144 homes closed in Davidson and Williamson in October (Realtracs), with medians of $2.10M in Davidson and $1.95M in Williamson."
  ],
  "neighborhoods": [
   {
@@ -162,6 +163,10 @@
  ],
  "sources": [
   [
+   "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, October 2026 (compiled by Jason Kloess, Compass)",
+   "https://www.nashvilleluxurylist.com/luxury-index/#by-zip"
+  ],
+  [
    "Greater Nashville Realtors monthly home sales report (October 2026 snapshot)",
    "https://www.greaternashvillerealtors.org/monthly-home-sales-report"
   ],
@@ -180,18 +185,6 @@
   [
    "FRED: Realtor.com active listings, Davidson County, TN",
    "https://fred.stlouisfed.org/series/ACTLISCOU47037"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 5-9, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-5-2026/"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 19-23, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-19-2026/"
-  ],
-  [
-   "Williamson Source: property transfers, Oct 26-30, 2026",
-   "https://williamsonsource.com/williamson-county-property-transfers-october-26-2026/"
   ],
   [
    "Redfin: Belle Meade housing market",

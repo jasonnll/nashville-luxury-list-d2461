@@ -8,7 +8,8 @@
     "Across nine Middle Tennessee counties, 2,540 homes closed in October, 12% fewer than a year earlier, and pending sales fell 21% to 1,805.",
     "15,379 homes were for sale, about six months of supply at the current pace, according to Greater Nashville Realtors.",
     "Williamson County had 1,665 active listings in October, up 18.6% from a year earlier; Davidson County had 4,621, up 11.1%.",
-    "The nine-county median sale price was $499,990, and the median condo price was $343,776."
+    "The nine-county median sale price was $499,990, and the median condo price was $343,776.",
+    "At $1.5M and up, 144 homes closed in Davidson and Williamson in October (Realtracs), with medians of $2.10M in Davidson and $1.95M in Williamson."
   ],
   "key_stats": [
     {
@@ -71,8 +72,9 @@
   "luxury": {
     "title": "The luxury market",
     "paragraphs": [
-      "No October count of $1M+ closings or listings had been published when this edition was prepared, so this month leans on county listing data. Williamson County is a reasonable stand-in for the luxury tier: its median listing price was about $1.16M in September, so roughly half of its listings are priced above $1.1M. Williamson had 1,665 active listings in October, up 18.6% from a year earlier, and has held above 1,650 every month since July.",
-      "Across the nine-county region, pending sales fell 21% from a year earlier, a sharper drop than closings (down 12%). Contracts signed now become closings over the next month or two, so closings are likely to stay soft into the end of the year. With about six months of supply overall, buyers have more room to negotiate than they did a year ago, and sellers are competing with more listings."
+      "Realtracs MLS data shows 144 homes closed at $1.5M and up across Davidson and Williamson counties in October: 49 in Davidson and 95 in Williamson. That is down from 153 in September and well below the June peak of 246. Davidson's median sale was $2.10M after a median 21 days on market, at 97.0% of the final list price. Williamson's median was $1.95M after 20 days, at 98.5%.",
+      "Williamson's top end was deeper: 25 of its 95 October sales were $3M or more and 10 were $5M or more, against 8 and 2 in Davidson. Green Hills (37215) led Davidson with 17 closings. Franklin's 37064 led Williamson with 35, and College Grove (37046) had 10 sales at a $3.67M median. Davidson sellers closed at a median 94.9% of their original asking price, so many first prices were set too high; in Williamson the figure was 97.7%.",
+      "Listings kept building. Williamson had 1,665 active listings in October, up 18.6% from a year earlier, and has held above 1,650 every month since July. Across the nine-county region, pending sales fell 21% from a year earlier, a sharper drop than closings (down 12%). Contracts signed now become closings over the next month or two, so $1.5M+ closings are likely to stay soft into the end of the year."
     ]
   },
   "counties": {
@@ -217,22 +219,32 @@
     }
   },
   "top_sales": {
-    "title": "Notable October transfers in Williamson County",
+    "title": "Top October $1.5M+ closings, Davidson and Williamson",
     "items": [
       [
-        "Trident Ridge, Troubadour (College Grove)",
+        "Bennett Hollow Road, Thompson's Station",
+        "$13.25M",
+        "23 acres; 14 days on market"
+      ],
+      [
+        "Trident Ridge Road, Troubadour (College Grove)",
         "$11.50M",
-        "Deed recorded Oct 26-30; county records don't state property type"
+        "78 days on market"
       ],
       [
-        "Mountaintop Drive, The Grove (College Grove)",
-        "$6.85M",
-        "Deed recorded Oct 19-23; county records don't state property type"
+        "Sweeney Hollow Road, Leiper's Fork (Franklin)",
+        "$10.00M",
+        "41 acres"
       ],
       [
-        "Geralds Drive, Reserve at Raintree Forest (Brentwood)",
-        "$4.36M",
-        "Deed recorded Oct 5-9; county records don't state property type"
+        "Meadowlake Road, Meadow Lake (Brentwood)",
+        "$8.39M",
+        "42 days on market"
+      ],
+      [
+        "Stanford Drive, Stanford Heights (Green Hills)",
+        "$7.00M",
+        "6.4 acres; 62 days on market"
       ]
     ]
   },
@@ -243,12 +255,17 @@
       "Well-priced homes in the most sought-after locations still sell, so have your financing ready before you tour."
     ],
     "sellers": [
+      "Davidson's $1.5M+ sellers closed at a median 94.9% of their original asking price in October; launching at the right number saves a price cut later.",
       "Price to recent closed sales, not to what neighbors listed for in the spring.",
       "With more listings to choose from, condition and presentation decide which homes get the showings.",
       "If you can wait, a private pre-market launch lets you test the price before the home goes public."
     ]
   },
   "sources": [
+    [
+      "Realtracs MLS: $1.5M+ closed sales, Davidson and Williamson counties, October 2026 (compiled by Jason Kloess, Compass)",
+      "https://www.nashvilleluxurylist.com/luxury-index/#by-zip"
+    ],
     [
       "Greater Nashville Realtors monthly home sales report (October 2026 snapshot)",
       "https://www.greaternashvillerealtors.org/monthly-home-sales-report"
@@ -268,18 +285,6 @@
     [
       "FRED: Realtor.com active listings, Davidson County, TN",
       "https://fred.stlouisfed.org/series/ACTLISCOU47037"
-    ],
-    [
-      "Williamson Source: property transfers, Oct 5-9, 2026",
-      "https://williamsonsource.com/williamson-county-property-transfers-october-5-2026/"
-    ],
-    [
-      "Williamson Source: property transfers, Oct 19-23, 2026",
-      "https://williamsonsource.com/williamson-county-property-transfers-october-19-2026/"
-    ],
-    [
-      "Williamson Source: property transfers, Oct 26-30, 2026",
-      "https://williamsonsource.com/williamson-county-property-transfers-october-26-2026/"
     ],
     [
       "Redfin: Belle Meade housing market",
@@ -326,5 +331,5 @@
       "https://www.redfin.com/city/13801/TN/Nolensville/housing-market"
     ]
   ],
-  "footnote": "Figures come from the sources listed, as published at the time of this report; MLS and listing data are revised after publication. Regional figures in this edition come from Greater Nashville Realtors and cover nine counties. Listing prices are asking prices, not sale prices. Deed transfers are public-record filings and may include land or homes."
+  "footnote": "Figures come from the sources listed, as published at the time of this report; MLS and listing data are revised after publication. Regional figures in this edition come from Greater Nashville Realtors and cover nine counties. Listing prices are asking prices, not sale prices. Deed transfers are public-record filings and may include land or homes. The $1.5M+ closed-sale figures were added on December 7, 2026 from Realtracs MLS exports of closed sales in Davidson and Williamson counties; information deemed reliable but not guaranteed."
 }
