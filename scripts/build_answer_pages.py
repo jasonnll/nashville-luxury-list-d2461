@@ -33,6 +33,22 @@ STORIES = os.path.join(ROOT, '_data', 'sales', 'stories.json')
 MARKET = sorted(glob.glob(os.path.join(ROOT, '_data', 'market', '[0-9][0-9][0-9][0-9]-[0-9][0-9].json')))[-1]  # newest edition
 with open(MARKET, encoding='utf-8') as _f:
     MARKET_THROUGH = json.load(_f)['data_through']  # e.g. 'October 2026'
+
+
+def _all_price_edition():
+    """Newest edition whose neighborhood table covers all price ranges (Redfin). From December 2026 the report's
+    neighborhood table is $1.5M+ only (neighborhoods.price_floor), which would mislead as context for a past sale
+    under $1.5M, so past-sale pages keep using the newest all-price table."""
+    for f in sorted(glob.glob(os.path.join(ROOT, '_data', 'market', '[0-9][0-9][0-9][0-9]-[0-9][0-9].json')), reverse=True):
+        with open(f, encoding='utf-8') as fh:
+            m = json.load(fh)
+        if not m['neighborhoods'].get('price_floor'):
+            return m
+    return None
+
+
+CTX_MARKET = _all_price_edition()
+CTX_THROUGH = CTX_MARKET['data_through'] if CTX_MARKET else MARKET_THROUGH
 MIN_BUYER_PRICE = 700_000
 DEFAULT_PHOTO = '/assets/images/neighborhoods/belle-meade.jpg'
 # Hero photos for the /answers/ and /compare/ hub pages (each page gets its own, not the default)
@@ -96,7 +112,8 @@ def photo_for(s):
 
 
 def market_context(s, med):
-    """(label, row) of the market-report median that covers this home, if any."""
+    """(label, row) of the market-report median that covers this home, if any (all-price table only)."""
+    med = medians(CTX_MARKET) if CTX_MARKET else {}
     if s['zip'] == '37206':
         key = 'East Nashville (37206)'
     elif s['zip'] == '37215' or s.get('neighborhood') == 'Green Hills':
@@ -182,7 +199,7 @@ def home_page(key, sales, data, med, stories, slugs):
         ctx_body = L.prose([
             f"For context, the median sale price in {E(name)} was <strong>{row['price']}</strong> at {row['ppsf']} a square foot, "
             f"about {row['dom']} days on market and {row['s2l']} of list price, over the "
-            f"three months to {MARKET_THROUGH} (Redfin). This home's "
+            f"three months to {CTX_THROUGH} (Redfin). This home's "
             f"{R.mon(last['closed'])} sale price was {rel} that median. Sales from different months aren't directly comparable, so "
             "use this as a sense of scale, not an appraisal."])
         ctx_body += '\n    <p class="ap-note">Source: Redfin calculations of MLS and public-record data, as published in the <a href="/market-report/" style="color:var(--bronze-deep)">Nashville Luxury List market report</a>.</p>'
@@ -246,7 +263,7 @@ def special(kind, data, market, med):
                  f"{r['value'] / r['prior'] - 1:+.0%}"] for r in c['rows']]
         return L.table(['County', 'Measure', 'Period', 'Value', 'Year over year'], rows, label=c['title']) + f'\n    <p class="ap-note">{c["note"]}</p>'
     if kind in ('DOM_TABLE',):
-        rows = [[f'<b>{n}</b>', v['dom'], v['s2l'], v['price']] for n, v in sorted(med.items(), key=lambda kv: int(kv[1]['dom']))]
+        rows = [[f'<b>{n}</b>', v['dom'], v['s2l'], v['price']] for n, v in sorted(med.items(), key=lambda kv: float(kv[1]['dom']))]
         return L.table(['Area', 'Days on market', 'Sale-to-list', 'Median sale price'], rows, label='Days on market by area') + \
             f'\n    <p class="ap-note">{market["neighborhoods"]["note"]}</p>'
     if kind == 'MARKET_TABLE':
@@ -335,7 +352,8 @@ def topic_page(p, kind, data, market, med):
     card = ('Weighing these areas? Jason can walk you through recent sales and what your budget buys in each.' if kind == 'compare'
             else 'Have a question about your own home or search? Ask Jason directly.')
     return path, (L.head(p['title'] + ' | Nashville Luxury List', p['desc'], path, p['photo'], graph, pixel_name=hub)
-                  + L.hero([('Home', '/'), (hub, base), (L.strip(p['h1']), None)], p['eyebrow'], p['h1'], p['answer'], p['points'], p['photo'], card)
+                  + L.hero([('Home', '/'), (hub, base), (L.strip(p['h1']), None)], p['eyebrow'], p['h1'], p['answer'], p['points'], p['photo'], card,
+                           **({'updated': p['updated']} if p.get('updated') else {}))
                   + body + L.booking('')
                   + L.final_cta('Want this for your own move?', 'Start with a 30-minute call. Bring your timing, budget and the areas you are weighing.')
                   + L.COMPLIANCE + L.tail(kind))

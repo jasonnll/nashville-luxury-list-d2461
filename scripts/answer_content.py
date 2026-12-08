@@ -488,63 +488,65 @@ ANSWERS = [
     ),
     dict(
         slug='how-long-does-it-take-to-sell-a-luxury-home-in-nashville',
+        updated='Updated December 2026 &middot; By Jason Kloess, REALTOR&reg;, Compass',
         title='How Long Does It Take to Sell a Luxury Home in Nashville?',
         h1='How long does it take to sell a <em>luxury home</em> in Nashville?',
         eyebrow='Answers &middot; Selling',
         photo='/images/1805-shackleford/kitchen-island.jpg',
-        desc='Median days on market for Belle Meade, Brentwood, Green Hills, Franklin and East Nashville, plus $1M+ supply, so '
-             'you can plan a luxury sale.',
-        answer=('Plan on about two months on the market, then roughly 30 to 45 days to close. In the three months to October 2026, homes '
-                'took about <strong>61 days on average in Franklin</strong>, <strong>62 in Brentwood</strong>, <strong>77 in Green Hills</strong> '
-                'and <strong>82 in Belle Meade</strong> (Redfin). The $1 million-plus market regionally had about <strong>five months of supply</strong> '
-                'in September 2026, and 43% of active $1M+ listings had cut their price, so a well-priced home still sells in weeks while an '
-                'overpriced one can sit for months.'),
-        points=['East Nashville (37206) and Franklin were quickest: about 58 and 61 days', 'Forest Hills and Belle Meade were slowest: about 95 and 82 days, with few sales',
-                'About 2,289 $1M+ homes were for sale against ~460 closings a month', 'Price is the biggest lever on time'],
-        sections=[('By area', 'Days on market, luxury areas', 'DOM_TABLE'),
+        desc='Median days on market for $1.5M+ homes in Belle Meade, Green Hills, 12 South, Brentwood, Franklin and College Grove, '
+             'plus luxury supply, so you can plan a sale.',
+        answer=('Plan on about three to four weeks on the market if the price is right, then roughly 30 to 45 days to close. In the three '
+                'months to November 2026, $1.5M+ homes sold in a median <strong>21.5 days in Davidson County</strong> and <strong>25 in '
+                'Williamson</strong> (Realtracs MLS): <strong>7 in Belle Meade and West End</strong>, 18 in Green Hills and 27 in Brentwood and Franklin. '
+                'But supply is high: at the end of November there were about <strong>9 months of $1.5M+ supply in Davidson and 6 in Williamson</strong>, '
+                'and the median active listing had sat for 74 to 78 days, so a well-priced home sells in weeks while an overpriced one can sit for months.'),
+        points=['Belle Meade and West End (37205) were quickest: a median 7 days', 'College Grove, Brentwood and Franklin: 27 to 28 days',
+                'About 9 months of $1.5M+ supply in Davidson and 6 in Williamson (end of November)', 'Price is the biggest lever on time'],
+        sections=[('By area', 'Days on market, $1.5M+ sales', 'DOM_TABLE'),
                   ('Timing', 'What changes the clock', [
                       'The first two weeks matter most. That is when agents and buyers who have been waiting see the home, and when a price that is '
                       'too high gets noticed. A quiet start, such as a Private Exclusive or Coming Soon period, can test price before the public '
                       'days-on-market count begins.',
                       'After an accepted offer, a financed purchase usually takes 30 to 45 days to close; cash can close faster.'])],
         faq=[('How long do luxury homes take to sell in Brentwood?',
-              'About 62 days on average in the three months to October 2026, at a median 96.8% of list price (Redfin).'),
+              'A median 27 days for $1.5M+ sales in the three months to November 2026, at a median 97.2% of list price (Realtracs MLS).'),
              ('Is the Nashville luxury market slowing down?',
-              'Regionally, closings fell 10% year over year in September 2026 while inventory rose 3%, and the $1M+ tier had about five months '
-              'of supply, which leans toward buyers. Well-priced homes in the best locations are still selling quickly.')],
-        sources=[('Market report, October 2026', '/market-report/')],
+              'Yes, seasonally and then some: 133 homes closed at $1.5M+ in Davidson and Williamson in November, down from 144 in October and 246 in June, '
+              'and November contracts fell below November closings. Supply is high, which leans toward buyers, but well-priced homes in the best locations still sell quickly.')],
+        sources=[('Market report, December 2026', '/market-report/2026-12/')],
         related=[('/answers/is-nashville-a-buyers-market-for-luxury-homes/', 'Is it a buyer\'s market?'),
                  ('/answers/cost-to-sell-a-luxury-home-in-nashville/', 'What it costs to sell'), ('/home-valuation/', 'Get a pricing read')],
     ),
     dict(
         slug='is-nashville-a-buyers-market-for-luxury-homes',
-        title="Is Nashville a Buyer's Market for Luxury Homes? (Fall 2026)",
+        updated='Updated December 2026 &middot; By Jason Kloess, REALTOR&reg;, Compass',
+        title="Is Nashville a Buyer's Market for Luxury Homes? (December 2026)",
         h1="Is Nashville a <em>buyer's market</em> for luxury homes?",
         eyebrow='Answers &middot; Market',
         photo='/assets/images/neighborhoods/college-grove.jpg',
-        desc="Fall 2026 data on Nashville's $1M+ market: about five months of supply, 43% of listings with price cuts, and where "
-             "buyers have the most room to negotiate.",
-        answer=("At $1 million and up, it leans toward buyers. At the end of September 2026 about <strong>2,289</strong> homes priced at "
-                "$1 million or more were for sale across Middle Tennessee against roughly <strong>460 closings a month</strong>, about "
-                "<strong>five months of supply</strong>. <strong>43%</strong> of active $1M+ listings were below their original asking "
-                "price. That gives buyers room to negotiate on homes that have sat, while the best-priced homes in the best locations still "
-                "sell quickly and sometimes with competition."),
-        points=['About five months of $1M+ supply in September 2026', '43% of active $1M+ listings had cut their price',
-                'Regional closings down 10% year over year; inventory up 3%', "Williamson County's median listing price held near $1.16M"],
-        sections=[('The numbers', 'Fall 2026 at a glance', 'MARKET_TABLE'),
+        desc="December 2026 data on Nashville's $1.5M+ market: about 9 months of supply in Davidson and 6 in Williamson, a third of "
+             "listings with price cuts, and where buyers have the most room to negotiate.",
+        answer=("At $1.5 million and up, it leans toward buyers. At the end of November 2026, <strong>445</strong> homes were listed at $1.5M+ "
+                "in Davidson County and <strong>552</strong> in Williamson, against about 49 and 95 closings a month: roughly "
+                "<strong>9 months of supply in Davidson and 6 in Williamson</strong>. <strong>37%</strong> of active Davidson listings and "
+                "<strong>32%</strong> in Williamson had cut their price. That gives buyers room on homes that have sat, while the best-priced "
+                "homes in the best locations still sell in days."),
+        points=['About 9 months of $1.5M+ supply in Davidson and 6 in Williamson (end of November 2026)', 'About a third of active $1.5M+ listings had cut their price',
+                '133 $1.5M+ closings in November, down from 144 in October', '151 more $1.5M+ homes waiting as Compass Private Exclusives and Coming Soons'],
+        sections=[('The numbers', 'The $1.5M+ market at a glance', 'MARKET_TABLE'),
                   ('What it means', 'How to use it', [
                       '<strong>Buyers:</strong> look at days on market and price history before you offer. A home that has been listed for 60 days '
                       'or more, or has already cut its price, is where the negotiating room is. Seller credits and inspection repairs are back on '
                       'the table at this price point.',
                       '<strong>Sellers:</strong> the price at launch matters more than it did in 2021 or 2022. Homes that price to the last few '
-                      'comparable sales are still selling; homes that price on hope are joining the 43%.'])],
+                      'comparable sales are still selling; homes that price on hope are joining the third of listings that have cut.'])],
         faq=[("Are Nashville luxury home prices going down?",
-              "Not across the board. Some areas rose: Belle Meade's median was up 37% year over year and Green Hills' 14% in the latest quarters "
-              "we track. But nearly half of $1M+ listings cut their asking price in fall 2026, so list prices are adjusting."),
+              "Not across the board. Davidson's $1.5M+ median sale rose to $2.61M in November from $2.10M in October as more $3M+ homes closed. "
+              "But about a third of active $1.5M+ listings had cut their asking price by the end of November, so list prices are adjusting."),
              ("How much can I negotiate on a $2 million Nashville home?",
               "It depends on the home's days on market and price history. Ask your agent for the sale-to-list ratio of the last few comparable sales; "
-              "in the areas we track it ran from about 96.5% to 98.3% of list price.")],
-        sources=[('Market report, October 2026', '/market-report/')],
+              "for $1.5M+ sales from September to November 2026 it ran from about 96.5% to 99.4% of list price, depending on the area.")],
+        sources=[('Market report, December 2026', '/market-report/2026-12/')],
         related=[('/answers/how-long-does-it-take-to-sell-a-luxury-home-in-nashville/', 'How long homes take to sell'),
                  ('/answers/buyer-closing-costs-on-a-luxury-home-in-tennessee/', 'Buyer closing costs'), ('/newsletter/', 'The Friday List')],
     ),
