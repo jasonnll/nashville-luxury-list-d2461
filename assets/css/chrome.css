@@ -337,3 +337,20 @@ details.faqp-item>p{padding:0 1.25rem 1.1rem;margin:0}
 .nll-intent input:focus-visible+span{outline:2px solid var(--n-brass,#A6874E);outline-offset:2px}
 .nll-intent-alt{font-size:13px;margin-top:10px;opacity:.85}
 .nll-intent-alt a{text-decoration:underline}
+
+/* ── Mobile horizontal-overflow fix (IDX Broker tooltips) ──────────────────
+   IDX Broker's widgets append an empty, hidden Bootstrap tooltip to <body> and
+   position it thousands of pixels off-screen (translate3d(5456px, …)). Even
+   hidden, it widens the page: on phones /search/ zooms out to ~1,560px, side-
+   scrolls, and the fixed call bar stretches past the screen edge.
+   1) Take hidden or empty IDX tooltips out of layout entirely.
+   2) Keep any visible tooltip inside the viewport.
+   3) Safety net: never let stray widget markup create sideways scrolling.
+      overflow-x:clip (not hidden) so position:sticky on .nll-top/.nll-jump
+      keeps working; overflow:hidden fallback only for pre-2022 browsers. */
+.idx-tooltip[style*="visibility: hidden"],
+.idx-tooltip[style*="visibility:hidden"],
+.idx-tooltip:has(.idx-tooltip-inner:empty){display:none!important}
+.idx-tooltip{max-width:min(280px,calc(100vw - 24px))}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+@supports not (overflow:clip){body{overflow-x:hidden}}
