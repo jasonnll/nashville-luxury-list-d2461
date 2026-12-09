@@ -71,6 +71,16 @@
     document.body.classList.add('has-mobile-bar');
   }
 
+  /* ── Hide the fixed bottom call bar while a hero signup form is on screen ──
+     On phones the bar would otherwise cover the hero's email field or its "I'm mostly" chips. It slides back
+     in once the visitor scrolls past the form (chrome.css: body.hero-form-in-view). */
+  const heroForm = document.querySelector('.hero form, .page-hero form');
+  if (heroForm && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      document.body.classList.toggle('hero-form-in-view', es[0].isIntersecting);
+    }, { threshold: 0.01 }).observe(heroForm);
+  }
+
   /* ── OFF-MARKET POPUP (weekly list signup) ──
      Posts as the "off-market-access" form, so the lead Zap adds it to Mailchimp with the
      Off-Market Access tag; submission-created.mts also sends popup signups to Compass CRM. */
@@ -85,7 +95,14 @@
   let popupState = null;
   try { popupState = JSON.parse(localStorage.getItem(POPUP_KEY) || 'null'); } catch {}
   const popupDue = !popupState || (!popupState.joined && Date.now() > (popupState.until || 0));
-  if (!popupSkip && popupDue && !/[?&]utm_source=mailchimp/i.test(location.search)) {
+  // Visitors from a paid ad (Google or Meta click ID, or a cpc/paid UTM) never see the popup during that visit,
+  // so it doesn't compete with the showing, valuation or contact ask the ad sent them to.
+  let paidVisit = /[?&](gclid|gbraid|wbraid|fbclid)=|[?&]utm_medium=(cpc|ppc|paid)/i.test(location.search);
+  try {
+    if (paidVisit) sessionStorage.setItem('nll-paid-visit', '1');
+    else paidVisit = sessionStorage.getItem('nll-paid-visit') === '1';
+  } catch {}
+  if (!popupSkip && popupDue && !paidVisit && !/[?&]utm_source=mailchimp/i.test(location.search)) {
     const popup = document.createElement('div');
     popup.className = 'om-popup';
     popup.hidden = true;

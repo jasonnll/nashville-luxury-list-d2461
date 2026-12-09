@@ -209,7 +209,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = '''
 <div id="site-footer"></div>
 
-<script src="/assets/js/partials.js?v=20261207sk"></script>
+<script src="/assets/js/partials.js?v=20261209"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 </body>
 </html>

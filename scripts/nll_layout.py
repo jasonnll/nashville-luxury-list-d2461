@@ -116,7 +116,7 @@ def tail(slug_event):
   <a class="btn btn-outline-gold ap-outline-light" href="tel:+16154570768" style="flex:0 0 auto" aria-label="Call Jason">Call</a>
 </nav>
 
-<script src="/assets/js/partials.js?v=20261207sk"></script>
+<script src="/assets/js/partials.js?v=20261209"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 <script>
 (function(){{

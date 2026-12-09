@@ -27,7 +27,25 @@
 <script>(function(w,d){if(w.__nll3pInit)return;w.__nll3pInit=1;function add(l){(l||[]).forEach(function(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s);});}var g=0,m=0;function google(){if(g)return;g=1;add(w.__nll3p);}function meta(){if(m)return;m=1;add(w.__nll3pLate);}function first(){google();setTimeout(meta,3000);}['pointerdown','keydown','touchstart','scroll'].forEach(function(t){w.addEventListener(t,first,{once:true,passive:true});});if(/[?&](gclid|gbraid|wbraid)=/.test(location.search))google();w.addEventListener('load',function(){setTimeout(google,2500);setTimeout(meta,10000);});})(window,document);</script>
 <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/playfair-display-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/lato-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/lato-latin-700-normal.woff2) format("woff2")}</style>
+<style>@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/playfair-display-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/lato-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/lato-latin-700-normal.woff2) format("woff2")}
+/* Friday List signup + site links above the footer (markup baked by scripts/bake_site_chrome.py) */
+.nll-ll{background:var(--green); color:var(--on-dark); padding:56px 0 40px; margin-top:64px}
+.nll-ll-news{display:grid; grid-template-columns:1.2fr 1fr; gap:32px; align-items:center; padding-bottom:40px; border-bottom:1px solid rgba(210,185,136,.35)}
+.nll-ll-kicker{font-size:14px; color:var(--brass-light); font-weight:500}
+.nll-ll h2{color:#fff; font-size:28px; margin:6px 0 8px}
+.nll-ll p{margin:0; color:var(--on-dark)}
+.nll-ll-form{display:flex; gap:10px; flex-wrap:wrap}
+.nll-ll-form input[type=email]{flex:1 1 220px; min-height:48px; padding:12px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; border-radius:0}
+.nll-ll-form .btn{min-height:48px}
+.nll-ll-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.nll-ll-cols{display:grid; grid-template-columns:repeat(4,1fr); gap:28px; padding-top:32px}
+.nll-ll-col h3{font-family:var(--sans); font-size:15px; font-weight:700; color:var(--brass-light); margin:0 0 10px}
+.nll-ll-col ul{list-style:none; margin:0; padding:0}
+.nll-ll-col li{margin:0}
+.nll-ll-col a{display:inline-block; padding:6px 0; color:var(--on-dark); text-decoration:none; font-size:15px; min-height:32px}
+.nll-ll-col a:hover{color:#fff; text-decoration:underline}
+@media (max-width:820px){.nll-ll-news{grid-template-columns:1fr}.nll-ll-cols{grid-template-columns:1fr 1fr}}
+</style>
 
 <script type="application/ld+json">
 {
@@ -83,7 +101,13 @@
       "https://www.instagram.com/nashvilleluxurylist/",
       "https://www.facebook.com/nashvilleluxurylist",
       "https://www.linkedin.com/in/jasonkloess/"
-    ]
+    ],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 36.1533,
+      "longitude": -86.7925
+    },
+    "hasMap": "https://www.google.com/maps?cid=2793428563790459930"
   },
   "@id": "https://www.nashvilleluxurylist.com/702-skyview-dr#listing",
   "potentialAction": {
@@ -217,6 +241,9 @@ section.block h2{font-size:32px; margin:6px 0 18px}
 .video-box{aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:var(--navy)}
 .video-box iframe,.video-box video{width:100%; height:100%; border:0; display:block}
 .map{aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--cream)}
+.map{position:relative}
+.map::before{content:"Loading map…"; position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:15px; background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(87,83,75,.08) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(87,83,75,.08) 39px 40px),var(--cream)}
+.map iframe{position:relative; z-index:1}
 .map iframe{width:100%; height:100%; border:0}
 .near{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px}
 .near div{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
@@ -491,6 +518,32 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
   </aside>
 </div>
 
+<section id="nll-listing-links" class="nll-ll" aria-label="More from Nashville Luxury List">
+  <div class="wrap">
+    <div class="nll-ll-news">
+      <div>
+        <div class="nll-ll-kicker">Every Friday, free</div>
+        <h2>The Nashville luxury homes worth knowing about</h2>
+        <p>The best new $1.5M+ homes each week, plus the ones that aren’t public yet. Read by 600+ buyers.</p>
+      </div>
+      <form name="vip-newsletter" method="POST" action="/thank-you/" class="nll-ll-form"><input type="hidden" name="first_touch"><input type="hidden" name="landing_page"><input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
+        <input type="hidden" name="form-name" value="vip-newsletter">
+        <input type="hidden" name="source" value="Listing – /702-skyview-dr">
+        <p hidden><input name="bot-field" aria-hidden="true" tabindex="-1"></p>
+        <label class="nll-ll-sr" for="ll-email">Email address</label>
+        <input id="ll-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn-brass" type="submit">Send me Friday’s list</button>
+      </form>
+    </div>
+    <nav class="nll-ll-cols" aria-label="Site">
+      <div class="nll-ll-col"><h3>Buying</h3><ul><li><a href="/newsletter/">The weekly List</a></li><li><a href="/search/">Homes for sale</a></li><li><a href="/buyer-guide/">Buyer’s guide</a></li><li><a href="/buyers/buying-process/">The buying process</a></li><li><a href="/strategy/">Private search call</a></li><li><a href="/mortgage-calculator/">Cost calculator</a></li><li><a href="/relocation/">Moving to Nashville</a></li><li><a href="/relocation/guide/">Relocation tools & guides</a></li><li><a href="/coming-in-2027/">What’s coming in 2027</a></li></ul></div>
+      <div class="nll-ll-col"><h3>Selling</h3><ul><li><a href="/off-market/#quiet-sale">Sell quietly</a></li><li><a href="/sellers/home-value-estimate/">Value estimate</a></li><li><a href="/sellers/net-proceeds/">Net proceeds</a></li><li><a href="/home-valuation/">Pricing read</a></li><li><a href="/seller-guide/">Seller’s guide</a></li><li><a href="/sellers/compass-concierge/">Compass Concierge</a></li><li><a href="/review/">Private pricing review</a></li><li><a href="/past-sales/">Past sales</a></li></ul></div>
+      <div class="nll-ll-col"><h3>Luxury realtor by area</h3><ul><li><a href="/nashville-luxury-realtor/">Nashville</a></li><li><a href="/brentwood-tn-luxury-realtor/">Brentwood</a></li><li><a href="/franklin-tn-luxury-realtor/">Franklin</a></li><li><a href="/green-hills-luxury-realtor/">Green Hills</a></li><li><a href="/east-nashville-luxury-realtor/">East Nashville</a></li><li><a href="/12-south-luxury-realtor/">12 South</a></li><li><a href="/thompsons-station-tn-luxury-realtor/">Thompson’s Station</a></li></ul></div>
+      <div class="nll-ll-col"><h3>About</h3><ul><li><a href="/about/">Jason Kloess</a></li><li><a href="/about/why-nashville-luxury-list/">Why Nashville Luxury List</a></li><li><a href="/testimonials/">Reviews</a></li><li><a href="/market-report/">Market report</a></li><li><a href="/answers/">Questions answered</a></li><li><a href="/compare/">Compare areas</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/music/">Entertainment &amp; Music Division</a></li><li><a href="/athletes/">Athletes &amp; Sports Division</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+    </nav>
+  </div>
+</section><!-- /nll-listing-links -->
+
 <footer>
   <div class="wrap">
     <span class="compass-mark">Compass</span>
@@ -513,7 +566,7 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
 <dialog id="dlg-showing" aria-labelledby="showTitle">
   <div class="dlg">
     <button class="x" data-close aria-label="Close">&times;</button>
-    <form name="702-skyview-showing" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-kind="showing">
+    <form name="702-skyview-showing" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-kind="showing"><input type="hidden" name="first_touch"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
       <input type="hidden" name="form-name" value="702-skyview-showing">
       <p class="hp"><label>Leave blank <input name="bot-field"></label></p>
       <input type="hidden" name="listing" value="702 Skyview Dr">
@@ -549,7 +602,7 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
 <dialog id="dlg-contact" aria-labelledby="contactTitle">
   <div class="dlg">
     <button class="x" data-close aria-label="Close">&times;</button>
-    <form name="702-skyview-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-kind="contact">
+    <form name="702-skyview-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-kind="contact"><input type="hidden" name="first_touch"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
       <input type="hidden" name="form-name" value="702-skyview-contact">
       <p class="hp"><label>Leave blank <input name="bot-field"></label></p>
       <input type="hidden" name="listing" value="702 Skyview Dr">
