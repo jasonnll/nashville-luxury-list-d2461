@@ -8,12 +8,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
-<!--
-  702 Skyview Dr listing page for Nashville Luxury List.
-  - The Google tag (GA4 + Google Ads AW-18543435200) is loaded once, deferred, in the <head> below. Do NOT paste another copy.
-  - Forms are Netlify Forms. Turn on email notifications in Netlify: Forms > Form notifications.
-  - Everything you need to edit is in the CONFIG block near the bottom of this file.
--->
 <title>702 Skyview Dr, Nashville TN | Gated East Nashville Compound | Nashville Luxury List</title>
 <meta name="description" content="702 Skyview Dr, Nashville TN 37206. Gated East Nashville compound: 5 beds, 5 full + 2 half baths, 4,467 sq ft, separate 2BR/2BA apartment, 2.5-car garage. Request a private showing with Jason Kloess, Compass.">
 <link rel="canonical" href="https://www.nashvilleluxurylist.com/702-skyview-dr">
@@ -66,9 +60,12 @@
       "value": 4467,
       "unitCode": "FTK"
     },
-    "yearBuilt": 2015
+    "yearBuilt": 2015,
+    "numberOfFullBathrooms": 5,
+    "numberOfPartialBathrooms": 2
   },
   "provider": {
+    "@id": "https://www.nashvilleluxurylist.com/#jason-kloess",
     "@type": "RealEstateAgent",
     "name": "Jason Kloess",
     "telephone": "+1-615-457-0768",
@@ -87,7 +84,52 @@
       "https://www.facebook.com/nashvilleluxurylist",
       "https://www.linkedin.com/in/jasonkloess/"
     ]
+  },
+  "@id": "https://www.nashvilleluxurylist.com/702-skyview-dr#listing",
+  "potentialAction": {
+    "@type": "ScheduleAction",
+    "name": "Request a private showing",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.nashvilleluxurylist.com/702-skyview-dr#showing",
+      "actionPlatform": [
+        "https://schema.org/DesktopWebPlatform",
+        "https://schema.org/MobileWebPlatform"
+      ]
+    }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.nashvilleluxurylist.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Neighborhoods",
+      "item": "https://www.nashvilleluxurylist.com/neighborhoods/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "East Nashville",
+      "item": "https://www.nashvilleluxurylist.com/neighborhoods/east-nashville/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "702 Skyview Dr",
+      "item": "https://www.nashvilleluxurylist.com/702-skyview-dr"
+    }
+  ]
 }
 </script>
 
@@ -289,6 +331,16 @@ dialog::backdrop{background:rgba(30,43,64,.6)}
 .btn,.chip,.g-all{border-radius:0}
 button,input,select,textarea{font-family:inherit}
 html{font-synthesis:none;font-variant-numeric:lining-nums}
+
+/* Breadcrumb and explore links (SEO: internal links back into the site) */
+.crumbs{font-size:14px; color:var(--muted); margin:0 0 14px}
+.crumbs a{color:var(--muted); text-decoration:none}
+.crumbs a:hover{color:var(--ink); text-decoration:underline}
+.explore{border-top:1px solid var(--line); margin-top:48px; padding-top:32px}
+.explore h2{font-size:26px; margin-bottom:16px}
+.explore ul{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 28px}
+.explore li a{display:block; padding:10px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink)}
+.explore li a span{display:block; font-size:14px; color:var(--muted)}
 </style>
 </head>
 <body>
@@ -322,6 +374,7 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
 
 <div class="wrap layout">
   <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/neighborhoods/">Neighborhoods</a> &rsaquo; <a href="/neighborhoods/east-nashville/">East Nashville</a> &rsaquo; <span aria-current="page">702 Skyview Dr</span></nav>
     <div class="headline">
       <div class="chips"><span class="chip">For Sale</span><span class="chip alt">Gated Compound</span><span class="chip alt">Separate Apartment</span></div>
       <div class="price" id="price">$2,250,000</div>
@@ -330,7 +383,7 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
       <p class="courtesy">Listed by Jason Kloess, Compass Tennessee, LLC · <a href="tel:+16155225100">615-522-5100</a></p>
       <div class="stats">
         <div class="stat"><b>5</b><span>Beds</span></div>
-        <div class="stat"><b>5 | 2</b><span>Full | Half Baths</span></div>
+        <div class="stat"><b>7</b><span>Baths (5 full, 2 half)</span></div>
         <div class="stat"><b>4,467</b><span>Sq Ft</span></div>
         <div class="stat"><b>2.5</b><span>Car Garage</span></div>
         <div class="stat"><b>2015</b><span>Built</span></div>
@@ -407,6 +460,17 @@ html{font-synthesis:none;font-variant-numeric:lining-nums}
         <button class="btn btn-outline" data-open="contact">Contact Agent</button>
       </div>
     </div>
+    <section class="block explore" aria-labelledby="explore-h">
+      <h2 id="explore-h">Keep exploring</h2>
+      <ul>
+        <li><a href="/neighborhoods/east-nashville/">East Nashville neighborhood guide<span>Streets, schools and recent prices</span></a></li>
+        <li><a href="/east-nashville-luxury-realtor/">East Nashville luxury realtor<span>Jason's record in the area</span></a></li>
+        <li><a href="/1805-shackleford-rd">1805 Shackleford Rd, Green Hills<span>Jason's other listing</span></a></li>
+        <li><a href="/off-market/">Off-market and Coming Soon homes<span>Homes before they reach the portals</span></a></li>
+        <li><a href="/newsletter/">Get the Friday List<span>New $1.5M+ homes every week, 600+ readers</span></a></li>
+        <li><a href="/past-sales/">Past sales<span>Every closed sale, address by address</span></a></li>
+      </ul>
+    </section>
   </main>
 
   <aside>
@@ -681,6 +745,8 @@ track = function (kind) { if (kind === 'photos') { if (photosTracked) return; ph
 $$('[data-track]').forEach(a => a.addEventListener('click', () => track(a.dataset.track)));
 
 /* Dialogs */
+// A link ending in #showing or #contact (used by the listing's schema.org ScheduleAction) opens that form.
+if (/^#(showing|contact)$/.test(location.hash)) { const d0 = $('#dlg-' + location.hash.slice(1)); if (d0) d0.showModal(); }
 $$('[data-open]').forEach(b => b.addEventListener('click', () => {
   const d = $('#dlg-' + b.dataset.open);
   const f = $('form', d);

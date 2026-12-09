@@ -24,6 +24,7 @@ DESC_MAX = 160
 # Hand-written titles for the pages whose generated titles ran long. Keyed by URL path.
 TITLE_OVERRIDES = {
     '/about/': 'About Jason Kloess | Nashville Luxury Realtor®',
+    '/blog/a-60-acre-estate-a-belmont-four-square-and-3-more-worth-knowing-about/': 'A 60-Acre Estate, a Belmont Foursquare and 3 More Homes',
     '/about/why-nashville-luxury-list/': 'Why Nashville Luxury List: Off-Market Luxury Homes',
     '/athletes/': 'Real Estate for Pro Athletes in Nashville | Jason Kloess',
     '/music/': 'Real Estate for Musicians in Nashville | Jason Kloess',

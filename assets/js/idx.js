@@ -277,7 +277,15 @@
     const area = areaBy(el.dataset.area);
     const all = el.querySelector('.idx-all');
     if (all) all.href = resultsHref(criteria({ area: area.slug }));
-    tierFeed(el, area);
+    // The listings sit below the guide, so IDX Broker's scripts, cookie and photos load only when the
+    // visitor scrolls near them. This keeps the vendor's main-thread work off the first paint.
+    const load = () => tierFeed(el, area);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(el);
+    } else load();
   }
 
   /* ── /search/ page ── */
