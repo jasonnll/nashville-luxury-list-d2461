@@ -39,7 +39,7 @@ EMAIL = 'jason@nashvilleluxurylist.com'
 
 # ── Site chrome (2026 redesign) ───────────────────────────────────────────────
 # Styles live in /assets/css/chrome.css, which bake() links on every page.
-CHROME_CSS = '/assets/css/chrome.css?v=20261209of'
+CHROME_CSS = '/assets/css/chrome.css?v=20261209cb'
 SANS_FONT = '/assets/fonts/lato-latin-400-normal.woff2'
 
 # Desktop header: each top link opens a dropdown on hover (and on keyboard focus); clicking the top link goes to
@@ -159,7 +159,7 @@ def header(pg):
     return f'''<header id="nll-top" class="nll-top">
   <a class="nll-skip" href="#main">Skip to content</a>
   <div class="nll-wrap">
-    <a class="nll-mark" href="/" aria-label="Nashville Luxury List home">{MARK}</a>
+    <a class="nll-mark" href="/">{MARK}</a>
     <nav class="nll-nav" aria-label="Main">{links}
       <a class="nll-btn nll-btn-solid" href="/newsletter/">Join the List</a>
       <details class="nll-menu">
@@ -860,7 +860,48 @@ def jump_nav(html, pg):
            f'{links}</div></nav><!-- /nll-jump -->')
     return html[:start] + head + nav + body + html[end:]
 
-# Every Netlify form carries hidden first_touch and landing_page fields (filled in by /assets/js/signals.js), so
+# ── Listing pages ─────────────────────────────────────────────────────────────
+# Jason's own listing pages (/702-skyview-dr, /1805-shackleford-rd) keep their own conversion-focused top bar,
+# but get the Friday List signup and the site's footer link groups above their compliance footer, so buyers
+# (and crawlers) can move on to the rest of the site. Styled by the .nll-ll rules in each listing page's <style>.
+LISTING_FILES = {'702-skyview-dr.html', '1805-shackleford-rd.html'}
+LISTING_LINKS_RX = re.compile(r'<section id="nll-listing-links"[^>]*>(?:</section>|.*?</section><!-- /nll-listing-links -->)', re.S)
+
+
+def listing_links(path):
+    cols = ''.join(
+        f'\n      <div class="nll-ll-col"><h3>{label}</h3><ul>' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in items) + '</ul></div>'
+        for label, items in FOOTER_COLS)
+    return f'''<section id="nll-listing-links" class="nll-ll" aria-label="More from Nashville Luxury List">
+  <div class="wrap">
+    <div class="nll-ll-news">
+      <div>
+        <div class="nll-ll-kicker">Every Friday, free</div>
+        <h2>The Nashville luxury homes worth knowing about</h2>
+        <p>The best new $1.5M+ homes each week, plus the ones that aren’t public yet. Read by 600+ buyers.</p>
+      </div>
+      <form name="vip-newsletter" method="POST" action="/thank-you/" class="nll-ll-form">
+        <input type="hidden" name="form-name" value="vip-newsletter">
+        <input type="hidden" name="source" value="Listing – {path}">
+        <p hidden><input name="bot-field" aria-hidden="true" tabindex="-1"></p>
+        <label class="nll-ll-sr" for="ll-email">Email address</label>
+        <input id="ll-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn-brass" type="submit">Send me Friday’s list</button>
+      </form>
+    </div>
+    <nav class="nll-ll-cols" aria-label="Site">{cols}
+    </nav>
+  </div>
+</section><!-- /nll-listing-links -->'''
+
+
+def bake_listing(html, rel):
+    if rel.replace(os.sep, '/') not in LISTING_FILES:
+        return html
+    return LISTING_LINKS_RX.sub(lambda _m: listing_links(url_path(rel)), html, count=1)
+
+
+# Every Netlify form carries hidden first_touch, landing_page and Google Ads click ID (gclid, gbraid, wbraid) fields (filled in by /assets/js/signals.js), so
 # Netlify registers them on every form and each lead's source reaches the Master Lead Log. Added at build time.
 _FORM_OPEN_RX = re.compile(r'(<form\b[^>]*>)(.*?)(</form>)', re.S | re.I)
 
@@ -870,7 +911,7 @@ def add_attribution_fields(html):
         head, body, tail = m.groups()
         if 'name="form-name"' not in body and not re.search(r'\b(netlify|data-netlify)\b', head):
             return m.group(0)
-        extra = ''.join(f'<input type="hidden" name="{n}">' for n in ('first_touch', 'landing_page') if f'name="{n}"' not in body)
+        extra = ''.join(f'<input type="hidden" name="{n}">' for n in ('first_touch', 'landing_page', 'gclid', 'gbraid', 'wbraid') if f'name="{n}"' not in body)
         return head + extra + body + tail if extra else m.group(0)
     return _FORM_OPEN_RX.sub(fix, html)
 
@@ -914,6 +955,7 @@ def main():
             out = sync_same_as(out)
             out = add_sticky_text(out)
             out = link_google_reviews(out)  # also on standalone pages without the shared chrome (e.g. /jasonkloess/)
+            out = bake_listing(out, os.path.relpath(full, ROOT))
             out = add_attribution_fields(out)
             if any(m in out for m in CHROME_MARKERS):
                 total += 1

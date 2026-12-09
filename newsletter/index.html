@@ -578,7 +578,7 @@ window.NLL_CONFIG = {
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', C.ga4Id); gtag('config', 'AW-18543435200');
   }
-  if (window.gtag) { var ac = document.createElement('script'); ac.src = '/assets/js/ads-conversions.js?v=2'; ac.defer = true; document.head.appendChild(ac); }
+  if (window.gtag) { var ac = document.createElement('script'); ac.src = '/assets/js/ads-conversions.js?v=3'; ac.defer = true; document.head.appendChild(ac); }
   function trackLead(where) {
     try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Friday List', content_category: 'newsletter' }); } catch (e) {}
     try { if (window.gtag) gtag('event', 'generate_lead', { form_location: where, lead_type: 'newsletter' }); } catch (e) {}
@@ -735,7 +735,7 @@ window.NLL_CONFIG = {
     <input name="lane"><input name="source"><input name="utm_campaign"><input name="bot-field">
   </form>
 </div>
-<script src="/assets/js/partials.js?v=20261207sk"></script>
+<script src="/assets/js/partials.js?v=20261209"></script>
 <script src="/assets/js/main.js?v=20261104r"></script>
 </body>
 </html>

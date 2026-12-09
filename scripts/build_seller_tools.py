@@ -227,7 +227,7 @@ def page(path, title, desc, body, ld, view, img):
 </main>
 
 <div id="site-footer"></div>
-<script src="/assets/js/partials.js?v=20261207sk"></script>
+<script src="/assets/js/partials.js?v=20261209"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
 <script src="/assets/js/seller-tools.js?v={VER}" defer></script>
 </body>

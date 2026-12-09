@@ -1,7 +1,8 @@
 /* Nashville Luxury List: lead follow-up helpers (loaded on every page by partials.js).
 
    1. First touch: remembers where a visitor first came from (UTM, referrer or direct) and the page they landed on,
-      and adds both to every form they send, so each lead in the Master Lead Log carries its source.
+      and adds both to every form they send, so each lead in the Master Lead Log carries its source. Google Ads
+      click IDs (gclid, gbraid, wbraid) from the latest ad click ride along too, for offline conversion imports.
    2. Identity: after someone sends any form with their email (or arrives from a Friday List email, which carries
       Mailchimp's mc_eid), the browser remembers them. Nothing is stored for anyone else.
    3. Behavior signals, for known subscribers only: using the home value or net proceeds tool, viewing the same
@@ -30,9 +31,22 @@
   }
   if (q.get('mc_eid')) set('nll_mc', q.get('mc_eid').slice(0, 40));
 
+  // Google Ads click IDs: kept for 90 days (Google's conversion window) and sent with every form, so a lead in
+  // Compass can later be reported back to Google Ads as an appointment, contract or closing (offline conversions).
+  var CLICK_KEYS = ['gclid', 'gbraid', 'wbraid'];
+  var clk = get('nll_click', null);
+  if (clk && Date.now() - (clk.at || 0) > 90 * 864e5) clk = null;
+  CLICK_KEYS.forEach(function (k) {
+    var v = q.get(k);
+    if (v) { clk = { at: Date.now() }; clk[k] = v.slice(0, 200); }
+  });
+  if (clk) set('nll_click', clk);
+
   function stamp(form) {
     if (!form || form.nodeName !== 'FORM' || !form.querySelector('input[name="form-name"]')) return;
-    [['first_touch', ft.s + ' (' + ft.t + ')'], ['landing_page', ft.l]].forEach(function (p) {
+    var fields = [['first_touch', ft.s + ' (' + ft.t + ')'], ['landing_page', ft.l]];
+    if (clk) CLICK_KEYS.forEach(function (k) { if (clk[k]) fields.push([k, clk[k]]); });
+    fields.forEach(function (p) {
       var el = form.querySelector('input[name="' + p[0] + '"]');
       if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = p[0]; form.appendChild(el); }
       if (!el.value) el.value = p[1];
