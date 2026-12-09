@@ -230,3 +230,9 @@ a.idx-card:hover, a.idx-card:focus-visible { box-shadow: var(--shadow-lg); borde
 .idx-loading { margin: 0; padding: 3rem 1rem; text-align: center; color: var(--text-mid); font-size: 0.95rem; letter-spacing: 0.02em; }
 .idx-map-sec .idx-embed { min-height: 520px; }
 @media (max-width:600px){.idx-nb .idx-embed,.idx-results .idx-embed{padding:.5rem;overflow:hidden;max-width:100%}}
+
+/* IDX Broker carousel photos: keep each card's photo at a fixed 4:3 frame and crop instead of stretching,
+   so the browser doesn't distort images (Lighthouse "incorrect aspect ratio"). */
+.idx-embed .IDX-carouselThumb img, .idx-embed .idx-listing-card__image, .idx-embed img.IDX-image {
+  aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto;
+}

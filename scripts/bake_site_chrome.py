@@ -591,6 +591,19 @@ def ensure_referenced_nodes(src):
 SAME_AS = [u for _, u in PROFILES]
 
 
+# Compass Nashville, 1610 West End Ave, Suite 115 (the office address used across the site).
+AGENT_LOCAL = {
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 36.1533, 'longitude': -86.7925},
+    'hasMap': GOOGLE_PROFILE,
+}
+SEARCH_ACTION = {
+    '@type': 'SearchAction',
+    'target': {'@type': 'EntryPoint', 'urlTemplate': SITE + 'search/?area={area}'},
+    'query-input': 'required name=area',
+    'description': 'Search $1M+ homes for sale by area slug, such as belle-meade, green-hills, brentwood or franklin.',
+}
+
+
 def _sync_node(node):
     """Sets sameAs on Jason's nodes (the RealEstateAgent and Person ids, or any node named Jason Kloess)."""
     changed = False
@@ -606,7 +619,18 @@ def _sync_node(node):
         elif is_jason and 'sameAs' not in node and len(node) > 2:
             node['sameAs'] = list(SAME_AS)
             changed = True
-        for k, v in node.items():
+        # Office location and map for the business node (local search and AI answers), wherever it's spelled out.
+        if node.get('@id') in (AGENT_ID, AGENT_ID.replace('.com/#', '.com#')) and node.get('@type') == 'RealEstateAgent' and len(node) > 2:
+            for k, v in AGENT_LOCAL.items():
+                if k not in node:
+                    node[k] = v
+                    changed = True
+        # How to search the site's homes, for agents acting for a buyer.
+        if node.get('@type') == 'WebSite' and re.fullmatch(re.escape(SITE.rstrip('/')) + r'/?#website', str(node.get('@id', ''))) \
+                and 'potentialAction' not in node:
+            node['potentialAction'] = SEARCH_ACTION
+            changed = True
+        for k, v in list(node.items()):
             if k != 'sameAs':
                 changed |= _sync_node(v)
     return changed

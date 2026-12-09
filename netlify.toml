@@ -33,6 +33,13 @@
   status = 301
   force  = true
 
+# /index.html is the same page as /: one URL for search engines.
+[[redirects]]
+  from   = "/index.html"
+  to     = "/"
+  status = 301
+  force  = true
+
 [[redirects]]
   from = "/music"
   to   = "/music/"

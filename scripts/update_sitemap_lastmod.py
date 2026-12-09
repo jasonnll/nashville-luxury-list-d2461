@@ -13,7 +13,10 @@ First it syncs the page list:
 Then, for each URL in the sitemap, the date becomes the later of:
   * the date already in the sitemap,
   * the date of the last git commit that touched the page's file, and
-  * today, if the build changed the page (a new newsletter post, a refreshed Compass record, a menu edit).
+  * today, if the page's own content changed (a new newsletter post, a refreshed Compass record).
+
+"Changed" means the text inside <main> differs from the page now live on the site, so rebaked headers,
+footers, meta tags and JSON-LD don't count. If the live site can't be reached, it falls back to git.
 
 Runs last in the Netlify build, after every step that writes pages. If git history isn't available (or the
 clone is shallow, so commit dates would be wrong), it only applies the "changed in this build" rule.
@@ -25,6 +28,9 @@ import os
 import re
 import subprocess
 import sys
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +41,56 @@ SITE = 'https://www.nashvilleluxurylist.com'
 SITEMAP_EXCLUDE: set[str] = set()
 NOINDEX = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
 URL_BLOCK = re.compile(r'[ \t]*<url>.*?</url>\n?', re.S)
+
+
+def main_text(html):
+    """The page's own content: the text inside <main> (or <body>), without scripts, styles, svg or markup.
+    Build steps rebake the header, footer, meta tags and JSON-LD on almost every page; that isn't the page
+    changing, so it shouldn't move the page's lastmod."""
+    m = re.search(r'<main\b.*?</main>', html, re.S | re.I) or re.search(r'<body\b.*?</body>', html, re.S | re.I)
+    t = m.group(0) if m else html
+    t = re.sub(r'<(script|style|svg|noscript|template)\b.*?</\1>', ' ', t, flags=re.S | re.I)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    # "Record updated December 9, 2026" / "retrieved ..." move whenever the Compass record is re-read, even
+    # when no sale changed; ignore the stamp itself.
+    t = re.sub(r'\b(updated|retrieved|as of)\s+[A-Z][a-z]+\.? \d{1,2}, \d{4}', r'\1', t, flags=re.I)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def fetch(url, timeout=15, tries=2):
+    for _ in range(tries):
+        html = _fetch(url, timeout)
+        if html is not None:
+            return html
+    return None
+
+
+def _fetch(url, timeout):
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'NLL-build-sitemap/1.0'})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode('utf-8', 'replace') if r.status == 200 else None
+    except Exception:
+        return None
+
+
+def live_state(locs):
+    """The deployed sitemap's dates and each deployed page's main text, so this build can tell which pages
+    really changed. Returns ({loc: date}, {loc: text or None}); both empty if the live site can't be read."""
+    xml = fetch(SITE + '/sitemap.xml')
+    if not xml:
+        return {}, {}
+    dates = {m.group(1).strip(): m.group(2)[:10] for m in
+             re.finditer(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', xml)}
+    # Before Dec 2026 every build stamped every URL with the build date. If most live dates are one day,
+    # they carry no information: fall back to the dates committed in the repo for unchanged pages.
+    if dates:
+        day, n = Counter(dates.values()).most_common(1)[0]
+        if n >= 0.8 * len(dates):
+            dates = {u: d for u, d in dates.items() if d != day}
+    with ThreadPoolExecutor(12) as pool:
+        texts = dict(zip(locs, pool.map(lambda u: (lambda h: main_text(h) if h else None)(fetch(u)), locs)))
+    return dates, texts
 
 
 def git(*args):
@@ -139,6 +195,9 @@ def main():
         for u in removed:
             print(f'  - {u}')
     updated = 0
+    locs = [u for u in re.findall(r'<loc>([^<]+)</loc>', xml) if u.startswith(SITE)]
+    live_dates, live_texts = ({}, {}) if os.environ.get('SITEMAP_OFFLINE') else live_state(locs)
+    compared = sum(v is not None for v in live_texts.values())
 
     def fix(m):
         nonlocal updated
@@ -149,7 +208,16 @@ def main():
             return block
         old = (re.search(r'<lastmod>([^<]+)</lastmod>', block) or [None, ''])[1][:10]
         best = old
-        if have_git:
+        if live_texts.get(loc) is not None:  # compare with the deployed page: the honest test of a change
+            if live_texts[loc] != main_text(read(rel)):
+                best = max(best, today)
+            else:
+                best = max(best, live_dates.get(loc, ''))
+                if history:
+                    committed = git('log', '-1', '--format=%cs', '--', rel)[1]
+                    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', committed):
+                        best = max(best, committed)
+        elif have_git:
             tracked = git('ls-files', '--error-unmatch', rel)[0] == 0
             dirty = not tracked or git('diff', '--quiet', 'HEAD', '--', rel)[0] != 0
             if dirty:
@@ -169,7 +237,8 @@ def main():
     if updated or added or removed:
         with open(SITEMAP, 'w', encoding='utf-8') as f:
             f.write(xml)
-    mode = 'git history' if history else ('build changes only' if have_git else 'no git; unchanged')
+    mode = (f'compared with {compared} live pages' if compared else
+            ('git history' if history else ('build changes only' if have_git else 'no git; unchanged')))
     print(f'Sitemap lastmod: {updated} URLs updated ({mode}).')
 
 

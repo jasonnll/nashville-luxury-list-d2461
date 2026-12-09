@@ -78,7 +78,7 @@ function page({ id, title, desc, canonical, img, body, ld, viewContent, idx }) {
 <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=20261113pl">
 <link rel="stylesheet" href="/assets/css/palette.css?v=20261113pl">
-${idx ? '<link rel="stylesheet" href="/assets/css/idx.css?v=20261113pl">\n' : ''}<link rel="stylesheet" href="/assets/css/relocation-guide.css?v=${VER}">
+${idx ? '<link rel="stylesheet" href="/assets/css/idx.css?v=20261209lz">\n' : ''}<link rel="stylesheet" href="/assets/css/relocation-guide.css?v=${VER}">
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 1)}
 </script>
@@ -96,7 +96,7 @@ ${body}
 <div id="site-footer"></div>
 <script src="/assets/js/partials.js?v=20261207sk"></script>
 <script src="/assets/js/main.js?v=20261104a"></script>
-${idx ? '<script src="/assets/js/idx-config.js?v=20261030b"></script>\n<script src="/assets/js/idx.js?v=20261030b"></script>\n' : ''}<script src="/assets/js/relocation-guide.js?v=${VER}" defer></script>
+${idx ? '<script src="/assets/js/idx-config.js?v=20261030b"></script>\n<script src="/assets/js/idx.js?v=20261209lz"></script>\n' : ''}<script src="/assets/js/relocation-guide.js?v=${VER}" defer></script>
 </body>
 </html>
 `;
