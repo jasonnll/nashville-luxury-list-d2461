@@ -8,12 +8,12 @@ const LANDING_HOST = 'jasonkloess.nashvilleluxurylist.com'
 // Same policy as netlify.toml, plus the Calendly booking embed used on the landing page.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://fonts.googleapis.com https://assets.calendly.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://fonts.googleapis.com https://assets.calendly.com https://www.google.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https:",
-  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com",
-  'frame-src https://calendly.com',
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com",
+  'frame-src https://calendly.com https://www.googletagmanager.com',
   "frame-ancestors 'none'",
 ].join('; ')
 
