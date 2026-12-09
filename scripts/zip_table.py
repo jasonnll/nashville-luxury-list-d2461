@@ -112,6 +112,7 @@ def main():
     ap.add_argument('--prior', action='store_true',
                     help='the same search for the 12 months before the current window; written to _data/market/zip/prior/ '
                          'so the area pages can show year-over-year changes')
+    ap.add_argument('--before', help='drop closings on or after this date (YYYY-MM-DD), so a prior-year export does not share a day with the current one')
     a = ap.parse_args()
     d = pd.read_csv(a.csv, low_memory=False)
     need = ['ListingStatus', 'County', 'ZipCode', 'ListPrice', 'OriginalListPrice', 'SalesPrice', 'SalesPricePerSqFt', 'DaysOnMarket', 'ClosedDate']
@@ -122,6 +123,8 @@ def main():
         d[c] = money_num(d[c])
     d['closed'] = pd.to_datetime(d.ClosedDate, format='mixed', errors='coerce')
     d = d[(d.ListingStatus.str.lower() == 'closed') & (d.SalesPrice >= a.floor) & d.closed.notna()]
+    if a.before:
+        d = d[d.closed < pd.Timestamp(a.before)]
     counties = d.County.dropna().unique().tolist()
     if len(counties) != 1:
         sys.exit(f'Expected one county per export, found: {counties}')

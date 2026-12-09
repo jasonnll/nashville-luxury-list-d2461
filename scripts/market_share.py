@@ -309,5 +309,6 @@ def city_market_lede(page, name):
     if p:
         txt += f" That is {_chg(r['closed'], p['closed']).replace('&minus;', 'down ').replace('+', 'up ')} in sales and {_chg(r['median_price'], p['median_price']).replace('&minus;', 'down ').replace('+', 'up ')} in median price from a year earlier."
     if 'compass_any' in r:
-        txt += f" Compass network agents represented a buyer or seller in {pct(share(r))} of them."
+        txt += f" Compass network agents represented a buyer or seller in {pct(share(r))} of them"
+        txt += f", against {pct(share(p))} a year earlier." if p and 'compass_any' in p else '.'
     return txt
