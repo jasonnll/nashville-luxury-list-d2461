@@ -189,6 +189,7 @@ body.is-typing .ap-sticky.show{transform:translateY(110%)}
 .ap-table.ap-stack small{display:block;margin-top:.3rem;font-size:.875rem;color:var(--taupe);line-height:1.5}
 @media(max-width:699px){
   .ap-table.ap-stack{min-width:0}
+.ap-table.ap-stack tbody th{white-space:normal;min-width:11rem}
   .ap-table.ap-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .ap-table.ap-stack tr{display:block;border-bottom:1px solid var(--stone);padding:.4rem 0}
   .ap-table.ap-stack th,.ap-table.ap-stack td{display:block;border:0;padding:.35rem .9rem;white-space:normal}
