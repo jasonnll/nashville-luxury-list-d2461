@@ -202,9 +202,9 @@ def feed(area, name, *, band='sand'):
 '''
 
 
-IDX_ASSETS = ('<link rel="stylesheet" href="/assets/css/idx.css?v=20261209mz">\n'
+IDX_ASSETS = ('<link rel="stylesheet" href="/assets/css/idx.css?v=20261209gr">\n'
               '<script src="/assets/js/idx-config.js?v=20261030b" defer></script>\n'
-              '<script src="/assets/js/idx.js?v=20261209mp" defer></script>\n')
+              '<script src="/assets/js/idx.js?v=20261209gr" defer></script>\n')
 
 
 def add_idx_assets(page_html):
