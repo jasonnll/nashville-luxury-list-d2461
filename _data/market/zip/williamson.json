@@ -1,61 +1,78 @@
 {
  "county": "Williamson",
  "price_floor": 1500000,
- "window_start": "2025-12-08",
- "window_end": "2026-12-07",
- "generated": "2026-12-07",
+ "window_start": "2025-12-09",
+ "window_end": "2026-12-08",
+ "generated": "2026-12-09",
  "source": "Realtracs MLS closed sales, Williamson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
  "min_sales": 5,
+ "network": [
+  "Compass",
+  "Parks",
+  "Pilkerton"
+ ],
  "all": {
-  "closed": 1192,
-  "median_price": 2099900,
-  "median_ppsf": 453,
+  "closed": 1202,
+  "median_price": 2075000,
+  "median_ppsf": 450,
   "median_dom": 17.0,
-  "sale_to_list": 0.986,
-  "sale_to_original_list": 0.976,
+  "sale_to_list": 0.987,
+  "sale_to_original_list": 0.977,
   "top_price": 35000000,
   "top_acres": 727.0,
-  "closed_3m_plus": 257
+  "closed_3m_plus": 256,
+  "compass_any": 632,
+  "compass_list": 380,
+  "compass_buy": 404
  },
  "zips": [
   {
    "zip": "37027",
    "area": "Brentwood",
-   "closed": 374,
+   "closed": 378,
    "median_price": 2150000,
-   "median_ppsf": 434,
-   "median_dom": 16.0,
-   "sale_to_list": 0.98,
-   "sale_to_original_list": 0.972,
+   "median_ppsf": 431,
+   "median_dom": 15.0,
+   "sale_to_list": 0.981,
+   "sale_to_original_list": 0.973,
    "top_price": 9327883,
    "top_acres": null,
-   "closed_3m_plus": 91
+   "closed_3m_plus": 91,
+   "compass_any": 215,
+   "compass_list": 143,
+   "compass_buy": 133
   },
   {
    "zip": "37064",
    "area": "Franklin (west and south)",
-   "closed": 346,
-   "median_price": 2100460,
+   "closed": 345,
+   "median_price": 2100000,
    "median_ppsf": 502,
    "median_dom": 19.0,
    "sale_to_list": 0.991,
    "sale_to_original_list": 0.976,
    "top_price": 18250000,
    "top_acres": 39.9,
-   "closed_3m_plus": 66
+   "closed_3m_plus": 65,
+   "compass_any": 197,
+   "compass_list": 118,
+   "compass_buy": 127
   },
   {
    "zip": "37046",
    "area": "College Grove",
-   "closed": 110,
-   "median_price": 2688384,
-   "median_ppsf": 502,
-   "median_dom": 13.5,
+   "closed": 109,
+   "median_price": 2700000,
+   "median_ppsf": 501,
+   "median_dom": 15.0,
    "sale_to_list": 1.0,
    "sale_to_original_list": 1.0,
    "top_price": 11500000,
    "top_acres": null,
-   "closed_3m_plus": 48
+   "closed_3m_plus": 48,
+   "compass_any": 46,
+   "compass_list": 17,
+   "compass_buy": 36
   },
   {
    "zip": "37069",
@@ -68,46 +85,58 @@
    "sale_to_original_list": 0.968,
    "top_price": 35000000,
    "top_acres": 727.0,
-   "closed_3m_plus": 27
+   "closed_3m_plus": 27,
+   "compass_any": 49,
+   "compass_list": 30,
+   "compass_buy": 36
   },
   {
    "zip": "37014",
    "area": "Arrington",
-   "closed": 67,
-   "median_price": 1951463,
+   "closed": 71,
+   "median_price": 1950000,
    "median_ppsf": 395,
-   "median_dom": 14.0,
-   "sale_to_list": 0.99,
-   "sale_to_original_list": 0.986,
+   "median_dom": 13.0,
+   "sale_to_list": 0.992,
+   "sale_to_original_list": 0.987,
    "top_price": 9000000,
    "top_acres": 145.1,
-   "closed_3m_plus": 5
+   "closed_3m_plus": 5,
+   "compass_any": 25,
+   "compass_list": 12,
+   "compass_buy": 16
   },
   {
    "zip": "37067",
    "area": "Franklin (Cool Springs, east)",
-   "closed": 64,
-   "median_price": 1875000,
+   "closed": 66,
+   "median_price": 1850000,
    "median_ppsf": 407,
-   "median_dom": 24.5,
-   "sale_to_list": 0.979,
-   "sale_to_original_list": 0.967,
+   "median_dom": 23.0,
+   "sale_to_list": 0.984,
+   "sale_to_original_list": 0.97,
    "top_price": 11800000,
    "top_acres": null,
-   "closed_3m_plus": 9
+   "closed_3m_plus": 9,
+   "compass_any": 35,
+   "compass_list": 23,
+   "compass_buy": 19
   },
   {
    "zip": "37179",
    "area": "Thompson's Station",
-   "closed": 54,
+   "closed": 55,
    "median_price": 1900000,
-   "median_ppsf": 401,
-   "median_dom": 4.5,
-   "sale_to_list": 0.99,
-   "sale_to_original_list": 0.99,
+   "median_ppsf": 398,
+   "median_dom": 4.0,
+   "sale_to_list": 0.991,
+   "sale_to_original_list": 0.991,
    "top_price": 13250000,
    "top_acres": 23.1,
-   "closed_3m_plus": 5
+   "closed_3m_plus": 5,
+   "compass_any": 25,
+   "compass_list": 16,
+   "compass_buy": 11
   },
   {
    "zip": "37135",
@@ -120,20 +149,26 @@
    "sale_to_original_list": 0.981,
    "top_price": 6100000,
    "top_acres": 44.9,
-   "closed_3m_plus": 2
+   "closed_3m_plus": 2,
+   "compass_any": 22,
+   "compass_list": 10,
+   "compass_buy": 13
   },
   {
    "zip": "37221",
    "area": "Bellevue (Williamson County side)",
-   "closed": 24,
-   "median_price": 1956900,
+   "closed": 25,
+   "median_price": 1950000,
    "median_ppsf": 424,
-   "median_dom": 33.5,
-   "sale_to_list": 0.993,
-   "sale_to_original_list": 0.993,
+   "median_dom": 31.0,
+   "sale_to_list": 0.994,
+   "sale_to_original_list": 0.994,
    "top_price": 4250000,
    "top_acres": null,
-   "closed_3m_plus": 1
+   "closed_3m_plus": 1,
+   "compass_any": 10,
+   "compass_list": 8,
+   "compass_buy": 7
   },
   {
    "zip": "37062",
@@ -146,7 +181,10 @@
    "sale_to_original_list": 1.034,
    "top_price": 1771455,
    "top_acres": null,
-   "closed_3m_plus": 0
+   "closed_3m_plus": 0,
+   "compass_any": 2,
+   "compass_list": 0,
+   "compass_buy": 2
   },
   {
    "zip": "37174",
@@ -159,7 +197,10 @@
    "sale_to_original_list": 0.929,
    "top_price": 2400000,
    "top_acres": null,
-   "closed_3m_plus": 0
+   "closed_3m_plus": 0,
+   "compass_any": 3,
+   "compass_list": 1,
+   "compass_buy": 2
   }
  ],
  "other": {
@@ -176,28 +217,31 @@
   "sale_to_original_list": 0.91,
   "top_price": 16500000,
   "top_acres": 447.9,
-  "closed_3m_plus": 3
+  "closed_3m_plus": 3,
+  "compass_any": 3,
+  "compass_list": 2,
+  "compass_buy": 2
  },
  "by_quarter": [
   {
    "quarter": "2025Q4",
-   "closed": 62
+   "closed": 61
   },
   {
    "quarter": "2026Q1",
-   "closed": 196
+   "closed": 197
   },
   {
    "quarter": "2026Q2",
-   "closed": 406
+   "closed": 410
   },
   {
    "quarter": "2026Q3",
-   "closed": 328
+   "closed": 329
   },
   {
    "quarter": "2026Q4",
-   "closed": 200
+   "closed": 205
   }
  ]
 }

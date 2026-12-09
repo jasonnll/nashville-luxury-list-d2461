@@ -30,6 +30,13 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nll_layout as L  # noqa: E402
+import market_share as M  # noqa: E402
+
+# While on, the area pages and the hub lead with who sells $1.5M+ homes in each ZIP (Realtracs, with the Compass
+# network's share once the export carries office names; see market_share.py) and a live IDX map and listing feed,
+# in place of tables of Jason's own closings. His full record stays on /past-sales/. Turn off to go back to the
+# personal-record layout once his own luxury production is the stronger story.
+MARKET_TABLES = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, '_data', 'sales', 'jason-kloess.json')
@@ -525,6 +532,8 @@ def assemble(p, data, crumbs, title, desc, answer, points, stats, rec_body, faq_
     """The shared layout of every area answer page."""
     key, path, name = p['key'], p['path'], p['name']
     total = data['closed_count']
+    if MARKET_TABLES:
+        return assemble_market(p, data, final_lede)
     crit = L.criteria([
         ('Ask for addresses, not career totals', f'Career totals and badges are hard to compare. Closed addresses are easy to check. Ask any agent for their recent {name} closings at your price, with the side they represented. ' + record_where),
         ('Check the record yourself', f'Each sale above comes from <a href="{data["source"]}" target="_blank" rel="noopener" style="color:var(--bronze-deep)">Jason\'s Compass profile</a>, and most prices are marked "Verified by Public Record". You can look up any of them.'),
@@ -576,6 +585,100 @@ def assemble(p, data, crumbs, title, desc, answer, points, stats, rec_body, faq_
            + L.COMPLIANCE + L.tail(key.replace('-', '_') + '_realtor'))
     out = out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
     return out
+
+
+def assemble_market(p, data, final_lede):
+    """The area page while MARKET_TABLES is on: who sells $1.5M+ homes here (by ZIP, Compass network share when the
+    data has it), live listings, how to choose an agent, the market and FAQ. Jason's own closings live on /past-sales/."""
+    key, path, name = p['key'], p['path'], p['name']
+    head = M.headline(key, name)
+    comp = M.has_compass(key)
+    active = listings_in(key, data)
+    t = M.totals(key)
+    title = f'Best Luxury Realtor in {name}: Who Sells {M.floor_label()} Homes'
+    desc = (f"{t['n']:,} homes sold for {M.floor_label()} in {name} in the last 12 months"
+            + (f", {M.pct(t['compass'] / t['n'])} with a Compass network agent" if t['compass'] is not None else '')
+            + '. Sales by ZIP, live luxury listings and how to choose an agent.')
+    answer = ('There is no official ranking of luxury agents, and "best realtor" lists are usually written or paid for by '
+              f'the agents on them. Start with who actually sells homes here. {head} '
+              '<strong>Jason Kloess</strong>, a Compass REALTOR&reg; and founder of Nashville Luxury List, brings Compass Private '
+              f'Exclusives, Coming Soon homes and a weekly list read by {LIST_READERS} buyers.')
+    points = [f"{t['n']:,} {M.floor_label()} sales in {name} in the last 12 months, by ZIP below"]
+    if t['compass'] is not None:
+        points.insert(0, f"Compass network agents were on {M.pct(t['compass'] / t['n'])} of them")
+    points.append(f'Compass Private Exclusives and Coming Soon homes, before the portals')
+    if active:
+        points.append(f"Jason is listing {E(active[0]['address'])} at {money(active[0]['price'])}")
+    else:
+        points.append(f'A weekly list of $1.5M+ homes read by {LIST_READERS} buyers')
+
+    listed = ''
+    if active:
+        listed = ('\n    <h3 class="ap-sub" style="margin-top:2.5rem">Currently listed by Jason</h3>\n'
+                  + '\n'.join(listing_feature(l) for l in active))
+    body = M.section_body(key, name, L.table, extra=listed + f'\n    <p class="ap-note">{p["definition"]} Jason\'s own closed sales, every area, are on <a href="/past-sales/" style="color:var(--bronze-deep)">Past Sales</a>.</p>')
+
+    crit = L.criteria([
+        ('Ask who sells the most here', f'Brokerages differ a lot by ZIP. The table above shows {M.floor_label()} sales in {name} over the last 12 months'
+         + (' and the Compass network\'s share of them.' if comp else '.') + ' Ask any agent which homes like yours they, and their brokerage, sold recently.'),
+        ('Ask how buyers hear first', 'Ask how many serious buyers will see your home in its first week, and how, before it reaches Zillow. Compass Private Exclusives and Coming Soon listings reach Compass agents and their buyers first.'),
+        ('Look for local fluency', f'An agent who works {name} regularly should know its blocks, its rules and what the last few sales mean for your price without looking it up.'),
+        ('Get the plan in writing', 'Sellers should see exactly what happens in the first two weeks: private exclusive or not, who hears about the home first, the photo and video budget, and where the ads run. Buyers should ask how often the agent\'s clients see homes before they reach the portals.'),
+    ])
+
+    m = p['market']
+    market_body = (L.strip_stats(m['label'], m['stats']).replace('<section class="ap-strip"', '<div class="ap-strip" style="margin:0 0 2rem"').replace('</section>', '</div>')
+                   + '\n' + L.prose(m['paras']) + f'\n    <p class="ap-note">Source: {m["source"]} See the <a href="{p["guide"][0]}" style="color:var(--bronze-deep)">{p["guide"][1]}</a>.</p>')
+
+    faq = [(f'Who is the best luxury realtor in {name}?',
+            f'There is no official ranking, so start with who sells homes here. {head} Jason Kloess of Compass adds Compass Private Exclusives, '
+            f'Coming Soon homes and a weekly list read by {LIST_READERS} buyers. The ZIP-by-ZIP numbers are on this page.'),
+           (f'How many {M.floor_label()} homes sold in {name} last year?',
+            f"{t['n']:,} in the 12 months to {M.fmt_day(M.window(key)[1])}, from Realtracs MLS" + (f", {t['n3']:,} of them at $3 million or more." if t['n3'] else '.'))]
+    if comp:
+        faq.append((f'What share of {name} luxury sales involve Compass?',
+                    f"The Compass network (Compass, Parks and Pilkerton) represented the buyer, the seller or both in {t['compass']:,} of the {t['n']:,} "
+                    f"{M.floor_label()} sales ({M.pct(t['compass'] / t['n'])})."))
+    faq += [('Does Jason Kloess work with buyers and sellers?',
+             f"Both. Of his {data['closed_count']} closed sales on Compass, {sum(s['side'] in ('seller', 'both') for s in data['sales'])} were as the listing agent and "
+             f"{sum(s['side'] in ('buyer', 'both') for s in data['sales'])} as the buyer's agent. All of them are on Past Sales.")] + p['faq_extra'] + [
+            (f'How do I contact Jason Kloess about a {name} home?',
+             'Call or text 615-457-0768, email jason@nashvilleluxurylist.com, or book a 30-minute call on this page. He works from Compass Nashville, 1610 West End Ave, Suite 115, Nashville, TN 37203.')]
+
+    quotes = ''
+    if p['testimonials']:
+        figs = []
+        for slug in p['testimonials']:
+            n, role, q = testimonial(slug)
+            figs.append(f'      <figure class="ap-quote"><div class="ap-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>&ldquo;{E(q)}&rdquo;</blockquote><figcaption>{E(n)} &middot; {E(role)}</figcaption></figure>')
+        quotes = L.section('ap-quotes', 'Clients', 'In their words', body='    <div class="ap-quotes">\n' + '\n'.join(figs) + '\n    </div>\n    <p class="ap-note"><a href="/testimonials/" style="color:var(--bronze-deep)">Read all client testimonials &rarr;</a></p>')
+
+    others = [(AREA_LABEL[k][1], 'Market', f'{AREA_LABEL[k][0]} Luxury Realtor', f"{M.totals(k)['n']:,} {M.floor_label()} sales in 12 months")
+              for k in ('nashville', 'east-nashville', '12-south', 'green-hills', 'franklin', 'thompsons-station', 'brentwood')
+              if AREA_LABEL[k][1] and AREA_LABEL[k][1] != path]
+
+    crumbs = [('Home', '/'), ('Best Luxury Realtor', HUB_PATH), (f'{name} Luxury Realtor', path)]
+    graph = L.graph_base(path, title, desc, crumbs, about={'@type': 'Place', 'name': f'{name}, Tennessee'}, faq=faq)
+    sec_title = (f'Who sells {name}\'s {M.floor_label()} homes, <em>ZIP by ZIP</em>' if comp else f'{name} {M.floor_label()} sales, <em>ZIP by ZIP</em>')
+    out = (L.head(title + ' | Nashville Luxury List', desc, path, p['photo'], graph, pixel_name=f'{name} Luxury Realtor'.replace("'", ''))
+           + L.hero([('Home', '/'), ('Best Luxury Realtor', HUB_PATH), (f'{name} Luxury Realtor', None)],
+                    p['eyebrow'], f'Who is the best <em>luxury realtor in {name}</em>?', answer, points, p['photo'],
+                    p['card_line'].format(address=E(active[0]['address']), price=money(active[0]['price'])) if active and '{' in p['card_line'] else
+                    (p['card_line'] if '{' not in p['card_line'] else f'Buying or selling in {name}? Ask Jason for the recent sales on your street.'),
+                    updated=f'Market data through {M.fmt_day(M.window(key)[1])} &middot; By Jason Kloess, REALTOR&reg;, Compass')
+           + L.strip_stats(f'{name} luxury market', M.stats(key, name))
+           + L.section('ap-record', 'Who sells here', sec_title, body=body)
+           + M.feed(key, name)
+           + L.section('ap-choose', 'Hiring an agent', f'How to judge any agent\'s claim to be the best in {name}', body=crit, alt=True)
+           + L.section('ap-market', 'Market', f'What the {name} market looks like now', body=market_body)
+           + quotes
+           + L.section('ap-faq', 'FAQ', 'Questions, answered', body=L.faq_block(faq), alt=True)
+           + L.booking(name)
+           + L.section('ap-more', 'Other areas', 'Luxury sales across Nashville and Williamson County', body=L.areas(others))
+           + L.final_cta(f'Buying or selling in {name}?', final_lede)
+           .replace('href="/relocation/">Get the Relocation Playbook', 'href="/home-valuation/">What\'s My Home Worth?')
+           + L.COMPLIANCE + L.tail(key.replace('-', '_') + '_realtor'))
+    return M.add_idx_assets(out)
 
 
 # ── Hub: "best luxury realtor in [neighborhood]" ──────────────────────────────
@@ -702,8 +805,9 @@ def hub_page(data):
                          'No closings yet; see his nearby Williamson County record', '&ndash;', cell('See the area')])
         if k != 'nashville':  # the general Nashville question leads the FAQ below
           faq_area.append((f'Who is the best luxury realtor in {name}?',
-                         f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} '
-                         f'The full list is on the <a href="{href}">{E(name)} page</a>.'))
+                         (f'There is no official ranking, so start with who sells homes there. {M.headline(k, name)} ' if MARKET_TABLES else
+                          f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} ')
+                         + f'The details are on the <a href="{href}">{E(name)} page</a>.'))
         ld_items.append({'@type': 'ListItem', 'position': len(ld_items) + 1, 'url': SITE + href,
                          'name': f'Luxury realtor in {name}: Jason Kloess\'s record'})
     table = (L.table(['Neighborhood', 'Closed sales', 'Top sale or listing', 'Latest closing', ''], rows,
@@ -763,15 +867,20 @@ def hub_page(data):
                        body=L.criteria(strengths))
            + L.section('ap-quotes', 'Clients', 'In their words', body=quotes, alt=True)
            + L.section('ap-fit', 'Straight answer', 'Is Jason the right agent for you?', body=fit)
-           + L.section('ap-record', 'The record', 'Closed sales, neighborhood by neighborhood',
+           + (L.section('ap-record', 'Who sells here', f'Who sells {M.floor_label()} homes, <em>ZIP by ZIP</em>' if M.has_compass('hub') else f'{M.floor_label()} sales across Nashville and Williamson County, <em>ZIP by ZIP</em>',
+                        body=M.section_body('hub', 'Nashville and Williamson County', L.table, extra=f'\n    <p class="ap-note">Jason\'s own closed sales, every area, are on <a href="/past-sales/" style="color:var(--bronze-deep)">Past Sales</a>.</p>'), alt=True)
+              + M.feed('nashville', 'Nashville', band='white')
+              if MARKET_TABLES else
+              L.section('ap-record', 'The record', 'Closed sales, neighborhood by neighborhood',
                        lede='From his Compass profile, strongest areas first. Nashville counts every Davidson County sale, so it includes the Nashville neighborhoods below it.',
-                       body=table, alt=True)
+                       body=table, alt=True))
            + L.section('ap-choose', 'Hiring any agent', 'Four questions to ask before you sign', body=crit)
            + L.section('ap-faq', 'FAQ', 'Questions, answered', body=L.faq_block(faq), alt=True)
            + L.final_cta('Want the record on your street?', 'Tell Jason the address. He\'ll send the recent $1M+ sales around it and what they mean for your price.')
            .replace('href="/relocation/">Get the Relocation Playbook', 'href="/sellers/#pricing-read">Get a Pricing Read')
            + L.COMPLIANCE + L.tail('best_realtor_hub'))
-    return out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
+    out = out.replace(f'"datePublished": "{L.TODAY}"', f'"datePublished": "{data["retrieved"]}"').replace(f'"dateModified": "{L.TODAY}"', f'"dateModified": "{data["retrieved"]}"')
+    return M.add_idx_assets(out) if MARKET_TABLES else out
 
 # ── Record blocks on existing pages ───────────────────────────────────────────
 def city_block(key, data, nearby_key=None):
@@ -800,6 +909,45 @@ def city_block(key, data, nearby_key=None):
             parts.append('        <ul class="ap-sales">\n' + '\n'.join(li(s) for s in near) + '\n        </ul>')
     parts.append(source_note(data, light=True).replace('    <p', '        <p'))
     return '\n'.join(parts)
+
+
+def city_market_block(key):
+    """Market version of the dark 'record' block on the Nashville, Brentwood and Franklin pages: $1.5M+ sales by
+    ZIP, with the Compass network's share once the county data has it (see market_share.py)."""
+    name = AREA_LABEL[key][0]
+    comp = M.has_compass(key)
+    rows = M.rows_for(key)
+    shown = rows[:10]
+    items = []
+    for c, r in shown:
+        val = M.pct(M.share(r)) if comp else f"{r['closed']:,}"
+        items.append(f"          <li><div><b>{r['zip']} &middot; {E(r['area'])}</b><small>{r['closed']:,} sales &middot; median {M.short_money(r['median_price'])}"
+                     f" &middot; {r['closed_3m_plus']:,} at $3M+</small></div><span>{val}</span></li>")
+    lab = 'Compass network share' if comp else f'{M.floor_label()} sales'
+    more = (f' The {len(rows) - len(shown)} smaller ZIPs are on the <a href="/luxury-index/#by-zip" style="color:var(--bronze-light)">Luxury Index</a>.'
+            if len(rows) > len(shown) else '')
+    return '\n'.join([
+        f'        <h3 class="ap-sub">Who sells {E(name)}\'s {M.floor_label()} homes</h3>',
+        f'        <p class="ap-note" style="margin:0 0 .75rem">{M.headline(key, name)} Right-hand figure: {lab.lower()}.{more}</p>',
+        '        <ul class="ap-sales">\n' + '\n'.join(items) + '\n        </ul>',
+        M.source_note(key, color='var(--bronze-light)').replace('    <p', '        <p'),
+        '        <p class="ap-note">Jason\'s own closed sales, every area, are on <a href="/past-sales/" style="color:var(--bronze-light)">Past Sales</a>.</p>',
+    ])
+
+
+CITY_RECORD_HEAD_RX = re.compile(r'(<h2 class="section-title" id="ap-record">).*?(</h2>\s*<p class="ap-lede">).*?(</p>)', re.S)
+
+
+def city_market_page(src, key, path):
+    name = AREA_LABEL[key][0]
+    src = replace_region(src, key, city_market_block(key), OLD_SALES_LIST, before=None)
+    src = CITY_RECORD_HEAD_RX.sub(lambda m: m.group(1) + f'Who sells {E(name)}\'s luxury homes, <em>and how Jason sells</em>' + m.group(2)
+                                  + f'{M.floor_label()} sales by ZIP over the last 12 months, from Realtracs, on the left. On the listing side, every '
+                                  f'$1.5M+ home Jason takes on gets the same five-part launch.' + m.group(3), src, count=1)
+    src = re.sub(r'<span class="eyebrow">Track record &amp; marketing</span>(\s*<h2 class="section-title" id="ap-record">)',
+                 r'<span class="eyebrow">Who sells here</span>\1', src, count=1)
+    src = replace_region(src, f'feed-{key}', M.feed(key, name).strip(), r'id="ap-record".*?</section>', before=False)
+    return M.add_idx_assets(src)
 
 
 def past_sales_block(data):
@@ -921,9 +1069,12 @@ def main():
                            ('brentwood-tn-luxury-realtor/index.html', 'brentwood', 'williamson')):
         path = '/' + rel[:-len('index.html')]
         sales = [s for s in data['sales'] if AREA_MATCH[key](s) or (near and AREA_MATCH[near](s))]
-        fn = lambda src, key=key, near=near, path=path, sales=sales: set_ld(
-            replace_region(src, key, city_block(key, data, near), OLD_SALES_LIST, before=None),
-            record_ld(path, f'Closed sales by Jason Kloess in {AREA_LABEL[near or key][0]}', sales))
+        if MARKET_TABLES:
+            fn = lambda src, key=key, path=path: city_market_page(src, key, path)
+        else:
+            fn = lambda src, key=key, near=near, path=path, sales=sales: set_ld(
+                replace_region(src, key, city_block(key, data, near), OLD_SALES_LIST, before=None),
+                record_ld(path, f'Closed sales by Jason Kloess in {AREA_LABEL[near or key][0]}', sales))
         if edit(rel, fn):
             changed.append(path)
     if write(HUB_PATH.strip('/') + '/index.html', hub_page(data)):

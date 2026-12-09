@@ -236,3 +236,11 @@ a.idx-card:hover, a.idx-card:focus-visible { box-shadow: var(--shadow-lg); borde
 .idx-embed .IDX-carouselThumb img, .idx-embed .idx-listing-card__image, .idx-embed img.IDX-image {
   aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto;
 }
+
+/* Inline area map above the listing carousels (realtor-by-area pages) */
+.idx-map-inline{margin:0 0 1.5rem;min-height:420px;border:1px solid var(--n-rule,#D6CCB8);background:#F3EFE6}
+.idx-map-inline .idx-map-embed{min-height:420px;height:420px}
+@media (max-width:640px){.idx-map-inline,.idx-map-inline .idx-map-embed{min-height:340px;height:340px}}
+
+/* Keep IDX map controls (zoom, draw) under the sticky site header */
+.idx-map-sec,.idx-map-inline{position:relative;z-index:0;isolation:isolate}

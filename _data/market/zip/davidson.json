@@ -1,74 +1,94 @@
 {
  "county": "Davidson",
  "price_floor": 1500000,
- "window_start": "2025-12-08",
+ "window_start": "2025-12-10",
  "window_end": "2026-12-07",
- "generated": "2026-12-07",
+ "generated": "2026-12-09",
  "source": "Realtracs MLS closed sales, Davidson County, $1.5M and up, compiled by Jason Kloess (Compass). Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.",
  "min_sales": 5,
+ "network": [
+  "Compass",
+  "Parks",
+  "Pilkerton"
+ ],
  "all": {
-  "closed": 723,
-  "median_price": 2225000,
+  "closed": 732,
+  "median_price": 2200000,
   "median_ppsf": 509,
   "median_dom": 17.0,
-  "sale_to_list": 0.974,
-  "sale_to_original_list": 0.967,
+  "sale_to_list": 0.975,
+  "sale_to_original_list": 0.968,
   "top_price": 13500000,
   "top_acres": null,
-  "closed_3m_plus": 193
+  "closed_3m_plus": 193,
+  "compass_any": 461,
+  "compass_list": 323,
+  "compass_buy": 289
  },
  "zips": [
   {
    "zip": "37215",
    "area": "Green Hills, Forest Hills, Lipscomb",
-   "closed": 206,
+   "closed": 207,
    "median_price": 2225000,
-   "median_ppsf": 467,
-   "median_dom": 15.5,
+   "median_ppsf": 468,
+   "median_dom": 15.0,
    "sale_to_list": 0.974,
    "sale_to_original_list": 0.963,
    "top_price": 8500000,
    "top_acres": null,
-   "closed_3m_plus": 46
+   "closed_3m_plus": 46,
+   "compass_any": 126,
+   "compass_list": 82,
+   "compass_buy": 85
   },
   {
    "zip": "37205",
    "area": "Belle Meade, West End, Sylvan Heights",
-   "closed": 172,
+   "closed": 173,
    "median_price": 2500000,
-   "median_ppsf": 572,
-   "median_dom": 11.5,
-   "sale_to_list": 0.97,
+   "median_ppsf": 571,
+   "median_dom": 11.0,
+   "sale_to_list": 0.971,
    "sale_to_original_list": 0.964,
    "top_price": 11550000,
    "top_acres": null,
-   "closed_3m_plus": 74
+   "closed_3m_plus": 74,
+   "compass_any": 93,
+   "compass_list": 58,
+   "compass_buy": 60
   },
   {
    "zip": "37204",
    "area": "12 South, Melrose, Waverly-Belmont",
-   "closed": 95,
+   "closed": 98,
    "median_price": 2475000,
-   "median_ppsf": 527,
-   "median_dom": 24.0,
-   "sale_to_list": 0.975,
-   "sale_to_original_list": 0.962,
+   "median_ppsf": 528,
+   "median_dom": 22.0,
+   "sale_to_list": 0.977,
+   "sale_to_original_list": 0.963,
    "top_price": 10750000,
    "top_acres": null,
-   "closed_3m_plus": 27
+   "closed_3m_plus": 27,
+   "compass_any": 67,
+   "compass_list": 49,
+   "compass_buy": 47
   },
   {
    "zip": "37209",
    "area": "Sylvan Park, The Nations, West Nashville",
-   "closed": 49,
-   "median_price": 1770000,
-   "median_ppsf": 482,
-   "median_dom": 12.0,
+   "closed": 50,
+   "median_price": 1762500,
+   "median_ppsf": 489,
+   "median_dom": 11.5,
    "sale_to_list": 0.988,
-   "sale_to_original_list": 0.979,
+   "sale_to_original_list": 0.981,
    "top_price": 4275000,
    "top_acres": null,
-   "closed_3m_plus": 2
+   "closed_3m_plus": 2,
+   "compass_any": 36,
+   "compass_list": 27,
+   "compass_buy": 19
   },
   {
    "zip": "37212",
@@ -81,7 +101,10 @@
    "sale_to_original_list": 0.96,
    "top_price": 5064050,
    "top_acres": null,
-   "closed_3m_plus": 14
+   "closed_3m_plus": 14,
+   "compass_any": 34,
+   "compass_list": 25,
+   "compass_buy": 21
   },
   {
    "zip": "37220",
@@ -94,33 +117,42 @@
    "sale_to_original_list": 0.974,
    "top_price": 9100000,
    "top_acres": null,
-   "closed_3m_plus": 15
+   "closed_3m_plus": 15,
+   "compass_any": 24,
+   "compass_list": 19,
+   "compass_buy": 12
   },
   {
    "zip": "37027",
    "area": "Brentwood (Davidson County side)",
-   "closed": 30,
-   "median_price": 2387500,
+   "closed": 29,
+   "median_price": 2375000,
    "median_ppsf": 462,
-   "median_dom": 33.0,
+   "median_dom": 34.0,
    "sale_to_list": 0.971,
-   "sale_to_original_list": 0.96,
+   "sale_to_original_list": 0.963,
    "top_price": 4350000,
    "top_acres": null,
-   "closed_3m_plus": 8
+   "closed_3m_plus": 7,
+   "compass_any": 22,
+   "compass_list": 20,
+   "compass_buy": 7
   },
   {
    "zip": "37206",
    "area": "East Nashville, Lockeland Springs, Edgefield",
-   "closed": 26,
+   "closed": 28,
    "median_price": 1937500,
    "median_ppsf": 495,
-   "median_dom": 9.0,
+   "median_dom": 13.0,
    "sale_to_list": 0.983,
    "sale_to_original_list": 0.985,
-   "top_price": 2900000,
+   "top_price": 5100000,
    "top_acres": null,
-   "closed_3m_plus": 0
+   "closed_3m_plus": 1,
+   "compass_any": 16,
+   "compass_list": 12,
+   "compass_buy": 12
   },
   {
    "zip": "37203",
@@ -133,7 +165,10 @@
    "sale_to_original_list": 0.978,
    "top_price": 6000000,
    "top_acres": null,
-   "closed_3m_plus": 2
+   "closed_3m_plus": 2,
+   "compass_any": 15,
+   "compass_list": 12,
+   "compass_buy": 9
   },
   {
    "zip": "37138",
@@ -146,7 +181,10 @@
    "sale_to_original_list": 0.879,
    "top_price": 2400000,
    "top_acres": null,
-   "closed_3m_plus": 0
+   "closed_3m_plus": 0,
+   "compass_any": 4,
+   "compass_list": 3,
+   "compass_buy": 2
   },
   {
    "zip": "37201",
@@ -159,7 +197,10 @@
    "sale_to_original_list": 0.937,
    "top_price": 13500000,
    "top_acres": null,
-   "closed_3m_plus": 3
+   "closed_3m_plus": 3,
+   "compass_any": 4,
+   "compass_list": 2,
+   "compass_buy": 3
   },
   {
    "zip": "37221",
@@ -172,7 +213,26 @@
    "sale_to_original_list": 0.984,
    "top_price": 3250000,
    "top_acres": null,
-   "closed_3m_plus": 1
+   "closed_3m_plus": 1,
+   "compass_any": 5,
+   "compass_list": 2,
+   "compass_buy": 4
+  },
+  {
+   "zip": "37208",
+   "area": "Germantown, North Nashville",
+   "closed": 7,
+   "median_price": 1650000,
+   "median_ppsf": 652,
+   "median_dom": 6.0,
+   "sale_to_list": 1.0,
+   "sale_to_original_list": 0.987,
+   "top_price": 2349000,
+   "top_acres": null,
+   "closed_3m_plus": 0,
+   "compass_any": 7,
+   "compass_list": 6,
+   "compass_buy": 4
   },
   {
    "zip": "37216",
@@ -185,20 +245,10 @@
    "sale_to_original_list": 0.993,
    "top_price": 1800000,
    "top_acres": null,
-   "closed_3m_plus": 0
-  },
-  {
-   "zip": "37208",
-   "area": "Germantown, North Nashville",
-   "closed": 5,
-   "median_price": 2075000,
-   "median_ppsf": 667,
-   "median_dom": 6.0,
-   "sale_to_list": 0.987,
-   "sale_to_original_list": 0.965,
-   "top_price": 2349000,
-   "top_acres": null,
-   "closed_3m_plus": 0
+   "closed_3m_plus": 0,
+   "compass_any": 4,
+   "compass_list": 3,
+   "compass_buy": 3
   }
  ],
  "other": {
@@ -218,7 +268,10 @@
   "sale_to_original_list": 0.977,
   "top_price": 4200000,
   "top_acres": 94.2,
-  "closed_3m_plus": 1
+  "closed_3m_plus": 1,
+  "compass_any": 4,
+  "compass_list": 3,
+  "compass_buy": 1
  },
  "by_quarter": [
   {
@@ -231,15 +284,15 @@
   },
   {
    "quarter": "2026Q2",
-   "closed": 241
+   "closed": 245
   },
   {
    "quarter": "2026Q3",
-   "closed": 204
+   "closed": 207
   },
   {
    "quarter": "2026Q4",
-   "closed": 100
+   "closed": 102
   }
  ]
 }
