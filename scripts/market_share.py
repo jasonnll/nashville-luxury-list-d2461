@@ -212,3 +212,102 @@ def add_idx_assets(page_html):
     if 'data-idx="neighborhood"' not in page_html or '/assets/js/idx.js' in page_html:
         return page_html
     return page_html.replace('</head>', IDX_ASSETS + '</head>', 1)
+
+
+# ── City market tables (Nashville, Brentwood and Franklin realtor pages) ─────────
+# Each row: (kind, county, key, label). kind is 'zip', 'city' (as Realtracs records the city) or 'all' (the county).
+CITY_MARKET_ROWS = {
+    'franklin': [('city', 'williamson', 'Franklin', 'All of Franklin'),
+                 ('zip', 'williamson', '37064', None), ('zip', 'williamson', '37069', None), ('zip', 'williamson', '37067', None),
+                 ('all', 'williamson', None, 'Williamson County')],
+    'brentwood': [('city', 'williamson', 'Brentwood', 'Brentwood (Williamson County)'),
+                  ('city', 'davidson', 'Brentwood', 'Brentwood (Davidson County side)'),
+                  ('all', 'williamson', None, 'Williamson County')],
+    'nashville': [('zip', 'davidson', '37205', None), ('zip', 'davidson', '37215', None), ('zip', 'davidson', '37204', None),
+                  ('zip', 'davidson', '37212', None), ('zip', 'davidson', '37220', None), ('zip', 'davidson', '37209', None),
+                  ('zip', 'davidson', '37206', None), ('all', 'davidson', None, 'Davidson County'),
+                  ('city', 'williamson', 'Brentwood', 'Brentwood (for comparison)'), ('city', 'williamson', 'Franklin', 'Franklin (for comparison)')],
+}
+CITY_LABEL = {'Thompsons Station': "Thompson's Station"}
+
+
+def prior(c):
+    """The prior 12 months for a county (zip_table.py --prior), or None until that export has been run."""
+    key = f'prior:{c}'
+    if key not in _cache:
+        f = os.path.join(ZIP_DIR, 'prior', f'{c}.json')
+        _cache[key] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
+    return _cache[key]
+
+
+def _find(d, kind, key):
+    if d is None:
+        return None
+    if kind == 'all':
+        return d['all']
+    if kind == 'zip':
+        return next((r for r in d['zips'] if r['zip'] == key), None)
+    return next((r for r in d.get('cities', []) if r['city'] == key), None)
+
+
+def _chg(now, then):
+    if not then:
+        return '&ndash;'
+    x = (now - then) / then
+    return f'{"+" if x >= 0 else "&minus;"}{abs(x) * 100:.0f}%'
+
+
+def city_market_rows(page):
+    out = []
+    for kind, c, key, label in CITY_MARKET_ROWS[page]:
+        r = _find(county(c), kind, key)
+        if not r:
+            continue
+        if not label:
+            label = f"{r['area']} ({key})" if kind == 'zip' else CITY_LABEL.get(key, key)
+        out.append((kind, c, key, label, r, _find(prior(c), kind, key)))
+    return out
+
+
+def city_market_table(page, name, table_fn):
+    rows = city_market_rows(page)
+    comp = all('compass_any' in r for *_, r, _p in rows)
+    yoy = any(p for *_, p in rows)
+    head = ['Area', f'{floor_label()} sales'] + (['vs. last year'] if yoy else []) + ['Median price'] + (['vs. last year'] if yoy else []) \
+        + ['$ / sq ft', 'Days on market', 'Sale-to-list'] + (['Compass network share'] if comp else [])
+    body, hl = [], []
+    for i, (kind, c, key, label, r, p) in enumerate(rows):
+        row = [f'<b>{E(label)}</b>' if kind != 'zip' else E(label), f"{r['closed']:,}"]
+        if yoy:
+            row.append(_chg(r['closed'], p['closed']) if p else '&ndash;')
+        row.append(money(r['median_price']))
+        if yoy:
+            row.append(_chg(r['median_price'], p['median_price']) if p else '&ndash;')
+        row += [f"${r['median_ppsf']:,}" if r.get('median_ppsf') else '&ndash;', f"{r['median_dom']:g}", f"{r['sale_to_list'] * 100:.1f}%"]
+        if comp:
+            row.append(pct(share(r)))
+        body.append(row)
+        if kind != 'zip':
+            hl.append(i)
+    s, e = window('hub' if page == 'nashville' else page)
+    cap = (f'{floor_label()} closed sales, {fmt_day(s)} to {fmt_day(e)}. Medians of individual sales; days on market as reported by Realtracs.'
+           + (' "Vs. last year" compares the same 12 months a year earlier.' if yoy else '')
+           + (' Compass network share: sales where Compass, Parks or Pilkerton represented the listing side, the buying side or both.' if comp else '')
+           + ' Source: Realtracs MLS, compiled by Jason Kloess (Compass). Information deemed reliable but not guaranteed.')
+    return table_fn(head, body, caption=cap, label=f'{name} {floor_label()} market', first_is_th=True, hl=hl)
+
+
+def city_market_lede(page, name):
+    rows = city_market_rows(page)
+    if not rows:
+        return ''
+    kind, c, key, label, r, p = rows[0] if page != 'nashville' else next(x for x in rows if x[0] == 'all')
+    where = name if page != 'nashville' else 'Davidson County'
+    _, e = window(page)
+    txt = (f"{r['closed']:,} homes sold for {floor_label()} in {where} in the 12 months to {fmt_day(e)}, at a median of {money(r['median_price'])}, "
+           f"{r['median_dom']:g} days on market and {r['sale_to_list'] * 100:.1f}% of list price.")
+    if p:
+        txt += f" That is {_chg(r['closed'], p['closed']).replace('&minus;', 'down ').replace('+', 'up ')} in sales and {_chg(r['median_price'], p['median_price']).replace('&minus;', 'down ').replace('+', 'up ')} in median price from a year earlier."
+    if 'compass_any' in r:
+        txt += f" Compass network agents represented a buyer or seller in {pct(share(r))} of them."
+    return txt
