@@ -92,6 +92,14 @@ def homes(data):
     return out
 
 
+# Homes with a full seller case study: their sale page links to it, right under the record.
+CASE_STUDIES = {
+    '/past-sales/2007-eastland-avenue-nashville/': ('/sellers/case-studies/2007-eastland-avenue/',
+        'Relaunched with video and targeted ads, under contract in 34 days and sold at $424 a square foot. '
+        'See the timeline, the ad results and what it means for your sale.'),
+}
+
+
 def photo_for(s):
     # A photo of the home itself, when Jason has one: /assets/images/sales/<page slug>.jpg (from the photo shot list)
     own = f"/assets/images/sales/{R.home_slug(s['address'], s['city'])}.jpg"
@@ -232,6 +240,10 @@ def home_page(key, sales, data, med, stories, slugs):
                                                                        'addressRegion': 'TN', 'postalCode': z, 'addressCountry': 'US'}},
                          faq=faq, extra=[R.record_ld(path, f'Sales of {addr} by Jason Kloess', sales)])
     sections = (L.strip_stats(f'{addr} sale', stats)
+                + (L.section('ap-case', 'Case study', 'How this home sold',
+                             body=f'    <p class="ap-lede" style="color:#3A372F">{CASE_STUDIES[path][1]}</p>\n'
+                                  f'    <p><a class="btn btn-gold" href="{CASE_STUDIES[path][0]}">Read the case study</a></p>',
+                             alt=True) if path in CASE_STUDIES else '')
                 + L.section('ap-sale', 'The record', 'The sale' if len(sales) == 1 else f'All {len(sales)} sales', body=body)
                 + (L.section('ap-context', 'Market', f'How it compares with {E(ctx[0])}', body=ctx_body, alt=True) if ctx_body else '')
                 + (L.section('ap-near', 'Nearby', "Jason's other sales nearby", body=near_body) if near_body else '')
