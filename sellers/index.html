@@ -244,6 +244,17 @@
 .slp-dark{background:var(--ivory);color:#2E2A24;padding:clamp(1.25rem,3vw,2rem);border-top:3px solid var(--bronze);scroll-margin-top:calc(var(--header-h,72px) + 1rem)}
 .slp-dark .form-success h3{color:var(--ink)}
 #launch-plan{scroll-margin-top:calc(var(--header-h,72px) + 1rem)}
+.cs-feature-card{display:grid;background:var(--ivory);color:#2E2A24;text-decoration:none;border:1px solid rgba(33,56,44,.15)}
+@media(min-width:900px){.cs-feature-card{grid-template-columns:1.1fr 1fr;align-items:stretch}}
+.cs-feature-card img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+.cs-feature-copy{padding:clamp(1.25rem,3vw,2.25rem)}
+.cs-feature-copy h2{margin:.5rem 0 .8rem}
+.cs-feature-copy p{line-height:1.6;margin:0 0 1rem}
+.cs-feature-stats{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.cs-feature-stats li{font-size:.8rem;color:#5C5A52}
+.cs-feature-stats b{display:block;font-family:var(--font-serif);font-weight:500;font-size:1.5rem;color:var(--hunter)}
+.cs-feature-link{font-weight:700;color:var(--hunter)}
+.cs-feature-card:hover .cs-feature-link{text-decoration:underline}
 </style>
 <script>document.addEventListener('submit',function(e){if(e.target&&e.target.id==='slp-plan-form'){setTimeout(function(){try{window.open('/assets/guides/nll-seller-launch-plan-2026.pdf','_blank','noopener')}catch(x){}},400)}});</script>
 </head>
@@ -316,6 +327,20 @@
     <div class="ap-stat"><b>600+</b><span>Buyers</span><small>On the weekly list</small></div>
   </div>
 </section>
+<section data-band="sand" class="ap-sec cs-feature" aria-labelledby="cs-feature-h"><!-- seller-case-study -->
+  <div class="container">
+    <a class="cs-feature-card" href="/sellers/case-studies/2007-eastland-avenue/">
+      <img src="/.netlify/images?url=/assets/images/sales/2007-eastland-avenue-nashville.jpg&amp;w=1000&amp;q=70" srcset="/.netlify/images?url=/assets/images/sales/2007-eastland-avenue-nashville.jpg&amp;w=600&amp;q=70 600w, /.netlify/images?url=/assets/images/sales/2007-eastland-avenue-nashville.jpg&amp;w=1000&amp;q=70 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="2007 Eastland Avenue, a navy 1910 Craftsman in East Nashville" loading="lazy" decoding="async">
+      <div class="cs-feature-copy">
+        <span class="eyebrow">Seller case study</span>
+        <h2 class="section-title" id="cs-feature-h">2007 Eastland Avenue: under contract in 34 days</h2>
+        <p>A distinctive East Nashville Craftsman that didn't sell in the spring. Jason reset the price, relaunched it around video and targeted ads, and it sold for $1.85M, $424 a square foot.</p>
+        <ul class="cs-feature-stats"><li><b>$1.85M</b>Sold</li><li><b>34 days</b>To contract</li><li><b>19,061</b>Buyers reached</li></ul>
+        <span class="cs-feature-link">Read the case study &rarr;</span>
+      </div>
+    </a>
+  </div>
+</section><!-- /seller-case-study -->
 <section data-band="white" class="st-strip" aria-labelledby="st-strip-h"><!-- seller-tools-strip -->
   <div class="st-strip-in"><h2 id="st-strip-h">Run your numbers first</h2>
     <div class="st-strip-grid">
