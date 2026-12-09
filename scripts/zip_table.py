@@ -3,7 +3,9 @@
 Usage (run by hand or by the monthly task; never on Netlify):
     python3 scripts/zip_table.py <export.csv> [--floor 1500000]
 
-The export is Jason's Realtracs search of CLOSED sales for one county over the last 12 months. It holds agent
+The export is Jason's Realtracs search of CLOSED sales for one county over the last 12 months. Include the
+listing office and buyer (selling) office name columns: each ZIP then also gets Compass network counts
+(compass_any / compass_list / compass_buy; see NETWORK), which the realtor-by-area pages show as a share. It holds agent
 names and phone numbers, so it is never committed: only the per-ZIP aggregates in
 _data/market/zip/<county>.json are. A ZIP with fewer than MIN_SALES closings is folded into "Other ZIPs" so a
 single sale is never published as a median. build_seller_tools.py renders the table on /luxury-index/#by-zip.
@@ -11,6 +13,7 @@ single sale is never published as a median. build_seller_tools.py renders the ta
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import date
 
@@ -19,6 +22,26 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '_data', 'market', 'zip')
 MIN_SALES = 5
+
+# Brokerages counted as "the Compass network" in the share column. For the 12 months to December 2026 that is
+# Compass plus Parks and Pilkerton (both part of Compass in that period). Compass acquired more brokerages in 2026:
+# add their office names here when a later window should count them. Matched as whole words in the office names.
+NETWORK = ('Compass', 'Parks', 'Pilkerton')
+_NET_RX = re.compile(r'\b(?:' + '|'.join(re.escape(n) for n in NETWORK) + r')\b', re.I)
+
+
+def office_columns(cols):
+    """(listing office columns, buyer office columns) in a Realtracs export, or ([], []). Names vary by export
+    template (OfficeListName / OfficeSellName in Jason's, ListOfficeName / BuyerOfficeName elsewhere), so match
+    loosely and prefer office *name* columns. A co-listing office counts on the listing side, a co-selling office on
+    the buying side."""
+    name_cols = [c for c in cols if re.search(r'office', c, re.I) and re.search(r'name', c, re.I)]
+    if not name_cols:
+        name_cols = [c for c in cols if re.search(r'office$', c, re.I)]
+    lst = [c for c in name_cols if re.search(r'list', c, re.I)]
+    buy = [c for c in name_cols if re.search(r'sell|buy', c, re.I) and c not in lst]
+    return lst, buy
+
 
 # How buyers name each ZIP. Plain area names only (no descriptions of who lives there).
 ZIP_NAMES = {
@@ -54,6 +77,14 @@ def top_acres(g):
     return round(float(a), 1) if pd.notna(a) and a >= 10 else None
 
 
+def network_counts(g):
+    """Compass network sides, when the export carries office names (see office_columns)."""
+    if 'net_list' not in g.columns:
+        return {}
+    either = g.net_list | g.net_buy
+    return {'compass_any': int(either.sum()), 'compass_list': int(g.net_list.sum()), 'compass_buy': int(g.net_buy.sum())}
+
+
 def stats(g):
     """Medians skip blank values (a few exports have rows with no list price or square footage)."""
     med = lambda x: x.dropna().median()
@@ -70,6 +101,7 @@ def stats(g):
         'top_price': int(g.SalesPrice.max()),
         'top_acres': top_acres(g),
         'closed_3m_plus': int((g.SalesPrice >= 3_000_000).sum()),
+        **network_counts(g),
     }
 
 
@@ -92,6 +124,14 @@ def main():
         sys.exit(f'Expected one county per export, found: {counties}')
     county = counties[0]
     d['zip'] = d.ZipCode.astype(str).str[:5]
+    lst, buy = office_columns(list(d.columns))
+    if lst and buy:
+        side = lambda cs: d[cs].fillna('').astype(str).apply(lambda col: col.str.contains(_NET_RX)).any(axis=1)
+        d['net_list'] = side(lst)
+        d['net_buy'] = side(buy)
+        print(f'Compass network ({", ".join(NETWORK)}) counted from listing {lst} and buying {buy}.')
+    else:
+        print('No listing/buyer office name columns found, so no Compass network share. Columns: ' + ', '.join(d.columns))
     rows, other = [], []
     for z, g in d.groupby('zip'):
         (rows if len(g) >= MIN_SALES else other).append((z, g))
@@ -106,6 +146,7 @@ def main():
         'source': f'Realtracs MLS closed sales, {county} County, ${a.floor / 1e6:g}M and up, compiled by Jason Kloess (Compass). '
                   'Medians of individual sales; days on market as reported by Realtracs. Information deemed reliable but not guaranteed.',
         'min_sales': MIN_SALES,
+        **({'network': list(NETWORK)} if lst and buy else {}),
         'all': stats(d),
         'zips': [dict(zip=z, area=ZIP_NAMES_BY_COUNTY.get(county, {}).get(z) or ZIP_NAMES.get(z, ''), **stats(g)) for z, g in rows],
         'other': (dict(zips=[z for z, _ in other], **stats(pd.concat([g for _, g in other]))) if other else None),

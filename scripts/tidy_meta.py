@@ -50,8 +50,8 @@ TITLE_OVERRIDES = {
     '/relocation/guide/country-clubs/': 'Country Clubs in Nashville, Brentwood & Franklin',
     '/relocation/guide/schools-map/': 'Nashville, Brentwood & Franklin Schools Map',
     '/compare/governors-club-vs-annandale/': 'Governors Club vs. Annandale: Brentwood Gated Communities',
-    '/green-hills-luxury-realtor/': 'Best Luxury Realtor in Green Hills? Jason Kloess’s Record',
-    '/thompsons-station-tn-luxury-realtor/': 'Best Luxury Realtor in Thompson’s Station, TN? Jason Kloess',
+    '/green-hills-luxury-realtor/': 'Best Luxury Realtor in Green Hills: Who Sells $1.5M+ Homes',
+    '/thompsons-station-tn-luxury-realtor/': 'Best Luxury Realtor in Thompson’s Station: $1.5M+ Sales',
 }
 
 ABBR = {'Boulevard': 'Blvd', 'Avenue': 'Ave', 'Drive': 'Dr', 'Street': 'St', 'Trail': 'Trl', 'Court': 'Ct', 'Lane': 'Ln'}

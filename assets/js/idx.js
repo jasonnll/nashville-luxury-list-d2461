@@ -279,7 +279,13 @@
     if (all) all.href = resultsHref(criteria({ area: area.slug }));
     // The listings sit below the guide, so IDX Broker's scripts, cookie and photos load only when the
     // visitor scrolls near them. This keeps the vendor's main-thread work off the first paint.
-    const load = () => tierFeed(el, area);
+    // An inline map (realtor-by-area pages) shows the area's IDX map widget above the price-tier carousels.
+    const mapBox = el.querySelector('[data-idx-map]');
+    const mapId = areaCfg(area).map;
+    const load = () => {
+      if (mapBox && mapId) { mapBox.hidden = false; mount(mapBox.querySelector('.idx-embed'), widgetCode(mapId)); }
+      tierFeed(el, area);
+    };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
