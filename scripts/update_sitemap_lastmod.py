@@ -93,6 +93,20 @@ def live_state(locs):
     return dates, texts
 
 
+def content_commit_date(rel, depth=12):
+    """Date of the newest commit that changed the page's own content (its <main> text), looking back
+    `depth` commits that touched the file. Sitewide commits that only rebaked the header or footer are skipped."""
+    code, out = git('log', f'-{depth}', '--format=%H %cs', '--', rel)
+    commits = [line.split() for line in out.splitlines() if line.strip()] if code == 0 else []
+    show = lambda h: subprocess.run(['git', 'show', f'{h}:{rel}'], cwd=ROOT, capture_output=True, text=True,
+                                    timeout=30).stdout
+    texts = [main_text(show(h)) for h, _ in commits]
+    for i, (h, day) in enumerate(commits):
+        if i + 1 < len(texts) and texts[i] != texts[i + 1]:
+            return day
+    return ''
+
+
 def git(*args):
     r = subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, timeout=30)
     return r.returncode, r.stdout.strip()
@@ -214,9 +228,7 @@ def main():
             else:
                 best = max(best, live_dates.get(loc, ''))
                 if history:
-                    committed = git('log', '-1', '--format=%cs', '--', rel)[1]
-                    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', committed):
-                        best = max(best, committed)
+                    best = max(best, content_commit_date(rel))
         elif have_git:
             tracked = git('ls-files', '--error-unmatch', rel)[0] == 0
             dirty = not tracked or git('diff', '--quiet', 'HEAD', '--', rel)[0] != 0
