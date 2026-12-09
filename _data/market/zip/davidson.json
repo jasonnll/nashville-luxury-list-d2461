@@ -273,6 +273,53 @@
   "compass_list": 3,
   "compass_buy": 1
  },
+ "cities": [
+  {
+   "city": "Nashville",
+   "closed": 691,
+   "median_price": 2200000,
+   "median_ppsf": 514,
+   "median_dom": 16.0,
+   "sale_to_list": 0.976,
+   "sale_to_original_list": 0.968,
+   "top_price": 13500000,
+   "top_acres": null,
+   "closed_3m_plus": 185,
+   "compass_any": 432,
+   "compass_list": 298,
+   "compass_buy": 279
+  },
+  {
+   "city": "Brentwood",
+   "closed": 29,
+   "median_price": 2375000,
+   "median_ppsf": 462,
+   "median_dom": 34.0,
+   "sale_to_list": 0.971,
+   "sale_to_original_list": 0.963,
+   "top_price": 4350000,
+   "top_acres": null,
+   "closed_3m_plus": 7,
+   "compass_any": 22,
+   "compass_list": 20,
+   "compass_buy": 7
+  },
+  {
+   "city": "Old Hickory",
+   "closed": 9,
+   "median_price": 1850000,
+   "median_ppsf": 319,
+   "median_dom": 64.0,
+   "sale_to_list": 0.932,
+   "sale_to_original_list": 0.879,
+   "top_price": 2400000,
+   "top_acres": null,
+   "closed_3m_plus": 0,
+   "compass_any": 4,
+   "compass_list": 3,
+   "compass_buy": 2
+  }
+ ],
  "by_quarter": [
   {
    "quarter": "2025Q4",
