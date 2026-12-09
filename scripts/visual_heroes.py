@@ -27,7 +27,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_VER = '20261118vh'
+CSS_VER = '20261209wr'
 SKIP_DIRS = {'node_modules', 'admin', '.git', 'netlify', 'scripts', '_data', 'assets', 'images'}
 
 

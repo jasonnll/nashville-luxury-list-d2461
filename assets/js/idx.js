@@ -185,6 +185,74 @@
     return n;
   }
 
+  /* ── Listing grid ──
+     IDX Broker's carousel swipes sideways, which is awkward on a phone. Each carousel widget still carries its
+     listings as JSON on the <idx-listings-carousel> element it creates, so the feed reads that and draws its own
+     vertical grid of cards (three across on desktop, one on phones), then removes the vendor carousel before it
+     renders. Every card keeps the MLS logo and listing courtesy from the feed and links to the listing's IDX
+     Broker detail page. */
+  const PAGE = 12;
+  const photoUrl = (u, w) => {
+    if (!u) return '';
+    const orig = String(u).replace(/^\/\//, 'https://');
+    return /mlsphotos\.idxbroker\.com/.test(orig) ? `/.netlify/images?url=${encodeURIComponent(orig)}&w=${w}&q=70` : orig;
+  };
+  const num = (v) => String(v == null ? '' : v).trim();
+  function readCarousel(root) {
+    const el = root.querySelector('idx-listings-carousel');
+    if (!el || !el.getAttribute('listings')) return null;
+    let listings = [];
+    try { listings = JSON.parse(el.getAttribute('listings')) || []; } catch (e) { return null; }
+    const out = { listings, url: el.getAttribute('url') || '', fresh: Number(el.getAttribute('newlistingbannerthreshold')) || 21 };
+    el.remove();
+    return out;
+  }
+  function card(l, fresh) {
+    const img = l.image && l.image['1'] ? l.image['1'].url : '';
+    const orig = img ? String(img).replace(/^\/\//, 'https://') : '';
+    const isNew = l.dateAdded && (Date.now() - Date.parse(l.dateAdded)) / 864e5 <= fresh;
+    const oh = l.mediaData && l.mediaData.oh && l.mediaData.oh[0];
+    const facts = [l.bedrooms ? `${num(l.bedrooms)} bd` : '', l.totalBaths ? `${num(l.totalBaths)} ba` : '',
+      l.sqFt ? `${num(l.sqFt)} sq ft` : '', Number(l.acres) >= 0.5 ? `${num(l.acres)} ac` : ''].filter(Boolean).join(' · ');
+    const logo = (/src="([^"]+)"/.exec(l.logo || '') || [])[1];
+    const tags = [isNew ? '<span class="idx-tag">New</span>' : '', oh ? `<span class="idx-tag idx-tag-oh">Open ${esc(oh.freeFormDate || '')}</span>` : '']
+      .filter(Boolean).join('');
+    return `<article class="idx-card">
+      <a class="idx-card-link" href="${esc(l.detailsURL || '#')}" target="_blank" rel="noopener">
+        <div class="idx-card-photo">${orig ? `<img src="${esc(photoUrl(img, 640))}" data-orig="${esc(orig)}" alt="${esc(l.address || 'Home for sale')}" loading="lazy" decoding="async" width="640" height="427">` : ''}
+          ${tags ? `<div class="idx-tags">${tags}</div>` : ''}<span class="idx-status">${esc(l.propStatus || '')}</span></div>
+        <div class="idx-card-body">
+          <p class="idx-card-price">${esc(l.listingPrice || '')}</p>
+          <p class="idx-card-facts">${esc(facts)}</p>
+          <p class="idx-card-addr">${esc(l.address || '')}<br><small>${esc([l.subdivision, l.cityName].filter(Boolean).join(' · '))}, ${esc(l.stateAbrv || 'TN')} ${esc(l.zipcode || '')}</small></p>
+        </div>
+      </a>
+      <div class="idx-card-mls">${l.rawCourtesy ? `<span>Listing courtesy of ${esc(l.rawCourtesy)}</span>` : '<span>Listing via Realtracs</span>'}${logo ? `<img src="${esc(logo)}" alt="MLS logo" width="50" height="25" loading="lazy">` : ''}</div>
+    </article>`;
+  }
+  function drawGrid(target, data, label) {
+    const { listings, url, fresh } = data;
+    let shown = 0;
+    target.innerHTML = `<div class="idx-grid"></div><div class="idx-grid-more"></div>`;
+    const grid = target.querySelector('.idx-grid');
+    const more = target.querySelector('.idx-grid-more');
+    const page = () => {
+      grid.insertAdjacentHTML('beforeend', listings.slice(shown, shown + PAGE).map((l) => card(l, fresh)).join(''));
+      shown = Math.min(listings.length, shown + PAGE);
+      grid.querySelectorAll('img[data-orig]').forEach((im) => {
+        if (im.__nll) return;
+        im.__nll = 1;
+        im.addEventListener('error', () => { if (im.src !== im.dataset.orig) im.src = im.dataset.orig; }, { once: true });
+      });
+      const rest = listings.length - shown;
+      more.innerHTML = (rest > 0 ? `<button type="button" class="btn btn-outline idx-more-btn">Show ${Math.min(rest, PAGE)} more homes</button>` : '')
+        + (url ? `<a class="idx-full-link" href="${esc(url)}" target="_blank" rel="noopener">See every ${esc(label)} listing in the full search &rarr;</a>` : '');
+      const btn = more.querySelector('.idx-more-btn');
+      if (btn) btn.addEventListener('click', page);
+    };
+    page();
+  }
+
   /* host: the section with .idx-chips and .idx-embed. onChange(c) runs when a button changes the tier. */
   function tierFeed(host, area, { start, onChange } = {}) {
     const tiers = areaCfg(area).tiers || {};
@@ -218,15 +286,20 @@
       box.appendChild(pane);
       panes[key] = pane;
       const widget = pane.querySelector('.idx-tier-widget');
+      widget.hidden = true;
       mount(widget, widgetCode(tiers[key]));
-      // Drop the loading line once homes appear; say so if this tier has none right now.
+      const grid = document.createElement('div');
+      grid.className = 'idx-grid-wrap';
+      pane.insertBefore(grid, widget);
+      const label = BANDS.find((b) => b[0] === key)[1].replace('All homes ', '');
+      // Draw the grid once the widget has handed over its listings; say so if this tier has none right now.
       let tries = 0;
       const check = () => {
-        const n = countCards(widget);
-        if (n) { pane.querySelector('.idx-loading').remove(); return; }
-        if (++tries < 24) { setTimeout(check, 500); return; }
+        const data = readCarousel(widget);
+        if (data && data.listings.length) { pane.querySelector('.idx-loading').remove(); drawGrid(grid, data, `${area.name} ${label}`); return; }
+        if (!data && countCards(widget)) { widget.hidden = false; pane.querySelector('.idx-loading').remove(); return; }
+        if (!data && ++tries < 24) { setTimeout(check, 250); return; }
         pane.querySelector('.idx-loading').remove();
-        const label = BANDS.find((b) => b[0] === key)[1].replace('All homes ', '');
         const empty = pane.querySelector('.idx-empty');
         empty.hidden = false;
         empty.innerHTML = `<p>No ${esc(label)} homes in ${esc(area.name)} are on the market right now. Homes in this range often sell before they're listed.</p>

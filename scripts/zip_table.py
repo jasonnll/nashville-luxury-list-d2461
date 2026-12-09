@@ -109,6 +109,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('csv')
     ap.add_argument('--floor', type=int, default=1_500_000)
+    ap.add_argument('--prior', action='store_true',
+                    help='the same search for the 12 months before the current window; written to _data/market/zip/prior/ '
+                         'so the area pages can show year-over-year changes')
+    ap.add_argument('--before', help='drop closings on or after this date (YYYY-MM-DD), so a prior-year export does not share a day with the current one')
     a = ap.parse_args()
     d = pd.read_csv(a.csv, low_memory=False)
     need = ['ListingStatus', 'County', 'ZipCode', 'ListPrice', 'OriginalListPrice', 'SalesPrice', 'SalesPricePerSqFt', 'DaysOnMarket', 'ClosedDate']
@@ -119,6 +123,8 @@ def main():
         d[c] = money_num(d[c])
     d['closed'] = pd.to_datetime(d.ClosedDate, format='mixed', errors='coerce')
     d = d[(d.ListingStatus.str.lower() == 'closed') & (d.SalesPrice >= a.floor) & d.closed.notna()]
+    if a.before:
+        d = d[d.closed < pd.Timestamp(a.before)]
     counties = d.County.dropna().unique().tolist()
     if len(counties) != 1:
         sys.exit(f'Expected one county per export, found: {counties}')
@@ -137,6 +143,13 @@ def main():
         (rows if len(g) >= MIN_SALES else other).append((z, g))
     rows.sort(key=lambda t: -len(t[1]))
     q = d.groupby(d.closed.dt.to_period('Q')).size()
+    # Cities as Realtracs records them (Franklin, Brentwood, Nashville ...), for the city realtor pages.
+    cities = []
+    if 'City' in d.columns:
+        for c, g in d.groupby(d.City.fillna('').astype(str).str.strip().str.title()):
+            if c and len(g) >= MIN_SALES:
+                cities.append(dict(city=c, **stats(g)))
+        cities.sort(key=lambda r: -r['closed'])
     out = {
         'county': county,
         'price_floor': a.floor,
@@ -150,10 +163,12 @@ def main():
         'all': stats(d),
         'zips': [dict(zip=z, area=ZIP_NAMES_BY_COUNTY.get(county, {}).get(z) or ZIP_NAMES.get(z, ''), **stats(g)) for z, g in rows],
         'other': (dict(zips=[z for z, _ in other], **stats(pd.concat([g for _, g in other]))) if other else None),
+        'cities': cities,
         'by_quarter': [{'quarter': str(p), 'closed': int(n)} for p, n in q.items()],
     }
-    os.makedirs(OUT, exist_ok=True)
-    f = os.path.join(OUT, f'{county.lower()}.json')
+    out_dir = os.path.join(OUT, 'prior') if a.prior else OUT
+    os.makedirs(out_dir, exist_ok=True)
+    f = os.path.join(out_dir, f'{county.lower()}.json')
     json.dump(out, open(f, 'w'), indent=1)
     print(f'Wrote {f}: {out["all"]["closed"]} sales, {len(rows)} ZIPs (+{len(other)} folded), {out["window_start"]} to {out["window_end"]}')
 

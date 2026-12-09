@@ -947,6 +947,28 @@ def city_market_page(src, key, path):
     src = re.sub(r'<span class="eyebrow">Track record &amp; marketing</span>(\s*<h2 class="section-title" id="ap-record">)',
                  r'<span class="eyebrow">Who sells here</span>\1', src, count=1)
     src = replace_region(src, f'feed-{key}', M.feed(key, name).strip(), r'id="ap-record".*?</section>', before=False)
+    # The market section: $1.5M+ Realtracs figures with the Compass network share (and year over year once the
+    # prior-year export has been run) in place of the earlier all-price Redfin table.
+    src = replace_region(src, f'market-{key}', M.city_market_table(key, name, L.table),
+                         r'<div class="ap-table-wrap" tabindex="0" role="region" aria-label="Market data table">.*?</table>\s*</div>', before=None)
+    src = re.sub(r'(<span class="eyebrow">)The market &middot; fall 2026(</span>\s*<h2 class="section-title" id="ap-market">)',
+                 r'\1The market &middot; last 12 months\2', src, count=1)
+    src = re.sub(r'(id="ap-market">.*?</h2>\s*<p class="ap-lede">).*?(</p>)', lambda m: m.group(1) + M.city_market_lede(key, name) + m.group(2),
+                 src, count=1, flags=re.S)
+    t = next((r for k, c, kk, lab, r, p in M.city_market_rows(key) if k == 'city'), None)
+    if key == 'nashville':
+        z = {k2: r for k, c, k2, lab, r, p in M.city_market_rows(key) if k == 'zip'}
+        bm, gh = z.get('37205'), z.get('37215')
+        if bm and gh:
+            src = re.sub(r'<li><strong>For both:</strong>.*?</li>',
+                         f"<li><strong>For both:</strong> Nashville luxury is a dozen small markets. At {M.floor_label()}, Belle Meade's median is "
+                         f"{M.money(bm['median_price'])} at ${bm['median_ppsf']:,} a square foot, against {M.money(gh['median_price'])} and ${gh['median_ppsf']:,} "
+                         f"in Green Hills, and Compass network agents handle {M.pct(M.share(bm))} and {M.pct(M.share(gh))} of their sales.</li>",
+                         src, count=1, flags=re.S)
+    if key == 'franklin' and t:
+        src = re.sub(r'<li><strong>Speed:</strong>.*?</li>',
+                     f"<li><strong>Speed:</strong> {M.floor_label()} homes sold in a median of {t['median_dom']:g} days at {t['sale_to_list'] * 100:.1f}% of list price. "
+                     'The best homes do not wait for a second showing.</li>', src, count=1, flags=re.S)
     return M.add_idx_assets(src)
 
 
