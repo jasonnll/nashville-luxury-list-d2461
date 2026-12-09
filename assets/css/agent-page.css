@@ -85,6 +85,8 @@
 
 .ap-mkt{display:grid;gap:2rem}
 @media(min-width:980px){.ap-mkt{grid-template-columns:1.3fr .7fr;gap:3rem}}
+/* Wide data tables (the $1.5M+ market tables built by market_share.py) take the full width; the notes sit below in columns */
+@media(min-width:980px){.ap-mkt:has(.ap-stack){grid-template-columns:1fr}.ap-mkt:has(.ap-stack) .ap-means ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}}
 .ap-means h3{font-size:1.15rem;color:var(--ink);margin-bottom:1rem}
 .ap-means li{padding:.9rem 0;border-top:1px solid var(--stone);font-size:.95rem;color:#4A463F;line-height:1.65}
 .ap-means li strong{color:var(--ink)}
