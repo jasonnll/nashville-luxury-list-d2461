@@ -171,4 +171,4 @@
 })();
 
 /* Lead follow-up helpers (first-touch source, intent and behavior signals): /assets/js/signals.js */
-(function(){try{if(document.querySelector('script[data-nll-signals]'))return;var sc=document.createElement('script');sc.src='/assets/js/signals.js?v=20261207';sc.defer=true;sc.setAttribute('data-nll-signals','');document.head.appendChild(sc);}catch(e){}})();
+(function(){try{if(document.querySelector('script[data-nll-signals]'))return;var sc=document.createElement('script');sc.src='/assets/js/signals.js?v=20261209';sc.defer=true;sc.setAttribute('data-nll-signals','');document.head.appendChild(sc);}catch(e){}})();

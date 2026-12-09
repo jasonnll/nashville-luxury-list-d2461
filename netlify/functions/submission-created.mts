@@ -99,6 +99,10 @@ export default async (req: Request) => {
         intent: clean(data.intent),
         first_touch: clean(data.first_touch),
         landing_page: clean(data.landing_page),
+        // Google Ads click IDs, for reporting this lead's later stages back to Google Ads (offline conversions)
+        gclid: clean(data.gclid),
+        gbraid: clean(data.gbraid),
+        wbraid: clean(data.wbraid),
         signal: clean(data.signal),
         signal_detail: clean(data.detail),
         signal_page: clean(data.page),

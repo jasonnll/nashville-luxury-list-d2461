@@ -860,7 +860,7 @@ def jump_nav(html, pg):
            f'{links}</div></nav><!-- /nll-jump -->')
     return html[:start] + head + nav + body + html[end:]
 
-# Every Netlify form carries hidden first_touch and landing_page fields (filled in by /assets/js/signals.js), so
+# Every Netlify form carries hidden first_touch, landing_page and Google Ads click ID (gclid, gbraid, wbraid) fields (filled in by /assets/js/signals.js), so
 # Netlify registers them on every form and each lead's source reaches the Master Lead Log. Added at build time.
 _FORM_OPEN_RX = re.compile(r'(<form\b[^>]*>)(.*?)(</form>)', re.S | re.I)
 
@@ -870,7 +870,7 @@ def add_attribution_fields(html):
         head, body, tail = m.groups()
         if 'name="form-name"' not in body and not re.search(r'\b(netlify|data-netlify)\b', head):
             return m.group(0)
-        extra = ''.join(f'<input type="hidden" name="{n}">' for n in ('first_touch', 'landing_page') if f'name="{n}"' not in body)
+        extra = ''.join(f'<input type="hidden" name="{n}">' for n in ('first_touch', 'landing_page', 'gclid', 'gbraid', 'wbraid') if f'name="{n}"' not in body)
         return head + extra + body + tail if extra else m.group(0)
     return _FORM_OPEN_RX.sub(fix, html)
 
