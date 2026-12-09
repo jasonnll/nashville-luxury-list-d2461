@@ -193,7 +193,7 @@ def feed(area, name, *, band='sand'):
       <div><span class="eyebrow">Homes for sale</span><h2 class="section-title" id="feed-h-{a}">Luxury homes for sale in {E(name)}</h2><p>Live listings from Realtracs, updated through the day. Pick a price range, or open the map.</p></div>
       <a class="btn btn-dark idx-all" href="/search/?area={a}">See all {E(name)} homes &rarr;</a>
     </div>
-    <div class="idx-map-inline" data-idx-map hidden><div class="idx-embed"></div></div>
+    <div class="idx-map-inline" data-idx-map hidden><div class="idx-map-embed"></div></div>
     <div class="idx-chips"><a class="idx-chip" href="/search/?area={a}">All homes $1M+</a><a class="idx-chip" href="/search/?area={a}&amp;max=3000000">$1M &ndash; $3M</a><a class="idx-chip" href="/search/?area={a}&amp;min=3000000&amp;max=5000000">$3M &ndash; $5M</a><a class="idx-chip" href="/search/?area={a}&amp;min=5000000">$5M+</a></div>
     <div class="idx-embed" hidden></div>
     <p class="idx-note"><span data-idx-provider></span>Listing data from Realtracs, deemed reliable but not guaranteed.</p>

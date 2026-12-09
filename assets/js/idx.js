@@ -283,7 +283,7 @@
     const mapBox = el.querySelector('[data-idx-map]');
     const mapId = areaCfg(area).map;
     const load = () => {
-      if (mapBox && mapId) { mapBox.hidden = false; mount(mapBox.querySelector('.idx-embed'), widgetCode(mapId)); }
+      if (mapBox && mapId) { mapBox.hidden = false; mount(mapBox.querySelector('.idx-map-embed'), widgetCode(mapId)); }
       tierFeed(el, area);
     };
     if ('IntersectionObserver' in window) {
