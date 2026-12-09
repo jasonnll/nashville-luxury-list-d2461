@@ -226,7 +226,7 @@ CITY_MARKET_ROWS = {
     'nashville': [('zip', 'davidson', '37205', None), ('zip', 'davidson', '37215', None), ('zip', 'davidson', '37204', None),
                   ('zip', 'davidson', '37212', None), ('zip', 'davidson', '37220', None), ('zip', 'davidson', '37209', None),
                   ('zip', 'davidson', '37206', None), ('all', 'davidson', None, 'Davidson County'),
-                  ('city', 'williamson', 'Brentwood', 'Brentwood (for comparison)'), ('city', 'williamson', 'Franklin', 'Franklin (for comparison)')],
+                  ('city', 'williamson', 'Brentwood', 'Brentwood'), ('city', 'williamson', 'Franklin', 'Franklin')],
 }
 CITY_LABEL = {'Thompsons Station': "Thompson's Station"}
 
@@ -269,21 +269,31 @@ def city_market_rows(page):
     return out
 
 
+def short_area(r, key):
+    """'Belle Meade (37205)' from 'Belle Meade, West End, Sylvan Heights' and its ZIP."""
+    a = r['area']
+    if '(' in a:  # 'Franklin (Westhaven, north)' -> 'Westhaven, north (37069)'
+        inner = a[a.index('(') + 1:a.index(')')]
+        return f"{inner[0].upper() + inner[1:]} ({key})"
+    return f"{a.split(',')[0]} ({key})"
+
+
 def city_market_table(page, name, table_fn):
+    """The columns buyers and sellers use: sales, median price and its change from a year ago, days on market and
+    the Compass network share. Price per square foot and sale-to-list stay on the Luxury Index."""
     rows = city_market_rows(page)
     comp = all('compass_any' in r for *_, r, _p in rows)
     yoy = any(p for *_, p in rows)
-    head = ['Area', f'{floor_label()} sales'] + (['vs. last year'] if yoy else []) + ['Median price'] + (['vs. last year'] if yoy else []) \
-        + ['$ / sq ft', 'Days on market', 'Sale-to-list'] + (['Compass network share'] if comp else [])
+    head = ['Area', f'{floor_label()} sales', 'Median price'] + (['vs. last year'] if yoy else []) \
+        + ['Days on market'] + (['Compass share'] if comp else [])
     body, hl = [], []
     for i, (kind, c, key, label, r, p) in enumerate(rows):
-        row = [f'<b>{E(label)}</b>' if kind != 'zip' else E(label), f"{r['closed']:,}"]
-        if yoy:
-            row.append(_chg(r['closed'], p['closed']) if p else '&ndash;')
-        row.append(money(r['median_price']))
+        if kind == 'zip':
+            label = short_area(r, key)
+        row = [f'<b>{E(label)}</b>' if kind != 'zip' else E(label), f"{r['closed']:,}", money(r['median_price'])]
         if yoy:
             row.append(_chg(r['median_price'], p['median_price']) if p else '&ndash;')
-        row += [f"${r['median_ppsf']:,}" if r.get('median_ppsf') else '&ndash;', f"{r['median_dom']:g}", f"{r['sale_to_list'] * 100:.1f}%"]
+        row.append(f"{r['median_dom']:g}")
         if comp:
             row.append(pct(share(r)))
         body.append(row)
@@ -291,9 +301,10 @@ def city_market_table(page, name, table_fn):
             hl.append(i)
     s, e = window('hub' if page == 'nashville' else page)
     cap = (f'{floor_label()} closed sales, {fmt_day(s)} to {fmt_day(e)}. Medians of individual sales; days on market as reported by Realtracs.'
-           + (' "Vs. last year" compares the same 12 months a year earlier.' if yoy else '')
-           + (' Compass network share: sales where Compass, Parks or Pilkerton represented the listing side, the buying side or both.' if comp else '')
-           + ' Source: Realtracs MLS, compiled by Jason Kloess (Compass). Information deemed reliable but not guaranteed.')
+           + (' "Vs. last year" compares the median with the same 12 months a year earlier.' if yoy else '')
+           + (' Compass share: sales where Compass, Parks or Pilkerton represented the listing side, the buying side or both.' if comp else '')
+           + ' Source: Realtracs MLS, compiled by Jason Kloess (Compass). Information deemed reliable but not guaranteed. '
+           + 'Price per square foot and sale-to-list by ZIP are on the <a href="/luxury-index/#by-zip">Nashville Luxury Index</a>.')
     return table_fn(head, body, caption=cap, label=f'{name} {floor_label()} market', first_is_th=True, hl=hl)
 
 
