@@ -607,7 +607,6 @@ def hub_page(data):
     by_price = sorted(sales, key=lambda s: -s['price'])
     top, n1m = by_price[0], sum(s['price'] >= 1_000_000 for s in sales)
     top_listing = next(s for s in by_price if s['side'] in ('seller', 'both'))
-    years = date.today().year - min(int(s['closed'][:4]) for s in sales)
     east = summary([s for s in sales if AREA_MATCH['east-nashville'](s)])
     wilco = summary([s for s in sales if AREA_MATCH['williamson'](s)]) if 'williamson' in AREA_MATCH else None
     actives = sorted({street_key(l['address']): l for k in HUB_KEYS for l in listings_in(k, data) if l['price'] >= 1_000_000}.values(),
@@ -636,7 +635,7 @@ def hub_page(data):
              (str(n1m), '$1M+ closings', 'Buyer and listing side'),
              (f'{len(reviews)}', 'Five-star reviews', f'{n_reloc} from relocating families')]
     if pending:
-        stats.insert(2, (short_money(pending[0]['price']), 'Under contract', f"{pending[0]['area']}, buyer side"))
+        stats[2] = (short_money(pending[0]['price']), 'Under contract', f"{pending[0]['area']}, buyer side")
 
     # ── Strengths, each tied to a test a buyer or seller should apply ──
     act = (', '.join(f"{link(l['href'], E(l['address']))} ({short_money(l['price'])})" if l.get('href') else f"{E(l['address'])} ({short_money(l['price'])})"
@@ -700,7 +699,7 @@ def hub_page(data):
                          f"Listing {E(listed[0]['address'])}<br><small>{money(listed[0]['price'])}</small>", '&ndash;', cell('See the listing')])
         else:
             rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', '0',
-                         'Covers it; see nearby Williamson County closings', '&ndash;', cell('See the area')])
+                         'No closings yet; see his nearby Williamson County record', '&ndash;', cell('See the area')])
         faq_area.append((f'Who is the best luxury realtor in {name}?',
                          f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} '
                          f'The full list is on the <a href="{href}">{E(name)} page</a>.'))
@@ -759,7 +758,7 @@ def hub_page(data):
                     updated=f'Record updated {fmt_day(data["retrieved"])} &middot; By Jason Kloess, REALTOR&reg;, Compass')
            + L.strip_stats('Jason Kloess by the numbers', stats)
            + L.section('ap-why', 'Why clients hire Jason', 'Six things he brings to a $1M+ move',
-                       lede=f'{years}+ years of Nashville closings, one agent, and a list of buyers who are already looking.',
+                       lede=f'{total} closings, one agent, and a list of buyers who are already looking.',
                        body=L.criteria(strengths))
            + L.section('ap-quotes', 'Clients', 'In their words', body=quotes, alt=True)
            + L.section('ap-fit', 'Straight answer', 'Is Jason the right agent for you?', body=fit)
