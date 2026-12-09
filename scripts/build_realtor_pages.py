@@ -700,7 +700,8 @@ def hub_page(data):
         else:
             rows.append([f'<a href="{href}" style="color:inherit"><b>{E(name)}</b></a>', '0',
                          'No closings yet; see his nearby Williamson County record', '&ndash;', cell('See the area')])
-        faq_area.append((f'Who is the best luxury realtor in {name}?',
+        if k != 'nashville':  # the general Nashville question leads the FAQ below
+          faq_area.append((f'Who is the best luxury realtor in {name}?',
                          f'There is no official ranking, so judge agents on recent, checkable closings. {answer_line(k, data)} '
                          f'The full list is on the <a href="{href}">{E(name)} page</a>.'))
         ld_items.append({'@type': 'ListItem', 'position': len(ld_items) + 1, 'url': SITE + href,
