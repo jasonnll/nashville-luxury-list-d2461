@@ -345,6 +345,8 @@
 @media(max-width:768px){.rl-hero::before{background-image:url('/.netlify/images?url=/assets/images/neighborhoods/brentwood.jpg&w=800&q=55')}}
 .rl-hero .container{position:relative;display:grid;gap:clamp(2rem,5vw,4rem);align-items:start}
 @media(min-width:980px){.rl-hero .container{grid-template-columns:1.12fr .88fr}}
+/* Phones and tablets: the playbook form comes right after the headline; the longer answer and points follow it */
+@media(max-width:979px){.rl-hero .container{gap:0}.rl-hero .container>div:first-child{display:contents}.rl-hero .rl-crumbs{order:1}.rl-hero .eyebrow{order:2}.rl-hero h1{order:3}.rl-hero .rl-card{order:4;margin:.25rem 0 2.25rem}.rl-hero .rl-answer,.rl-hero .rl-points,.rl-hero .rl-call-link,.rl-hero .rl-updated{order:5}}
 .rl-crumbs{font-size:.875rem;color:var(--ivory-muted);margin-bottom:1.5rem}
 .rl-crumbs a{color:var(--ivory-muted)}
 .rl-crumbs a:hover{color:var(--ivory)}
