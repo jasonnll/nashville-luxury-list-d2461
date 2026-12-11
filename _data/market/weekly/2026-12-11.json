@@ -3,7 +3,7 @@
  "price_floor": "$1.5M+",
  "headline": "154 Compass Private Exclusive and Coming Soon homes at $1.5M+ were waiting in Davidson and Williamson this week, up from 151, while 26 new homes reached the public MLS and Williamson closed 7 sales led by a $3.47M Franklin home.",
  "counties": [
-  {"county": "Davidson", "new_listings": 9, "pending": null, "closed": null, "price_cuts": null, "private": 88},
+  {"county": "Davidson", "new_listings": 9, "pending": 1, "closed": 0, "price_cuts": null, "private": 88},
   {"county": "Williamson", "new_listings": 17, "pending": 3, "closed": 7, "price_cuts": null, "private": 66}
  ],
  "private_homes": 154,
