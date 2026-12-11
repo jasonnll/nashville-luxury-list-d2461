@@ -1,0 +1,13 @@
+{
+ "week_ending": "2026-12-11",
+ "price_floor": "$1.5M+",
+ "headline": "154 Compass Private Exclusive and Coming Soon homes at $1.5M+ were waiting in Davidson and Williamson this week, up from 151, while 26 new homes reached the public MLS and Williamson closed 7 sales led by a $3.47M Franklin home.",
+ "counties": [
+  {"county": "Davidson", "new_listings": 9, "pending": null, "closed": null, "price_cuts": null, "private": 88},
+  {"county": "Williamson", "new_listings": 17, "pending": 3, "closed": 7, "price_cuts": null, "private": 66}
+ ],
+ "private_homes": 154,
+ "private_all_prices": {"Davidson": 273, "Williamson": 97},
+ "notable": ["Top Williamson sale: $3.47M in Franklin"],
+ "source": "New listings, contracts and closed sales: Realtracs MLS, $1.5M+, December 4 to 10, 2026 (new listings are homes first listed that week, not counting Coming Soon). Private and coming-soon counts: Compass Private Exclusives and Compass Coming Soon homes in Davidson and Williamson counties as of December 10, 2026, counted by Jason Kloess (Compass); no addresses are published."
+}
