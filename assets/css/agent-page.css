@@ -272,3 +272,23 @@ body.is-typing .ap-sticky.show{transform:translateY(110%)}
 .ct-visit-btns{display:grid;gap:10px}
 .ct-visit-btns .btn{width:100%}
 @media (max-width:720px){.ct-visit{grid-template-columns:1fr}}
+
+/* Short lead form near the top of ad landing pages (realtor page, moving-from pages) */
+.ap-lead{padding:clamp(1.75rem,5vw,3rem) 0;background:var(--hunter);color:var(--ivory)}
+.ap-lead-card{display:grid;gap:1.25rem 3rem;align-items:center}
+@media(min-width:980px){.ap-lead-card{grid-template-columns:.9fr 1.1fr}}
+.ap-lead-copy h2{color:var(--ivory);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2;margin:0 0 .6rem}
+.ap-lead-copy p{color:rgba(250,246,238,.85);margin:0}
+.ap-lead-form{background:var(--ivory);color:var(--charcoal);padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--stone)}
+.ap-lead-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:520px){.ap-lead-row{grid-template-columns:1fr}}
+.ap-lead-form .form-group{margin-bottom:.9rem}
+.ap-lead-form .form-label{font-size:.875rem;color:var(--ink)}
+.ap-lead-form .opt{text-transform:none;letter-spacing:0;font-weight:400;color:var(--taupe)}
+.ap-lead-consent{font-size:.75rem;line-height:1.45;color:var(--taupe);margin:.75rem 0 0}
+.ap-lead-consent a{color:inherit;text-decoration:underline}
+.ap-lead .form-success{background:var(--ivory);padding:2rem;text-align:center}
+.ap-lead .form-success h3{color:var(--ink)}
+.ap-lead .form-success p{color:var(--taupe)}
+.ap-lead .form-success a{color:var(--bronze-deep);text-decoration:underline}
+.ap-lead-form .btn{width:100%;justify-content:center}
