@@ -29,10 +29,28 @@
         bar.style.setProperty('--pct', Math.round(((cur + 1) / steps.length) * 100) + '%');
         if (label) label.textContent = 'Step ' + (cur + 1) + ' of ' + steps.length;
       }
+      if (cur === steps.length - 1) ready();
       if (focus) {
         var f = steps[cur].querySelector('input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select');
         if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60);
       }
+    }
+    // Contact step: confirm what they picked, so it feels like delivery, not a sign-up
+    function ready() {
+      var box = form.querySelector('[data-ready]');
+      if (!box) return;
+      var pick = function (n) { return [].slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(function (x) { return x.value; }); };
+      var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var areas = pick('areas').filter(function (a) { return !/not sure|open to/i.test(a); }).join(' / ');
+      var html;
+      if (name === 'relocation-guide') {
+        html = '&#10003; Your <b>' + esc(areas || 'Nashville') + '</b> relocation kit is ready: the 25-page Playbook plus the area guides.';
+      } else {
+        var price = pick('price_range')[0];
+        html = '&#10003; Got it: <b>' + esc(price || '$1.5M+') + '</b>' + (areas ? ' in <b>' + esc(areas) + '</b>' : '') + '. Jason sends matches, including private and coming-soon homes, before they hit Zillow.';
+      }
+      box.innerHTML = html;
+      box.hidden = false;
     }
     function valid(i) {
       var ok = true;
