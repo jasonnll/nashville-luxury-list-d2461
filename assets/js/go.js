@@ -37,7 +37,7 @@
     function valid(i) {
       var ok = true;
       steps[i].querySelectorAll('input, select').forEach(function (el) {
-        if (ok && !el.checkValidity()) { el.reportValidity(); ok = false; }
+        if (ok && !el.checkValidity()) { el.reportValidity(); ok = false; track('form_invalid', { form_name: name, step: i + 1, field: el.name }); }
       });
       return ok;
     }
@@ -47,6 +47,12 @@
       show(cur + 1, true);
     }
     show(0, false);
+    // Back from a plain (fallback) post: show the thank-you state
+    if (/[?&]sent=1/.test(location.search)) {
+      var c0 = form.closest('.go-card'), ok0 = c0 && c0.querySelector('.go-success');
+      if (ok0) { form.hidden = true; var h0 = c0.querySelector('.go-card-head'); if (h0) h0.hidden = true; ok0.hidden = false; }
+      track('generate_lead', { form_name: name, page: location.pathname, method: 'fallback' });
+    }
 
     // A tap on a single-choice answer moves straight to the next step
     form.querySelectorAll('.go-step[data-auto] input[type=radio]').forEach(function (r) {
@@ -68,9 +74,20 @@
       data['form-name'] = name;
       var err = form.querySelector('.go-err');
       if (err) err.hidden = true;
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(data) })
+      track('form_send', { form_name: name, page: location.pathname });
+      var body = encode(data), done = false;
+      // If the background post fails or hangs, post the form the plain way so the lead is never lost.
+      var fallback = function (why) {
+        if (done) return; done = true;
+        track('form_error', { form_name: name, page: location.pathname, reason: String(why).slice(0, 80) });
+        try { sessionStorage.setItem('nll_last_form', name); } catch (x) {}
+        HTMLFormElement.prototype.submit.call(form);
+      };
+      var timer = setTimeout(function () { fallback('timeout'); }, 12000);
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
         .then(function (r) {
           if (!r.ok) throw new Error('status ' + r.status);
+          if (done) return; done = true; clearTimeout(timer);
           track('generate_lead', { form_name: name, page: location.pathname });
           var card = form.closest('.go-card');
           var ok = card && card.querySelector('.go-success');
@@ -83,10 +100,7 @@
             card.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         })
-        .catch(function () {
-          // Keep the visitor's answers and let them try again instead of showing a false "sent"
-          if (err) err.hidden = false;
-        })
+        .catch(function (e) { clearTimeout(timer); if (err) err.hidden = false; fallback(e && e.message || 'network'); })
         .then(function () { btn.textContent = text; btn.disabled = false; });
     });
   });
