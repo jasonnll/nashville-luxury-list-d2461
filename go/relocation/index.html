@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/.netlify/images?url=/assets/images/hero/brentwood-estate.jpg&amp;w=900&amp;q=62" media="(max-width:959px)">
 <link rel="preload" as="image" href="/.netlify/images?url=/assets/images/hero/brentwood-estate.jpg&amp;w=1800&amp;q=66" media="(min-width:960px)">
-<link rel="stylesheet" href="/assets/css/go.css?v=20261210b">
+<link rel="stylesheet" href="/assets/css/go.css?v=20261212">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://www.nashvilleluxurylist.com/go/relocation/", "name": "Free Nashville Relocation Playbook (2026) | Jason Kloess, Compass", "description": "Moving to Nashville, Brentwood or Franklin? Get the free 25-page 2026 Relocation Playbook: property tax by county, 7 neighborhood profiles, schools and a one-trip buying plan.", "inLanguage": "en-US", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Jason Kloess", "url": "https://www.nashvilleluxurylist.com/about/"}}, {"@type": "RealEstateAgent", "name": "Jason Kloess, Compass", "telephone": "+1-615-457-0768", "url": "https://www.nashvilleluxurylist.com/", "address": {"@type": "PostalAddress", "streetAddress": "1610 West End Ave, Suite 115", "addressLocality": "Nashville", "addressRegion": "TN", "postalCode": "37203", "addressCountry": "US"}, "parentOrganization": {"@type": "Organization", "name": "Compass"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Playbook really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 25-page Playbook and the three area guides open right after you request them, and a copy goes to your inbox. No cost and no obligation."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Buyers moving to Nashville, Brentwood, Franklin or College Grove, mostly in the $1.5M and up range, who want to compare areas before they visit."}}, {"@type": "Question", "name": "Will I get a sales call?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want one. You’ll get the Playbook and a few short emails about moving here. Reply anytime to talk with Jason, or unsubscribe in one click."}}, {"@type": "Question", "name": "How current is the information?", "acceptedAnswer": {"@type": "Answer", "text": "It’s the 2026 edition, with market data through September 2026 and 2026 property tax rates."}}]}]}</script>
 <!-- Google Analytics + Google Ads -->
 <script>(window.__nll3p=window.__nll3p||[]).push('https://www.googletagmanager.com/gtag/js?id=G-W9WQYY6MS5');</script>
@@ -51,7 +51,7 @@
         <img class="go-thumb" src="/assets/images/go/relocation-playbook-p1.webp" width="62" height="80" alt="">
         <div><h2>Get your free Playbook</h2><p>25 pages &middot; Plus 3 bonus area guides</p></div>
       </div>
-      <form name="relocation-guide" method="POST" action="/go/relocation/" netlify data-netlify="true" data-netlify-honeypot="bot-field" data-go-form>
+      <form name="relocation-guide" method="POST" action="/go/relocation/?sent=1" netlify data-netlify="true" data-netlify-honeypot="bot-field" data-go-form>
         <input type="hidden" name="form-name" value="relocation-guide">
         <input type="hidden" name="source" value="Relocation Guide – Ad landing page (/go/relocation/)">
         <input type="hidden" name="lane" value="Relocation">
@@ -59,10 +59,10 @@
         <div class="go-progress" aria-hidden="true"><span>Step 1 of 3</span><i></i></div>
         <fieldset class="go-step" data-auto><legend class="go-q">When are you planning to move?</legend><div class="go-taps"><label class="go-tap"><input type="radio" name="timeline" value="0 to 3 months" required><span>0 to 3 months</span></label><label class="go-tap"><input type="radio" name="timeline" value="3 to 6 months"><span>3 to 6 months</span></label><label class="go-tap"><input type="radio" name="timeline" value="6 to 12 months"><span>6 to 12 months</span></label><label class="go-tap"><input type="radio" name="timeline" value="12+ months / exploring"><span>Just exploring</span></label></div></fieldset><fieldset class="go-step" data-auto><legend class="go-q">Which area interests you most?</legend><div class="go-taps"><label class="go-tap"><input type="radio" name="areas" value="Nashville" required><span>Nashville</span></label><label class="go-tap"><input type="radio" name="areas" value="Brentwood"><span>Brentwood</span></label><label class="go-tap"><input type="radio" name="areas" value="Franklin"><span>Franklin</span></label><label class="go-tap"><input type="radio" name="areas" value="Not sure yet"><span>Not sure yet</span></label></div><button type="button" class="go-back" data-back>Back</button></fieldset>
         <fieldset class="go-step">
+          <p class="go-ready" data-ready hidden></p>
           <legend class="go-q">Where should I send your Playbook?</legend>
-          <div class="go-row">
-            <div class="go-fg"><label for="g-first">First name</label><input class="go-fld" id="g-first" name="first_name" autocomplete="given-name" required></div>
-            <div class="go-fg"><label for="g-email">Email</label><input class="go-fld" id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="go-row go-one">
+            <div class="go-fg"><label for="g-email">Best email</label><input class="go-fld" id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
           </div>
           <div class="go-fg"><label for="g-phone">Mobile <span class="opt">(optional, for a faster reply)</span></label><input class="go-fld" id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
           <button type="submit" class="go-btn">Send My Free Playbook</button>
@@ -207,6 +207,6 @@
 </footer>
 
 <div class="go-sticky"><a class="go-btn" href="#get">Get the Free Playbook</a></div>
-<script src="/assets/js/go.js?v=20261210b" defer></script>
+<script src="/assets/js/go.js?v=20261212b" defer></script>
 </body>
 </html>
